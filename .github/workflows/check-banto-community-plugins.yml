@@ -1,0 +1,39 @@
+name: Check Banto Community Plugins
+
+# Weekly check of the community plugins pinned in community-plugins.json. When
+# an author has released a newer version, the run lists it with a link to the
+# changes and fails, so GitHub notifies the repository owner. Updates are never
+# taken automatically: review the change, then pin it with
+# `node .github/banto-community/community.mjs pin <id> <commit>` and push.
+
+on:
+  schedule:
+    - cron: '17 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check upstream versions
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Report newer upstream versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node .github/banto-community/community.mjs check --markdown > report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          cat report.md
+          if grep -q '^| [a-z0-9]' report.md; then
+            echo "::error::Community plugins have upstream changes to review; see the run summary"
+            exit 1
+          fi

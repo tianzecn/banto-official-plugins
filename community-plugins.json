@@ -1,0 +1,117 @@
+{
+  "//": "Banto community plugins: open-source Cindy plugins from their authors' GitHub repositories, each pinned to a reviewed commit and the ghost.json version there. Packaged and published as community plugins by .github/workflows/publish-banto-plugins.yml (see .github/banto-community/community.mjs). Only repositories with an open-source license; the id must not use an official prefix (cindy-, filo-, xd-).",
+  "plugins": {
+    "ashare-workbench": {
+      "repository": "leng125172-code/ashare-workbench",
+      "path": "plugin",
+      "commit": "795ab6cf5c6420311205d737edbadea1b37ec3c4",
+      "version": "0.18.9",
+      "license": "MIT"
+    },
+    "ds-note": {
+      "repository": "DracieVajko/ds-note-connector",
+      "path": "plugin",
+      "commit": "4cc2112e6e2c346fb503baf9532182e261396f78",
+      "version": "0.1.12",
+      "license": "MIT"
+    },
+    "elyoffice": {
+      "repository": "MagicLizi/cindy-elyoffice-plugin",
+      "path": "",
+      "commit": "3d05b61cd9697240ec4b19ab5034496113dedaa2",
+      "version": "0.4.0",
+      "license": "Apache-2.0"
+    },
+    "hermes-acp": {
+      "repository": "ifeitao/cindy-hermes-acp",
+      "path": "",
+      "commit": "50c3a02471d5026ea633930b8df16963db6f5482",
+      "version": "0.1.1",
+      "license": "MIT"
+    },
+    "liang-ledger": {
+      "repository": "daodeqing/aloong-ledger-cindy",
+      "path": "plugin",
+      "commit": "574f6860c53bc3ff493e59eba6236c95bb2f6c03",
+      "version": "0.4.0",
+      "license": "MIT"
+    },
+    "magpie-usage": {
+      "repository": "hsthanb4/cindy-magpie-usage",
+      "path": "",
+      "commit": "af278f805fad5304242881d57115fe4c8cdadfe2",
+      "version": "1.5.1",
+      "license": "MIT"
+    },
+    "misakanet": {
+      "repository": "Ikalus1988/MisakaNet",
+      "path": ".cindy-plugin-community",
+      "commit": "966fa92454db36c96f32dfa1ce01eb27541efdcd",
+      "version": "1.5.44",
+      "license": "Apache-2.0"
+    },
+    "office-buddies": {
+      "repository": "Jratil/cindy-office-buddies",
+      "path": "plugin",
+      "commit": "38af22af68e947e4138c75ea460487278af2e056",
+      "version": "0.1.4",
+      "license": "MIT"
+    },
+    "project-board": {
+      "repository": "ThendCN/cindy-project-board",
+      "path": "project-board-plugin",
+      "commit": "7cfe9729f689c314504af2f4abf0086244f0b6ba",
+      "version": "0.10.0",
+      "license": "Apache-2.0"
+    },
+    "prompt-optimizer": {
+      "repository": "daodeqing/prompt-optimizer",
+      "path": "",
+      "commit": "770c68fab06d95d9e52762e31f3d44985db0d61d",
+      "version": "1.4.0",
+      "license": "MIT"
+    },
+    "pstack": {
+      "repository": "zqchris/cindy-pstack",
+      "path": "pstack",
+      "commit": "c3667c865b19d168ea8e0edfdd4370971ec3f406",
+      "version": "1.0.1",
+      "license": "MIT"
+    },
+    "qoder": {
+      "repository": "SilenceSu/cindy-qoder-plugin",
+      "path": "",
+      "commit": "bf6ed780210becaea29e3a42f4f6213144ce6fcb",
+      "version": "1.1.2",
+      "license": "MIT"
+    },
+    "qpet-desk-pet": {
+      "repository": "byl132/cindy-pet",
+      "path": "plugin",
+      "commit": "f11027239ed29f195860d92421301de9bafd4b38",
+      "version": "0.8.5",
+      "license": "Apache-2.0"
+    },
+    "tencent-docs": {
+      "repository": "MagicLizi/cindy-tencent-docs-plugin",
+      "path": "",
+      "commit": "f883f433f1b4592221e9f7db2a27a79a5d123eca",
+      "version": "0.2.3",
+      "license": "Apache-2.0"
+    },
+    "ticktick-connector": {
+      "repository": "DracieVajko/ticktick-connector",
+      "path": "cindy-plugin",
+      "commit": "d92984c49f8142e900dee7ed8788a8404fa76484",
+      "version": "1.3.1",
+      "license": "MIT"
+    },
+    "xiaochun-companion": {
+      "repository": "FireTable/project-xiaochun",
+      "path": "packages/cindy-plugin",
+      "commit": "0cabca463744f3833c59c70fe6febdbf9906fba3",
+      "version": "1.0.7",
+      "license": "MIT"
+    }
+  }
+}
