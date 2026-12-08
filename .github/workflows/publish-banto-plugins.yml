@@ -2,8 +2,9 @@ name: Publish Banto Plugins
 
 # Publishes the official plugins to the Banto plugin market (banto-server, cn and
 # global). Packages are built exactly as the upstream publish workflow builds them
-# (.github/scripts/package-plugin.sh). provisioning.json is uploaded on every run,
-# so default installs follow main even when no plugin changed.
+# (.github/scripts/package-plugin.sh), then .github/banto-brand/brand.mjs turns
+# the user-visible Cindy brand into Banto. provisioning.json is uploaded on every
+# run, so default installs follow main even when no plugin changed.
 #
 # Requires the repository secret BANTO_PLUGIN_PUBLISH_TOKEN (the server's
 # BANTO_PLUGIN_PUBLISH_TOKEN). Run it manually to publish every plugin; versions
@@ -44,6 +45,11 @@ jobs:
 
       - name: Validate plugin localization resources
         run: node --test .tests/localization.test.mjs
+
+      - name: Validate Banto branding
+        run: |
+          npm ci --prefix .github/banto-brand --ignore-scripts --no-audit --no-fund
+          node --test .github/banto-brand/brand.test.mjs
 
       - name: Build plugin list
         id: changes
@@ -104,7 +110,7 @@ jobs:
             }
 
             const changedFiles = lines(git(['diff', '--name-only', '--no-renames', '--diff-filter=AMD', '-z', before, after, '--']));
-            const sharedPackageFiles = new Set(['LICENSE', 'NOTICE', 'TRADEMARKS.md', 'TRADEMARKS.zh-CN.md']);
+            const sharedPackageFiles = new Set(['LICENSE', 'NOTICE', 'TRADEMARKS.md', 'TRADEMARKS.zh-CN.md', '.github/banto-brand/brand.mjs']);
             const changedRoots = new Set();
             if (changedFiles.some((file) => sharedPackageFiles.has(file))) {
               for (const root of pluginRoots) changedRoots.add(root);
@@ -134,6 +140,9 @@ jobs:
           go-version: '1.27.2'
           cache: false
 
+      - name: Install branding dependencies
+        run: npm ci --prefix .github/banto-brand --ignore-scripts --no-audit --no-fund
+
       - name: Package plugins
         env:
           PLUGINS: ${{ needs.detect.outputs.plugins }}
@@ -143,7 +152,8 @@ jobs:
           mkdir -p "$out/packages"
           : > "$out/failed.txt"
           while IFS= read -r directory; do
-            if .github/scripts/package-plugin.sh "$directory" "$out/packages/$directory.cindy"; then
+            if .github/scripts/package-plugin.sh "$directory" "$out/packages/$directory.cindy" \
+              && node .github/banto-brand/brand.mjs "$out/packages/$directory.cindy"; then
               echo "Packaged $directory"
             else
               rm -f "$out/packages/$directory.cindy"

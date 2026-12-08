@@ -23,6 +23,8 @@ export const SHARED_PACKAGE_FILES = [
   'NOTICE',
   'TRADEMARKS.md',
   'TRADEMARKS.zh-CN.md',
+  // Banto: the branding applied to every package before it is published.
+  '.github/banto-brand/brand.mjs',
 ];
 
 function git(args, cwd) {

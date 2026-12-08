@@ -1,0 +1,9 @@
+{
+  "name": "banto-brand",
+  "private": true,
+  "type": "module",
+  "description": "Rewrites the user-visible Cindy brand to Banto in packaged official plugins.",
+  "dependencies": {
+    "acorn": "8.19.0"
+  }
+}
