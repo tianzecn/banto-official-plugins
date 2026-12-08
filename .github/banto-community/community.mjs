@@ -54,9 +54,9 @@ const GHOST_ID = /^[a-z0-9][a-z0-9-]{0,31}$/;
 // The desktop trusts market plugins with these id prefixes as official
 // (GHOST_OFFICIAL_ID_PREFIXES in the client); the server refuses them too.
 const OFFICIAL_ID_PREFIXES = ['cindy-', 'filo-', 'xd-'];
-const REPOSITORY = /^[A-Za-z0-9][A-Za-z0-9-]{0,38}\/[A-Za-z0-9._-]{1,100}$/;
-const COMMIT = /^[0-9a-f]{40}$/;
-const VERSION = /^(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})$/;
+export const REPOSITORY = /^[A-Za-z0-9][A-Za-z0-9-]{0,38}\/[A-Za-z0-9._-]{1,100}$/;
+export const COMMIT = /^[0-9a-f]{40}$/;
+export const VERSION = /^(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})$/;
 const LICENSE_FILE = /^(?:LICEN[CS]E|COPYING)(?:[.-][^/]*)?$/i;
 const NOTICE_FILE = /^NOTICE(?:\.[^/]*)?$/i;
 
@@ -66,7 +66,7 @@ const LIMITS = {
   node: { files: 2048, uncompressed: 256 * 1024 * 1024, archive: 128 * 1024 * 1024 },
 };
 
-function fail(message) {
+export function fail(message) {
   throw new Error(message);
 }
 
@@ -74,7 +74,7 @@ export function readList(file = LIST_FILE) {
   return JSON.parse(readFileSync(file, 'utf8'));
 }
 
-function safeDirectory(value) {
+export function safeDirectory(value) {
   if (value === '') return true;
   if (typeof value !== 'string' || value.startsWith('/') || value.endsWith('/') || value.includes('\\')) return false;
   return value.split('/').every((segment) => segment && segment !== '.' && segment !== '..');
@@ -130,11 +130,11 @@ function repositoryUrl(repository) {
   return `${base}${repository}.git`;
 }
 
-function git(args, options = {}) {
+export function git(args, options = {}) {
   return execFileSync('git', args, { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'], ...options });
 }
 
-function fetchCommit(repository, commit, directory) {
+export function fetchCommit(repository, commit, directory) {
   git(['init', '-q', directory]);
   git(['-C', directory, 'fetch', '-q', '--depth', '1', '--no-tags', repositoryUrl(repository), commit]);
 }
@@ -170,23 +170,23 @@ function checkManifest(id, entry, stage, files) {
   return manifest;
 }
 
-/** Writes the repository's root license and notice into `legal` when the plugin has none; returns their names. */
-function addLegalFiles(id, entry, repo, files, legal) {
+/** Writes the repository's root license and notice into `legal` when the package has none; returns their names. */
+export function addLegalFiles(id, entry, repo, files, legal) {
   const own = (pattern) => files.some((file) => !file.includes('/') && pattern.test(file));
   if (own(LICENSE_FILE)) return [];
   const rootFiles = git(['-C', repo, 'ls-tree', '--name-only', entry.commit]).split('\n').filter(Boolean);
   const names = rootFiles.filter((name) => (LICENSE_FILE.test(name) || (NOTICE_FILE.test(name) && !own(NOTICE_FILE)))
     && !files.some((file) => file === name || file.startsWith(`${name}/`)));
-  if (!names.some((name) => LICENSE_FILE.test(name))) fail(`${id}: ${entry.repository} has no license file to ship with the plugin`);
+  if (!names.some((name) => LICENSE_FILE.test(name))) fail(`${id}: ${entry.repository} has no license file to ship with the package`);
   for (const name of names) {
     writeFileSync(path.join(legal, name), execFileSync('git', ['-C', repo, 'show', `${entry.commit}:${name}`], { maxBuffer: 16 * 1024 * 1024 }), { flag: 'wx' });
   }
   return names;
 }
 
-function zipFiles(archive, directory, files) {
+export function zipFiles(archive, directory, files) {
   for (let index = 0; index < files.length; index += 200) {
-    execFileSync('zip', ['-q', '-X', '-D', archive, '--', ...files.slice(index, index + 200)], { cwd: directory });
+    execFileSync('zip', ['-q', '-X', '-D', archive, '--', ...files.slice(index, index + 200)], { cwd: directory, env: { ...process.env, TZ: 'UTC' } });
   }
 }
 
@@ -235,7 +235,7 @@ function compareVersions(left, right) {
   return 0;
 }
 
-function githubApi(route) {
+export function githubApi(route) {
   return JSON.parse(execFileSync('gh', ['api', route], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }));
 }
 

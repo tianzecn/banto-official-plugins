@@ -15,6 +15,12 @@ name: Publish Banto Plugins
 # community-plugins.json: third-party content can never reach the official
 # packages or provisioning.json.
 #
+# Skills listed in skills.json go to the Banto skill market the same way: the
+# skill directory at the pinned commit is packaged (.github/banto-skills/skills.mjs)
+# in a job and artifact of their own, and the publish job posts each zip to
+# /api/skill-publish/releases with the slug, repository, path, commit, version,
+# license, categories and author the detect job read from skills.json.
+#
 # Requires the repository secret BANTO_PLUGIN_PUBLISH_TOKEN (the server's
 # BANTO_PLUGIN_PUBLISH_TOKEN). Run it manually to publish every plugin; versions
 # the server already has are reported and skipped.
@@ -43,6 +49,7 @@ jobs:
     outputs:
       plugins: ${{ steps.changes.outputs.result }}
       community: ${{ steps.community.outputs.result }}
+      skills: ${{ steps.skills.outputs.result }}
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -68,6 +75,14 @@ jobs:
           node --test .github/banto-community/community.test.mjs
           node .github/banto-community/community.mjs validate
           node .github/banto-community/community.mjs verify-sources
+
+      - name: Validate skills
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --test .github/banto-skills/skills.test.mjs
+          node .github/banto-skills/skills.mjs validate
+          node .github/banto-skills/skills.mjs verify-sources
 
       - name: Build plugin list
         id: changes
@@ -178,6 +193,60 @@ jobs:
             core.info(ids.length === 0 ? 'No community plugins to publish' : `Community: ${ids.join(', ')}`);
             return entries(ids);
 
+      - name: Build skill list
+        id: skills
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+        with:
+          script: |
+            const { execFileSync } = require('node:child_process');
+
+            const listFile = 'skills.json';
+            // skills.mjs packages with helpers from community.mjs: a change to either repackages every skill.
+            const packagers = ['.github/banto-skills/skills.mjs', '.github/banto-community/community.mjs'];
+            const read = (sha) => {
+              try {
+                return JSON.parse(execFileSync('git', ['show', `${sha}:${listFile}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })).skills ?? {};
+              } catch {
+                return {};
+              }
+            };
+            const after = read(process.env.AFTER_SHA);
+            const all = Object.keys(after).sort();
+            // Path and author travel percent-encoded, as the server reads them from headers.
+            const entries = (slugs) => slugs.map((slug) => {
+              const skill = after[slug];
+              return {
+                slug,
+                repository: skill.repository,
+                path: encodeURIComponent(skill.path),
+                commit: skill.commit,
+                version: skill.version,
+                license: skill.license,
+                categories: skill.categories.join(','),
+                author: encodeURIComponent(skill.author),
+              };
+            });
+            let slugs = all;
+            if (process.env.EVENT_NAME !== 'workflow_dispatch') {
+              const before = process.env.BEFORE_SHA ?? '';
+              let packagerChanged = true;
+              if (/^[0-9a-f]{40}$/i.test(before) && !/^0{40}$/.test(before)) {
+                try {
+                  packagerChanged = execFileSync('git', ['diff', '--name-only', before, process.env.AFTER_SHA, '--', ...packagers], { encoding: 'utf8' }).trim() !== '';
+                } catch {
+                  core.warning(`Could not compare with ${before}; packaging every skill`);
+                }
+              }
+              const previous = packagerChanged ? {} : read(before);
+              slugs = all.filter((slug) => JSON.stringify(previous[slug]) !== JSON.stringify(after[slug]));
+            }
+            core.info(slugs.length === 0 ? 'No skills to publish' : `Skills: ${slugs.join(', ')}`);
+            return entries(slugs);
+
   package:
     name: Package plugins
     needs: detect
@@ -275,9 +344,51 @@ jobs:
           compression-level: 0
           retention-days: 7
 
+  package-skills:
+    name: Package skills
+    needs: detect
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Package skills
+        env:
+          SKILLS: ${{ needs.detect.outputs.skills }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/banto-skills"
+          mkdir -p "$out/skills"
+          : > "$out/failed.txt"
+          while IFS= read -r slug; do
+            if node .github/banto-skills/skills.mjs package "$slug" "$out/skills/$slug.zip"; then
+              echo "Packaged skill $slug"
+            else
+              rm -f "$out/skills/$slug.zip"
+              printf '%s\n' "skill:$slug" >> "$out/failed.txt"
+              echo "::error::Packaging skill $slug failed"
+            fi
+          done < <(jq -r '.[].slug' <<<"$SKILLS")
+          printf '%s' "$GITHUB_SHA" > "$out/commit.txt"
+          (cd "$out" && find skills -type f -print0 | sort -z | xargs -0 -r sha256sum > ../banto-skills.sha256)
+
+      - name: Store packages
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: banto-skills
+          path: |
+            ${{ runner.temp }}/banto-skills
+            ${{ runner.temp }}/banto-skills.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
   publish:
     name: Publish to Banto
-    needs: [detect, package, package-community]
+    needs: [detect, package, package-community, package-skills]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -294,6 +405,12 @@ jobs:
           name: banto-community-plugins
           path: ${{ runner.temp }}/community-artifact
 
+      - name: Download skill packages
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: banto-skills
+          path: ${{ runner.temp }}/skills-artifact
+
       - name: Verify packages
         run: |
           set -euo pipefail
@@ -307,23 +424,29 @@ jobs:
           mkdir -p community
           test "$(cat commit.txt)" = "$GITHUB_SHA"
           test "$(cat ../banto-community-plugins.sha256)" = "$(find community -type f -print0 | sort -z | xargs -0 -r sha256sum)"
+          cd "$RUNNER_TEMP/skills-artifact/banto-skills"
+          mkdir -p skills
+          test "$(cat commit.txt)" = "$GITHUB_SHA"
+          test "$(cat ../banto-skills.sha256)" = "$(find skills -type f -print0 | sort -z | xargs -0 -r sha256sum)"
 
-      - name: Publish plugins and provisioning
+      - name: Publish plugins, provisioning and skills
         env:
           BANTO_PLUGIN_PUBLISH_TOKEN: ${{ secrets.BANTO_PLUGIN_PUBLISH_TOKEN }}
           COMMUNITY: ${{ needs.detect.outputs.community }}
+          SKILLS: ${{ needs.detect.outputs.skills }}
         run: |
           set -euo pipefail
           : "${BANTO_PLUGIN_PUBLISH_TOKEN:?BANTO_PLUGIN_PUBLISH_TOKEN is not configured}"
           cd "$RUNNER_TEMP/artifact/banto-plugins"
           community="$RUNNER_TEMP/community-artifact/banto-community-plugins"
+          skills="$RUNNER_TEMP/skills-artifact/banto-skills"
           failures=0
           report() {
             local server="$1" package="$2" status="$3" code
             code="$(jq -r '.error.code // empty' response.json 2>/dev/null || true)"
             if [[ "$status" == 200 ]]; then
-              jq -r '"\(.ghostId) \(.version): \(.status)"' response.json
-            elif [[ "$status" == 409 && "$code" == PLUGIN_VERSION_NOT_NEWER ]]; then
+              jq -r '"\(.ghostId // .slug) \(.version): \(.status)"' response.json
+            elif [[ "$status" == 409 && ( "$code" == PLUGIN_VERSION_NOT_NEWER || "$code" == SKILL_VERSION_NOT_NEWER ) ]]; then
               echo "::notice::${server}: ${package} is not newer than the published version; skipped"
             else
               echo "::error::${server}: publishing ${package} failed with HTTP ${status}: $(head -c 500 response.json 2>/dev/null || true)"
@@ -377,10 +500,31 @@ jobs:
                 "${server}/api/plugin-publish/releases")"
               report "$server" "community/${id}.cindy" "$status"
             done < <(jq -r '.[] | [.id, .repository, .commit] | @tsv' <<<"$COMMUNITY")
+            # Likewise only the skills the detect job listed, with what it read from skills.json; path and
+            # author come percent-encoded. Fields are split on the unit separator so an empty path survives.
+            while IFS=$'\x1f' read -r slug repository source_path commit version license categories author; do
+              package="$skills/skills/${slug}.zip"
+              [[ -f "$package" ]] || continue
+              path_header=(--header "x-banto-source-path: ${source_path}")
+              [[ -n "$source_path" ]] || path_header=(--header 'x-banto-source-path;')
+              status="$(send --request POST \
+                --header 'Content-Type: application/octet-stream' \
+                --header "x-banto-skill-slug: ${slug}" \
+                --header "x-banto-skill-version: ${version}" \
+                --header "x-banto-source-repository: ${repository}" \
+                "${path_header[@]}" \
+                --header "x-banto-source-commit: ${commit}" \
+                --header "x-banto-skill-license: ${license}" \
+                --header "x-banto-skill-categories: ${categories}" \
+                --header "x-banto-skill-author: ${author}" \
+                --data-binary "@${package}" \
+                "${server}/api/skill-publish/releases")"
+              report "$server" "skills/${slug}.zip" "$status"
+            done < <(jq -r '.[] | [.slug, .repository, .path, .commit, .version, .license, .categories, .author] | join("\u001f")' <<<"$SKILLS")
             echo "::endgroup::"
           done
-          if [[ -s failed.txt || -s "$community/failed.txt" ]]; then
-            echo "::error::Packaging failed for: $(cat failed.txt "$community/failed.txt" | tr -cd 'a-z0-9:\n-' | paste -sd ' ' -)"
+          if [[ -s failed.txt || -s "$community/failed.txt" || -s "$skills/failed.txt" ]]; then
+            echo "::error::Packaging failed for: $(cat failed.txt "$community/failed.txt" "$skills/failed.txt" | tr -cd 'a-z0-9:\n-' | paste -sd ' ' -)"
             failures=$((failures + 1))
           fi
           exit $(( failures > 0 ? 1 : 0 ))

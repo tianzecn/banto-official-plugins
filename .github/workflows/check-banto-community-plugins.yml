@@ -1,10 +1,12 @@
 name: Check Banto Community Plugins
 
-# Weekly check of the community plugins pinned in community-plugins.json. When
-# an author has released a newer version, the run lists it with a link to the
-# changes and fails, so GitHub notifies the repository owner. Updates are never
-# taken automatically: review the change, then pin it with
-# `node .github/banto-community/community.mjs pin <id> <commit>` and push.
+# Weekly check of the community plugins pinned in community-plugins.json and the
+# skills pinned in skills.json. When an author has released a newer plugin
+# version, or a skill's directory has changed upstream, the run lists it with a
+# link to the changes and fails, so GitHub notifies the repository owner.
+# Updates are never taken automatically: review the change, then pin it with
+# `node .github/banto-community/community.mjs pin <id> <commit>` or
+# `node .github/banto-skills/skills.mjs pin <slug> <commit>` and push.
 
 on:
   schedule:
@@ -30,10 +32,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          node .github/banto-community/community.mjs check --markdown > report.md
-          cat report.md >> "$GITHUB_STEP_SUMMARY"
-          cat report.md
-          if grep -q '^| [a-z0-9]' report.md; then
-            echo "::error::Community plugins have upstream changes to review; see the run summary"
+          node .github/banto-community/community.mjs check --markdown > community.md
+          node .github/banto-skills/skills.mjs check --markdown > skills.md
+          for report in community.md skills.md; do
+            cat "$report" >> "$GITHUB_STEP_SUMMARY"
+            printf '\n' >> "$GITHUB_STEP_SUMMARY"
+            cat "$report"
+          done
+          if grep -q '^| [a-z0-9]' community.md skills.md; then
+            echo "::error::Community plugins or skills have upstream changes to review; see the run summary"
             exit 1
           fi

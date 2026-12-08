@@ -153,3 +153,19 @@ Full definitions live in `.greptile/config.json`:
   ([中文](./docs/taptap-maker-maintenance.zh-CN.md)) before upgrading vendor.
 - `cindy-simulator`: use iPhone as the reference for equivalent Android
   interactions and gestures.
+
+## Banto market (this fork) / Banto 市场（本 fork）
+
+- `community-plugins.json`: open-source community plugins pinned to reviewed
+  commits of their authors' repositories, packaged by
+  `.github/banto-community/community.mjs`. After reviewing an upstream change:
+  `node .github/banto-community/community.mjs pin <id> <commit>`.
+- `skills.json`: open-source agent skills for the Banto skill market (repository,
+  path, commit, version, license, one to three categories, author), packaged by
+  `.github/banto-skills/skills.mjs` and published by `publish-banto-plugins.yml`.
+  Add only skills whose own or repository license is on the allowed list. After
+  reviewing an upstream change: `node .github/banto-skills/skills.mjs pin <slug> <commit>`
+  (bumps the patch version).
+- Tests: `node --test .github/banto-community/community.test.mjs .github/banto-skills/skills.test.mjs`.
+  The weekly `check-banto-community-plugins.yml` fails when either list has
+  upstream changes to review.

@@ -1,0 +1,619 @@
+{
+  "//": "Open-source agent skills in the Banto skill market, each pinned to a reviewed commit of its GitHub repository; see .github/banto-skills/skills.mjs.",
+  "skills": {
+    "academy-guide": {
+      "repository": "anthropics/skills",
+      "path": "skills/academy-guide",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "knowledge"
+      ],
+      "author": "Anthropic"
+    },
+    "algorithmic-art": {
+      "repository": "anthropics/skills",
+      "path": "skills/algorithmic-art",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "creative"
+      ],
+      "author": "Anthropic"
+    },
+    "aspnet-core": {
+      "repository": "openai/skills",
+      "path": "skills/.curated/aspnet-core",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "development"
+      ],
+      "author": "OpenAI"
+    },
+    "brainstorming": {
+      "repository": "obra/superpowers",
+      "path": "skills/brainstorming",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "version": "1.0.0",
+      "license": "MIT",
+      "categories": [
+        "development",
+        "productivity"
+      ],
+      "author": "Jesse Vincent"
+    },
+    "brand-guidelines": {
+      "repository": "anthropics/skills",
+      "path": "skills/brand-guidelines",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "creative"
+      ],
+      "author": "Anthropic"
+    },
+    "canvas-design": {
+      "repository": "anthropics/skills",
+      "path": "skills/canvas-design",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "creative"
+      ],
+      "author": "Anthropic"
+    },
+    "claude-api": {
+      "repository": "anthropics/skills",
+      "path": "skills/claude-api",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "development",
+        "knowledge"
+      ],
+      "author": "Anthropic"
+    },
+    "cli-creator": {
+      "repository": "openai/skills",
+      "path": "skills/.curated/cli-creator",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "development"
+      ],
+      "author": "OpenAI"
+    },
+    "cloudflare-deploy": {
+      "repository": "openai/skills",
+      "path": "skills/.curated/cloudflare-deploy",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "operations",
+        "development"
+      ],
+      "author": "OpenAI"
+    },
+    "discernment-nudge": {
+      "repository": "anthropics/skills",
+      "path": "skills/discernment-nudge",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Anthropic"
+    },
+    "dispatching-parallel-agents": {
+      "repository": "obra/superpowers",
+      "path": "skills/dispatching-parallel-agents",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "version": "1.0.0",
+      "license": "MIT",
+      "categories": [
+        "agents"
+      ],
+      "author": "Jesse Vincent"
+    },
+    "docx": {
+      "repository": "anthropics/skills",
+      "path": "skills/docx",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Anthropic"
+    },
+    "executing-plans": {
+      "repository": "obra/superpowers",
+      "path": "skills/executing-plans",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "version": "1.0.0",
+      "license": "MIT",
+      "categories": [
+        "development",
+        "agents"
+      ],
+      "author": "Jesse Vincent"
+    },
+    "finishing-a-development-branch": {
+      "repository": "obra/superpowers",
+      "path": "skills/finishing-a-development-branch",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "version": "1.0.0",
+      "license": "MIT",
+      "categories": [
+        "development"
+      ],
+      "author": "Jesse Vincent"
+    },
+    "frontend-design": {
+      "repository": "anthropics/skills",
+      "path": "skills/frontend-design",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "development",
+        "creative"
+      ],
+      "author": "Anthropic"
+    },
+    "gh-address-comments": {
+      "repository": "openai/skills",
+      "path": "skills/.curated/gh-address-comments",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "development"
+      ],
+      "author": "OpenAI"
+    },
+    "gh-fix-ci": {
+      "repository": "openai/skills",
+      "path": "skills/.curated/gh-fix-ci",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "development",
+        "operations"
+      ],
+      "author": "OpenAI"
+    },
+    "internal-comms": {
+      "repository": "anthropics/skills",
+      "path": "skills/internal-comms",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "communication"
+      ],
+      "author": "Anthropic"
+    },
+    "jupyter-notebook": {
+      "repository": "openai/skills",
+      "path": "skills/.curated/jupyter-notebook",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "research",
+        "development"
+      ],
+      "author": "OpenAI"
+    },
+    "linear": {
+      "repository": "openai/skills",
+      "path": "skills/.curated/linear",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "integrations",
+        "productivity"
+      ],
+      "author": "OpenAI"
+    },
+    "mcp-builder": {
+      "repository": "anthropics/skills",
+      "path": "skills/mcp-builder",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "development",
+        "integrations"
+      ],
+      "author": "Anthropic"
+    },
+    "netlify-deploy": {
+      "repository": "openai/skills",
+      "path": "skills/.curated/netlify-deploy",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "operations"
+      ],
+      "author": "OpenAI"
+    },
+    "notion-knowledge-capture": {
+      "repository": "openai/skills",
+      "path": "skills/.curated/notion-knowledge-capture",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "version": "1.0.0",
+      "license": "MIT",
+      "categories": [
+        "knowledge",
+        "integrations"
+      ],
+      "author": "OpenAI"
+    },
+    "notion-meeting-intelligence": {
+      "repository": "openai/skills",
+      "path": "skills/.curated/notion-meeting-intelligence",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "version": "1.0.0",
+      "license": "MIT",
+      "categories": [
+        "communication",
+        "integrations"
+      ],
+      "author": "OpenAI"
+    },
+    "notion-research-documentation": {
+      "repository": "openai/skills",
+      "path": "skills/.curated/notion-research-documentation",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "version": "1.0.0",
+      "license": "MIT",
+      "categories": [
+        "research",
+        "integrations"
+      ],
+      "author": "OpenAI"
+    },
+    "notion-spec-to-implementation": {
+      "repository": "openai/skills",
+      "path": "skills/.curated/notion-spec-to-implementation",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "version": "1.0.0",
+      "license": "MIT",
+      "categories": [
+        "development",
+        "integrations"
+      ],
+      "author": "OpenAI"
+    },
+    "pdf": {
+      "repository": "anthropics/skills",
+      "path": "skills/pdf",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Anthropic"
+    },
+    "playwright": {
+      "repository": "openai/skills",
+      "path": "skills/.curated/playwright",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "automation"
+      ],
+      "author": "OpenAI"
+    },
+    "playwright-interactive": {
+      "repository": "openai/skills",
+      "path": "skills/.curated/playwright-interactive",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "automation",
+        "development"
+      ],
+      "author": "OpenAI"
+    },
+    "pptx": {
+      "repository": "anthropics/skills",
+      "path": "skills/pptx",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Anthropic"
+    },
+    "receiving-code-review": {
+      "repository": "obra/superpowers",
+      "path": "skills/receiving-code-review",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "version": "1.0.0",
+      "license": "MIT",
+      "categories": [
+        "development"
+      ],
+      "author": "Jesse Vincent"
+    },
+    "render-deploy": {
+      "repository": "openai/skills",
+      "path": "skills/.curated/render-deploy",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "operations"
+      ],
+      "author": "OpenAI"
+    },
+    "requesting-code-review": {
+      "repository": "obra/superpowers",
+      "path": "skills/requesting-code-review",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "version": "1.0.0",
+      "license": "MIT",
+      "categories": [
+        "development"
+      ],
+      "author": "Jesse Vincent"
+    },
+    "screenshot": {
+      "repository": "openai/skills",
+      "path": "skills/.curated/screenshot",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "automation"
+      ],
+      "author": "OpenAI"
+    },
+    "security-best-practices": {
+      "repository": "openai/skills",
+      "path": "skills/.curated/security-best-practices",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "security"
+      ],
+      "author": "OpenAI"
+    },
+    "security-ownership-map": {
+      "repository": "openai/skills",
+      "path": "skills/.curated/security-ownership-map",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "security"
+      ],
+      "author": "OpenAI"
+    },
+    "security-threat-model": {
+      "repository": "openai/skills",
+      "path": "skills/.curated/security-threat-model",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "security"
+      ],
+      "author": "OpenAI"
+    },
+    "sentry": {
+      "repository": "openai/skills",
+      "path": "skills/.curated/sentry",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "operations",
+        "integrations"
+      ],
+      "author": "OpenAI"
+    },
+    "skill-creator": {
+      "repository": "anthropics/skills",
+      "path": "skills/skill-creator",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "agents"
+      ],
+      "author": "Anthropic"
+    },
+    "slack-gif-creator": {
+      "repository": "anthropics/skills",
+      "path": "skills/slack-gif-creator",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "creative",
+        "communication"
+      ],
+      "author": "Anthropic"
+    },
+    "subagent-driven-development": {
+      "repository": "obra/superpowers",
+      "path": "skills/subagent-driven-development",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "version": "1.0.0",
+      "license": "MIT",
+      "categories": [
+        "development",
+        "agents"
+      ],
+      "author": "Jesse Vincent"
+    },
+    "systematic-debugging": {
+      "repository": "obra/superpowers",
+      "path": "skills/systematic-debugging",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "version": "1.0.0",
+      "license": "MIT",
+      "categories": [
+        "development"
+      ],
+      "author": "Jesse Vincent"
+    },
+    "test-driven-development": {
+      "repository": "obra/superpowers",
+      "path": "skills/test-driven-development",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "version": "1.0.0",
+      "license": "MIT",
+      "categories": [
+        "development"
+      ],
+      "author": "Jesse Vincent"
+    },
+    "theme-factory": {
+      "repository": "anthropics/skills",
+      "path": "skills/theme-factory",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "creative"
+      ],
+      "author": "Anthropic"
+    },
+    "using-git-worktrees": {
+      "repository": "obra/superpowers",
+      "path": "skills/using-git-worktrees",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "version": "1.0.0",
+      "license": "MIT",
+      "categories": [
+        "development"
+      ],
+      "author": "Jesse Vincent"
+    },
+    "vercel-deploy": {
+      "repository": "openai/skills",
+      "path": "skills/.curated/vercel-deploy",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "version": "1.0.0",
+      "license": "MIT",
+      "categories": [
+        "operations"
+      ],
+      "author": "OpenAI"
+    },
+    "verification-before-completion": {
+      "repository": "obra/superpowers",
+      "path": "skills/verification-before-completion",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "version": "1.0.0",
+      "license": "MIT",
+      "categories": [
+        "development"
+      ],
+      "author": "Jesse Vincent"
+    },
+    "web-artifacts-builder": {
+      "repository": "anthropics/skills",
+      "path": "skills/web-artifacts-builder",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "development"
+      ],
+      "author": "Anthropic"
+    },
+    "webapp-testing": {
+      "repository": "anthropics/skills",
+      "path": "skills/webapp-testing",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "development",
+        "automation"
+      ],
+      "author": "Anthropic"
+    },
+    "winui-app": {
+      "repository": "openai/skills",
+      "path": "skills/.curated/winui-app",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "development"
+      ],
+      "author": "OpenAI"
+    },
+    "writing-plans": {
+      "repository": "obra/superpowers",
+      "path": "skills/writing-plans",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "version": "1.0.0",
+      "license": "MIT",
+      "categories": [
+        "development",
+        "productivity"
+      ],
+      "author": "Jesse Vincent"
+    },
+    "writing-skills": {
+      "repository": "obra/superpowers",
+      "path": "skills/writing-skills",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "version": "1.0.0",
+      "license": "MIT",
+      "categories": [
+        "agents"
+      ],
+      "author": "Jesse Vincent"
+    },
+    "xlsx": {
+      "repository": "anthropics/skills",
+      "path": "skills/xlsx",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Anthropic"
+    },
+    "yeet": {
+      "repository": "openai/skills",
+      "path": "skills/.curated/yeet",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "development",
+        "automation"
+      ],
+      "author": "OpenAI"
+    }
+  }
+}
