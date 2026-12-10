@@ -21,6 +21,12 @@ name: Publish Banto Plugins
 # /api/skill-publish/releases with the slug, repository, path, commit, version,
 # license, categories and author the detect job read from skills.json.
 #
+# Companions and companion teams under companions/ and companion-teams/ go to
+# the Banto companion market: .github/banto-companions/companions.mjs packages
+# the ones a push changed (with their open-source skills at the commit
+# skills.json pins) in a job and artifact of their own, and the publish job posts
+# them to /api/companion-publish/releases, companions before teams.
+#
 # Requires the repository secret BANTO_PLUGIN_PUBLISH_TOKEN (the server's
 # BANTO_PLUGIN_PUBLISH_TOKEN). Run it manually to publish every plugin; versions
 # the server already has are reported and skipped.
@@ -50,6 +56,7 @@ jobs:
       plugins: ${{ steps.changes.outputs.result }}
       community: ${{ steps.community.outputs.result }}
       skills: ${{ steps.skills.outputs.result }}
+      companions: ${{ steps.companions.outputs.result }}
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -83,6 +90,11 @@ jobs:
           node --test .github/banto-skills/skills.test.mjs
           node .github/banto-skills/skills.mjs validate
           node .github/banto-skills/skills.mjs verify-sources
+
+      - name: Validate companions
+        run: |
+          node --test .github/banto-companions/companions.test.mjs
+          node .github/banto-companions/companions.mjs validate
 
       - name: Build plugin list
         id: changes
@@ -247,6 +259,21 @@ jobs:
             core.info(slugs.length === 0 ? 'No skills to publish' : `Skills: ${slugs.join(', ')}`);
             return entries(slugs);
 
+      - name: Build companion list
+        id: companions
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          before="$BEFORE_SHA"
+          [[ "$EVENT_NAME" == workflow_dispatch ]] && before=''
+          result="$(node .github/banto-companions/companions.mjs changed "${before:-none}" "$AFTER_SHA")"
+          echo "Companions to publish: $(jq -r '.companions | join(", ")' <<<"$result")"
+          echo "Teams to publish: $(jq -r '.teams | join(", ")' <<<"$result")"
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+
   package:
     name: Package plugins
     needs: detect
@@ -386,9 +413,60 @@ jobs:
           compression-level: 0
           retention-days: 7
 
+  package-companions:
+    name: Package companions
+    needs: detect
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Package companions and teams
+        env:
+          COMPANIONS: ${{ needs.detect.outputs.companions }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/banto-companions"
+          mkdir -p "$out/companions" "$out/teams"
+          : > "$out/failed.txt"
+          while IFS= read -r slug; do
+            if node .github/banto-companions/companions.mjs package companion "$slug" "$out/companions/$slug.zip"; then
+              echo "Packaged companion $slug"
+            else
+              rm -f "$out/companions/$slug.zip"
+              printf '%s\n' "companion:$slug" >> "$out/failed.txt"
+              echo "::error::Packaging companion $slug failed"
+            fi
+          done < <(jq -r '.companions[]' <<<"$COMPANIONS")
+          while IFS= read -r slug; do
+            if node .github/banto-companions/companions.mjs package team "$slug" "$out/teams/$slug.zip"; then
+              echo "Packaged team $slug"
+            else
+              rm -f "$out/teams/$slug.zip"
+              printf '%s\n' "team:$slug" >> "$out/failed.txt"
+              echo "::error::Packaging team $slug failed"
+            fi
+          done < <(jq -r '.teams[]' <<<"$COMPANIONS")
+          printf '%s' "$GITHUB_SHA" > "$out/commit.txt"
+          (cd "$out" && find companions teams -type f -print0 | sort -z | xargs -0 -r sha256sum > ../banto-companions.sha256)
+
+      - name: Store packages
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: banto-companions
+          path: |
+            ${{ runner.temp }}/banto-companions
+            ${{ runner.temp }}/banto-companions.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
   publish:
     name: Publish to Banto
-    needs: [detect, package, package-community, package-skills]
+    needs: [detect, package, package-community, package-skills, package-companions]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -411,6 +489,12 @@ jobs:
           name: banto-skills
           path: ${{ runner.temp }}/skills-artifact
 
+      - name: Download companion packages
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: banto-companions
+          path: ${{ runner.temp }}/companions-artifact
+
       - name: Verify packages
         run: |
           set -euo pipefail
@@ -428,25 +512,31 @@ jobs:
           mkdir -p skills
           test "$(cat commit.txt)" = "$GITHUB_SHA"
           test "$(cat ../banto-skills.sha256)" = "$(find skills -type f -print0 | sort -z | xargs -0 -r sha256sum)"
+          cd "$RUNNER_TEMP/companions-artifact/banto-companions"
+          mkdir -p companions teams
+          test "$(cat commit.txt)" = "$GITHUB_SHA"
+          test "$(cat ../banto-companions.sha256)" = "$(find companions teams -type f -print0 | sort -z | xargs -0 -r sha256sum)"
 
-      - name: Publish plugins, provisioning and skills
+      - name: Publish plugins, provisioning, skills and companions
         env:
           BANTO_PLUGIN_PUBLISH_TOKEN: ${{ secrets.BANTO_PLUGIN_PUBLISH_TOKEN }}
           COMMUNITY: ${{ needs.detect.outputs.community }}
           SKILLS: ${{ needs.detect.outputs.skills }}
+          COMPANIONS: ${{ needs.detect.outputs.companions }}
         run: |
           set -euo pipefail
           : "${BANTO_PLUGIN_PUBLISH_TOKEN:?BANTO_PLUGIN_PUBLISH_TOKEN is not configured}"
           cd "$RUNNER_TEMP/artifact/banto-plugins"
           community="$RUNNER_TEMP/community-artifact/banto-community-plugins"
           skills="$RUNNER_TEMP/skills-artifact/banto-skills"
+          companions="$RUNNER_TEMP/companions-artifact/banto-companions"
           failures=0
           report() {
             local server="$1" package="$2" status="$3" code
             code="$(jq -r '.error.code // empty' response.json 2>/dev/null || true)"
             if [[ "$status" == 200 ]]; then
               jq -r '"\(.ghostId // .slug) \(.version): \(.status)"' response.json
-            elif [[ "$status" == 409 && ( "$code" == PLUGIN_VERSION_NOT_NEWER || "$code" == SKILL_VERSION_NOT_NEWER ) ]]; then
+            elif [[ "$status" == 409 && ( "$code" == PLUGIN_VERSION_NOT_NEWER || "$code" == SKILL_VERSION_NOT_NEWER || "$code" == COMPANION_VERSION_NOT_NEWER ) ]]; then
               echo "::notice::${server}: ${package} is not newer than the published version; skipped"
             else
               echo "::error::${server}: publishing ${package} failed with HTTP ${status}: $(head -c 500 response.json 2>/dev/null || true)"
@@ -521,10 +611,21 @@ jobs:
                 "${server}/api/skill-publish/releases")"
               report "$server" "skills/${slug}.zip" "$status"
             done < <(jq -r '.[] | [.slug, .repository, .path, .commit, .version, .license, .categories, .author] | join("\u001f")' <<<"$SKILLS")
+            # Companions first: a team needs its members listed. Only what the detect job listed.
+            while IFS=$'\t' read -r kind slug; do
+              package="$companions/${kind}s/${slug}.zip"
+              [[ -f "$package" ]] || continue
+              status="$(send --request POST \
+                --header 'Content-Type: application/octet-stream' \
+                --header "x-banto-source-commit: ${GITHUB_SHA}" \
+                --data-binary "@${package}" \
+                "${server}/api/companion-publish/releases")"
+              report "$server" "${kind}s/${slug}.zip" "$status"
+            done < <(jq -r '(.companions[] | ["companion", .]), (.teams[] | ["team", .]) | @tsv' <<<"$COMPANIONS")
             echo "::endgroup::"
           done
-          if [[ -s failed.txt || -s "$community/failed.txt" || -s "$skills/failed.txt" ]]; then
-            echo "::error::Packaging failed for: $(cat failed.txt "$community/failed.txt" "$skills/failed.txt" | tr -cd 'a-z0-9:\n-' | paste -sd ' ' -)"
+          if [[ -s failed.txt || -s "$community/failed.txt" || -s "$skills/failed.txt" || -s "$companions/failed.txt" ]]; then
+            echo "::error::Packaging failed for: $(cat failed.txt "$community/failed.txt" "$skills/failed.txt" "$companions/failed.txt" | tr -cd 'a-z0-9:\n-' | paste -sd ' ' -)"
             failures=$((failures + 1))
           fi
           exit $(( failures > 0 ? 1 : 0 ))

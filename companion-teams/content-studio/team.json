@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "content-studio",
+  "version": "1.0.0",
+  "categories": ["content"],
+  "listing": {
+    "zh-CN": { "name": "内容创作团", "summary": "一次加入六位内容伙伴：策划定方向，文案写稿，视频生成和图文创作出画面方案，视频编辑排剪辑，素材改编一稿多发。会建一个公司群，在群里 @ 谁就请谁干活。" },
+    "zh-TW": { "name": "內容創作團隊", "summary": "一次加入六位內容夥伴：企劃定方向、文案寫稿、影片生成與圖文創作出畫面方案、影片剪輯排時間軸、素材改編一稿多用。會建立一個公司群組，在群組裡 @ 誰就請誰做事。" },
+    "en": { "name": "Content Studio", "summary": "Adds six content teammates at once: a planner, a copywriter, video-generation and visual specialists, an edit planner and a repurposer, in one company group where you @mention whoever you need." }
+  },
+  "changeNote": "首次上架。",
+  "members": ["creative-planner", "copywriter", "video-generation", "image-content", "video-editing", "content-adaptation"],
+  "group": { "name": "内容创作团" },
+  "files": ["分工说明.md"]
+}

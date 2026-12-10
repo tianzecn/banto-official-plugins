@@ -12,6 +12,18 @@
       ],
       "author": "Anthropic"
     },
+    "accessibility-review": {
+      "repository": "anthropics/knowledge-work-plugins",
+      "path": "design/skills/accessibility-review",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "development",
+        "creative"
+      ],
+      "author": "Anthropic"
+    },
     "algorithmic-art": {
       "repository": "anthropics/skills",
       "path": "skills/algorithmic-art",
@@ -91,6 +103,17 @@
       ],
       "author": "OpenAI"
     },
+    "close-management": {
+      "repository": "anthropics/knowledge-work-plugins",
+      "path": "finance/skills/close-management",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "finance"
+      ],
+      "author": "Anthropic"
+    },
     "cloudflare-deploy": {
       "repository": "openai/skills",
       "path": "skills/.curated/cloudflare-deploy",
@@ -148,6 +171,17 @@
       ],
       "author": "Jesse Vincent"
     },
+    "financial-statements": {
+      "repository": "anthropics/knowledge-work-plugins",
+      "path": "finance/skills/financial-statements",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "finance"
+      ],
+      "author": "Anthropic"
+    },
     "finishing-a-development-branch": {
       "repository": "obra/superpowers",
       "path": "skills/finishing-a-development-branch",
@@ -202,6 +236,17 @@
       "license": "Apache-2.0",
       "categories": [
         "communication"
+      ],
+      "author": "Anthropic"
+    },
+    "journal-entry-prep": {
+      "repository": "anthropics/knowledge-work-plugins",
+      "path": "finance/skills/journal-entry-prep",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "finance"
       ],
       "author": "Anthropic"
     },
@@ -345,6 +390,30 @@
       ],
       "author": "Anthropic"
     },
+    "process-doc": {
+      "repository": "anthropics/knowledge-work-plugins",
+      "path": "operations/skills/process-doc",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "operations",
+        "productivity"
+      ],
+      "author": "Anthropic"
+    },
+    "process-optimization": {
+      "repository": "anthropics/knowledge-work-plugins",
+      "path": "operations/skills/process-optimization",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "operations",
+        "productivity"
+      ],
+      "author": "Anthropic"
+    },
     "receiving-code-review": {
       "repository": "obra/superpowers",
       "path": "skills/receiving-code-review",
@@ -355,6 +424,17 @@
         "development"
       ],
       "author": "Jesse Vincent"
+    },
+    "reconciliation": {
+      "repository": "anthropics/knowledge-work-plugins",
+      "path": "finance/skills/reconciliation",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "finance"
+      ],
+      "author": "Anthropic"
     },
     "render-deploy": {
       "repository": "openai/skills",
@@ -377,6 +457,30 @@
         "development"
       ],
       "author": "Jesse Vincent"
+    },
+    "risk-assessment": {
+      "repository": "anthropics/knowledge-work-plugins",
+      "path": "operations/skills/risk-assessment",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "operations",
+        "productivity"
+      ],
+      "author": "Anthropic"
+    },
+    "runbook": {
+      "repository": "anthropics/knowledge-work-plugins",
+      "path": "operations/skills/runbook",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "operations",
+        "productivity"
+      ],
+      "author": "Anthropic"
     },
     "screenshot": {
       "repository": "openai/skills",
@@ -457,6 +561,18 @@
       ],
       "author": "Anthropic"
     },
+    "status-report": {
+      "repository": "anthropics/knowledge-work-plugins",
+      "path": "operations/skills/status-report",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "operations",
+        "productivity"
+      ],
+      "author": "Anthropic"
+    },
     "subagent-driven-development": {
       "repository": "obra/superpowers",
       "path": "skills/subagent-driven-development",
@@ -491,6 +607,17 @@
       ],
       "author": "Jesse Vincent"
     },
+    "testing-strategy": {
+      "repository": "anthropics/knowledge-work-plugins",
+      "path": "engineering/skills/testing-strategy",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "development"
+      ],
+      "author": "Anthropic"
+    },
     "theme-factory": {
       "repository": "anthropics/skills",
       "path": "skills/theme-factory",
@@ -512,6 +639,29 @@
         "development"
       ],
       "author": "Jesse Vincent"
+    },
+    "variance-analysis": {
+      "repository": "anthropics/knowledge-work-plugins",
+      "path": "finance/skills/variance-analysis",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "finance"
+      ],
+      "author": "Anthropic"
+    },
+    "vendor-review": {
+      "repository": "anthropics/knowledge-work-plugins",
+      "path": "operations/skills/vendor-review",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "categories": [
+        "operations",
+        "productivity"
+      ],
+      "author": "Anthropic"
     },
     "vercel-deploy": {
       "repository": "openai/skills",

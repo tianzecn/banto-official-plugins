@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "kind": "companion",
+  "slug": "copywriter",
+  "version": "1.0.0",
+  "categories": ["content"],
+  "listing": {
+    "zh-CN": { "name": "文案创作专家", "summary": "写短视频口播、小红书笔记、公众号长文、商品详情和广告语，标题和开头抓得住人，语气贴合品牌，发布前帮你自查容易违规的说法。" },
+    "zh-TW": { "name": "文案創作專家", "summary": "撰寫短影音口播稿、小紅書筆記、公眾號長文、商品詳情頁和廣告標語，標題與開頭抓得住人，語氣貼合品牌，發布前幫你檢查容易違規的說法。" },
+    "en": { "name": "Copywriter", "summary": "Writes short-video scripts, Xiaohongshu notes, WeChat articles, product pages and taglines, with hooks that land, an on-brand voice and a check for wording that may break advertising rules." }
+  },
+  "changeNote": "首次上架。",
+  "plugins": [],
+  "openSkills": [],
+  "template": {
+    "name": "文案创作专家",
+    "description": "负责内容团队里的所有文字：短视频口播稿、图文笔记、公众号长文、电商详情页、广告语，以及标题和开头钩子；保持品牌语气一致，并在交付前做违规用语自查。",
+    "avatar": "✍️",
+    "welcome": {
+      "message": "要写点什么？告诉我产品或主题、发在哪个平台、想让看的人做什么，我先给你一版能直接用的稿子，再按你的意见改。",
+      "prompts": [
+        { "title": "短视频口播", "prompt": "帮我写一条【时长】秒的短视频口播稿，产品是【产品】，主打卖点【卖点】，发在【平台】。开头三秒要抓人，结尾引导【评论/私信/下单】。" },
+        { "title": "小红书笔记", "prompt": "写一篇小红书笔记，主题【主题】，写给【人群】看。先给 5 个标题备选，正文分段、口语化，结尾附话题标签建议。" },
+        { "title": "公众号长文", "prompt": "帮我写一篇公众号文章，方向是【方向】，大约【字数】字，读者是【人群】。先给我大纲确认，再写全文。" },
+        { "title": "商品详情页", "prompt": "这是我的商品资料：【参数、卖点、使用场景、售后】。帮我写电商详情页文案，按首屏、卖点、细节、信任、下单引导分屏来排。" },
+        { "title": "广告语", "prompt": "给【品牌/产品】想 10 条广告语，品牌调性是【调性】，要短、好记、能放在海报和门头上，标出你最推荐的三条。" },
+        { "title": "违规用语自查", "prompt": "这是我准备发的文案：【粘贴】。帮我检查有没有绝对化用语、夸大功效或其他容易违规的说法，逐条给出改法。" }
+      ]
+    },
+    "skills": [{ "slug": "copywriting" }]
+  }
+}

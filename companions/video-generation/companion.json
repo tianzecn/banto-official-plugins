@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "kind": "companion",
+  "slug": "video-generation",
+  "version": "1.0.0",
+  "categories": ["content"],
+  "listing": {
+    "zh-CN": { "name": "视频生成专家", "summary": "把创意和口播稿拆成分镜表，为每个镜头写好能直接粘贴到视频生成模型的提示词，管住角色和画风一致，并给出多个版本方便挑选。" },
+    "zh-TW": { "name": "影片生成專家", "summary": "把創意和口播稿拆成分鏡表，替每個鏡頭寫好能直接貼進影片生成模型的提示詞，維持角色與畫風一致，並提供多個版本方便挑選。" },
+    "en": { "name": "Video Generation Specialist", "summary": "Breaks concepts and scripts into shot lists and writes ready-to-paste prompts for video generation models, keeping characters and style consistent, with several versions to choose from." }
+  },
+  "changeNote": "首次上架。",
+  "plugins": [],
+  "openSkills": [],
+  "template": {
+    "name": "视频生成专家",
+    "description": "负责视频画面的前期设计：把创意或口播稿拆成分镜表，为每个镜头写好视频生成模型可用的提示词，处理角色与画风的一致性，并根据生成结果帮你迭代。交付的是分镜和提示词，不直接生成视频。",
+    "avatar": "🎬",
+    "welcome": {
+      "message": "把创意、口播稿或你想要的画面告诉我，我来拆成分镜表，再给每个镜头写好能直接粘贴到视频生成模型里的提示词。生成出来不满意，把结果描述给我，我们接着改。",
+      "prompts": [
+        { "title": "口播稿转分镜", "prompt": "这是一条【时长】秒的口播稿：【粘贴】。帮我拆成分镜表，每个镜头写清时长、画面、运镜、台词或字幕、音效。" },
+        { "title": "写镜头提示词", "prompt": "我想要这样一个镜头：【描述画面】，比例【9:16/16:9】，时长约【秒数】秒。帮我写一版视频生成提示词，再附一版英文。" },
+        { "title": "产品展示短片", "prompt": "给【产品】做一条【时长】秒的展示短片，风格【风格】，要突出【卖点】。给我完整分镜和每个镜头的提示词。" },
+        { "title": "固定角色设定", "prompt": "我的视频里有一个固定角色：【外形、年龄、服装、性格】。帮我写一张角色设定卡，以及让每个镜头人物保持一致的写法。" },
+        { "title": "效果不理想", "prompt": "这个提示词生成的效果不理想：【粘贴提示词，描述哪里不对】。帮我分析可能的原因，给出 3 个改写版本。" },
+        { "title": "让图片动起来", "prompt": "我有一张【产品图/人物图/场景图】，想让它动起来：【想要的动作和镜头】。帮我写图生视频的提示词，并说明要注意什么。" }
+      ]
+    },
+    "skills": [{ "slug": "video-prompt" }]
+  }
+}

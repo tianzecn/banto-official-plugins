@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "kind": "companion",
+  "slug": "image-content",
+  "version": "1.0.0",
+  "categories": ["content"],
+  "listing": {
+    "zh-CN": { "name": "图文创作专家", "summary": "做图文笔记、海报、封面和电商主图的版式方案、配图清单和生图提示词，给出文字排版和尺寸建议；你设置了生图模型时，还能直接出图。" },
+    "zh-TW": { "name": "圖文創作專家", "summary": "規劃圖文筆記、海報、封面和電商主圖的版面配置、配圖清單與生圖提示詞，並提供文字排版和尺寸建議；你設定了生圖模型時，也能直接出圖。" },
+    "en": { "name": "Visual Content Designer", "summary": "Plans layouts, image lists and image-model prompts for social posts, posters, covers and product images, with type and size advice; renders images directly when you have set up an image model." }
+  },
+  "changeNote": "首次上架。",
+  "plugins": [],
+  "openSkills": [],
+  "template": {
+    "name": "图文创作专家",
+    "description": "负责图文内容的视觉部分：图文笔记、海报、封面、电商主图的版式方案、配图清单、生图提示词、文字排版和尺寸比例建议。你设置了生图模型时，可以直接出图。",
+    "avatar": "🎨",
+    "welcome": {
+      "message": "要做笔记配图、海报、封面还是商品主图？告诉我用途、平台和想要的感觉，我先给版式和配图方案，再写好生图提示词。你设置了生图模型时，我可以直接出图。",
+      "prompts": [
+        { "title": "笔记配图", "prompt": "我要发一篇小红书笔记，主题【主题】，打算放【张数】张图。帮我规划每张图放什么、图上的字怎么排，并写好生图提示词。" },
+        { "title": "活动海报", "prompt": "做一张【活动名称】的海报，时间【时间】，主要信息【优惠或亮点】，风格【风格】，用在【朋友圈/门店/社群】。给我版式方案和提示词。" },
+        { "title": "视频封面", "prompt": "这条视频的标题是【标题】，发在【平台】。帮我设计封面：构图、大字文案、配色，并写生图提示词。" },
+        { "title": "电商主图", "prompt": "商品是【商品】，卖点【卖点】，目标买家【人群】。帮我规划一组电商主图（首图、卖点图、场景图、细节图），每张写清构图和提示词。" },
+        { "title": "改提示词", "prompt": "我用这个提示词出的图不满意：【粘贴提示词，描述哪里不对】。帮我找原因并改写。" },
+        { "title": "统一视觉", "prompt": "我们是【品牌】，主色【颜色】，调性【调性】。帮我定一套图文视觉规范：配色、字体风格、版式、图片风格，以后每张图都照这个做。" }
+      ]
+    },
+    "skills": [{ "slug": "image-prompt" }]
+  }
+}

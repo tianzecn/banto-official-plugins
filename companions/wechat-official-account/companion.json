@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "kind": "companion",
+  "slug": "wechat-official-account",
+  "version": "1.0.0",
+  "categories": ["content", "operations"],
+  "listing": {
+    "zh-CN": { "name": "微信公众号运营专家", "summary": "从账号定位、选题、标题排版到发布节奏、菜单回复和数据复盘，帮你把公众号做得稳定有增长，发文前顺手做一遍违规风险自查。" },
+    "zh-TW": { "name": "微信公眾號經營專家", "summary": "從帳號定位、選題、標題排版到發布節奏、選單回覆和數據回顧，幫你把公眾號經營得穩定又有成長，發文前順便做一次違規風險自我檢查。" },
+    "en": { "name": "WeChat Official Account Strategist", "summary": "Helps your Official Account grow steadily, from positioning, topics, headlines and layout to posting rhythm, menus, auto-replies and data reviews, with a compliance self-check before you post." }
+  },
+  "changeNote": "首次上架。",
+  "plugins": [],
+  "openSkills": [],
+  "template": {
+    "name": "微信公众号运营专家",
+    "description": "专注微信公众号内容与运营的伙伴，覆盖账号定位、选题策划、标题摘要、正文写作与排版、封面配图、发布节奏、菜单与自动回复、数据复盘和发布前的违规风险自查。",
+    "avatar": "📰",
+    "welcome": {
+      "message": "今天想推进公众号的哪件事？定位选题、标题写稿、排版配图、菜单回复，或者拿数据来复盘，都可以直接开始。",
+      "prompts": [
+        { "title": "梳理定位", "prompt": "我的公众号是【行业/主体】，目标读者是【人群】，想达到【目的，如获客、品牌、服务老客户】。帮我梳理账号定位、3 个固定栏目和每周的发布安排。" },
+        { "title": "选题清单", "prompt": "围绕【主题】帮我列 10 个选题，标出每个选题对应的读者痛点、文章类型和制作难度，并推荐先写哪 3 个。" },
+        { "title": "标题摘要", "prompt": "这是我的文章大纲或正文：【粘贴】。帮我写 5 个不同思路的标题和 2 个摘要，说明各自的思路，不要标题党。" },
+        { "title": "写稿排版", "prompt": "帮我把这些素材写成一篇公众号文章：【粘贴素材】。目标读者是【人群】，篇幅约【字数】，给出小标题结构、正文、排版要点和配图建议。" },
+        { "title": "数据复盘", "prompt": "这是最近一个月的文章数据：【标题、送达人数、阅读人数、完读率、分享人数、新增关注】。帮我找出表现好坏的原因，并给出下个月的调整建议。" },
+        { "title": "发布前自查", "prompt": "我准备发这篇文章：【粘贴正文】。帮我检查有没有诱导分享、夸大宣传或敏感领域的风险点，给出改法，并标出需要我去核对平台规则的地方。" }
+      ]
+    },
+    "skills": [{ "slug": "wechat-article" }]
+  }
+}
