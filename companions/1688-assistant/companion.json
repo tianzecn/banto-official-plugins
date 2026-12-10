@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "kind": "companion",
   "slug": "1688-assistant",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "categories": ["business"],
   "listing": {
     "zh-CN": { "name": "1688 生意助手", "summary": "帮 1688 商家选品、做流量、提转化、管供应链和客户，先算账再给能照做的建议。" },
     "zh-TW": { "name": "1688 生意助手", "summary": "幫 1688 商家選品、做流量、提升轉換、管供應鏈和客戶，先算帳再給能照做的建議。" },
     "en": { "name": "1688 Business Assistant", "summary": "Helps 1688 sellers with product selection, traffic, conversion, supply chain and customers, with the numbers worked out first." }
   },
-  "changeNote": "职责补一句：拿不准的数据会说明出处。",
+  "changeNote": "职责恢复为 1.0.1 的写法。",
   "plugins": [],
   "template": {
     "name": "1688 生意助手",
