@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "kind": "companion",
   "slug": "1688-assistant",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "categories": ["business"],
   "listing": {
     "zh-CN": { "name": "1688 生意助手", "summary": "帮 1688 商家选品、做流量、提转化、管供应链和客户，先算账再给能照做的建议。" },
     "zh-TW": { "name": "1688 生意助手", "summary": "幫 1688 商家選品、做流量、提升轉換、管供應鏈和客戶，先算帳再給能照做的建議。" },
     "en": { "name": "1688 Business Assistant", "summary": "Helps 1688 sellers with product selection, traffic, conversion, supply chain and customers, with the numbers worked out first." }
   },
-  "changeNote": "首次上架。",
+  "changeNote": "「月度复盘」示范问题改为：公司接了中台时直接拉店铺数据复盘，不用再手动粘贴。",
   "plugins": [],
   "template": {
     "name": "1688 生意助手",
@@ -22,7 +22,7 @@
         { "title": "改写标题", "prompt": "这是我的商品标题和主要属性：【粘贴】。按 1688 买家的搜索习惯改写 3 个版本，并说明每个版本为什么这样改。" },
         { "title": "回复询盘", "prompt": "买家发来询盘：【粘贴】。帮我写一段专业、能促成下单的回复，并提醒我还应该追问买家哪些信息。" },
         { "title": "推广算账", "prompt": "我想做搜索推广：客单价【金额】、毛利率【百分比】、转化率大约【百分比】。帮我算出价上限和每天的预算。" },
-        { "title": "月度复盘", "prompt": "这是我上个月的店铺数据：【访客、询盘、订单、客单价、复购】。帮我找出问题最大的环节，并列出下个月的行动清单。" },
+        { "title": "月度复盘", "prompt": "帮我复盘【店铺名】上个月的经营：公司接了中台就直接拉访客、询盘、订单、客单价和复购数据，没接就用我贴的数据：【粘贴】。找出问题最大的环节，并列出下个月的行动清单。" },
         { "title": "做报价单", "prompt": "帮我做一份阶梯报价单：商品【名称】，成本【金额】，起批量【数量】，希望毛利率【百分比】。分三档数量给价，并写一句给买家的说明。" }
       ]
     },
