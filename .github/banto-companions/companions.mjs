@@ -77,7 +77,7 @@ const LIMITS = {
   plugins: 6,
   members: 10,
   teamFiles: 5,
-  teamFileBytes: 1024 * 1024,
+  teamFileBytes: 128 * 1024,
   groupName: 40,
   listingName: 64,
   listingSummary: 200,
