@@ -18,11 +18,12 @@
 //
 // Usage: brand.mjs <archive.cindy> [--report]
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { tokenizer, tokTypes } from 'acorn';
+import { BROWSER_PLUGIN_ID, brandBrowserPlugin, loadIdentity } from './browser/browser.mjs';
 
 const BRAND = 'Banto';
 
@@ -34,9 +35,6 @@ const BRAND = 'Banto';
 // (Cindy 0.1.68), which are not Banto's.
 const CINDY = /(?<![\w\-./@])Cindy(?![\w\-/@]|\.(?:app|exe)\b| (?:Chrome|automation)\b| Ping\.app\b| v?\d)/g;
 
-// Plugins left as they are. my-browser's text is mostly about its Chrome
-// extension, which is published in the Chrome Web Store as Cindy.
-const UNBRANDED_PLUGINS = new Set(['my-browser']);
 
 const SKIPPED_DIRECTORIES = new Set([
   '__tests__',
@@ -79,8 +77,9 @@ function applyEdits(source, edits) {
 }
 
 // String and template literals of JavaScript or JSON source. A string followed
-// by a colon is an object key (or the middle of a conditional) and stays.
-export function brandScript(source, changes = []) {
+// by a colon is an object key and stays, unless it follows a question mark:
+// then it is the first branch of a conditional (cond ? 'Cindy' : '').
+export function brandScript(source, changes = [], rename = brandText) {
   let tokens;
   try {
     tokens = [...tokenizer(source, { ecmaVersion: 'latest', sourceType: 'module', allowHashBang: true })];
@@ -90,9 +89,10 @@ export function brandScript(source, changes = []) {
   const edits = [];
   tokens.forEach((token, index) => {
     const literal = token.type === tokTypes.string || token.type === tokTypes.template;
-    if (!literal || tokens[index + 1]?.type === tokTypes.colon) return;
+    const objectKey = tokens[index + 1]?.type === tokTypes.colon && tokens[index - 1]?.type !== tokTypes.question;
+    if (!literal || objectKey) return;
     const raw = source.slice(token.start, token.end);
-    const branded = brandText(raw);
+    const branded = rename(raw);
     if (branded === raw) return;
     edits.push({ start: token.start, end: token.end, text: branded });
     changes.push({ offset: token.start, before: raw });
@@ -100,7 +100,7 @@ export function brandScript(source, changes = []) {
   return applyEdits(source, edits);
 }
 
-export function brandMarkdown(source, changes = []) {
+export function brandMarkdown(source, changes = [], rename = brandText) {
   const lines = source.split('\n');
   let fence = null;
   let offset = 0;
@@ -120,7 +120,7 @@ export function brandMarkdown(source, changes = []) {
       .split(/(`+[^`]*`+)/)
       .map((part, index) => {
         if (index % 2 === 1) return part;
-        const branded = brandText(part);
+        const branded = rename(part);
         if (branded !== part) changes.push({ offset: lineOffset, before: line });
         return branded;
       })
@@ -129,7 +129,7 @@ export function brandMarkdown(source, changes = []) {
   return out.join('\n');
 }
 
-export function brandHtml(source, changes = []) {
+export function brandHtml(source, changes = [], rename = brandText) {
   const parts = source.split(/(<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script\s*>|<style\b[^>]*>[\s\S]*?<\/style\s*>|<[^>]*>)/i);
   let offset = 0;
   return parts
@@ -140,34 +140,43 @@ export function brandHtml(source, changes = []) {
         if (branded !== part) changes.push({ offset: partOffset, before: part.slice(0, 200) });
         return branded;
       };
-      if (index % 2 === 0) return record(brandText(part));
+      if (index % 2 === 0) return record(rename(part));
       if (part.startsWith('<!--') || /^<style\b/i.test(part)) return part;
       const script = /^(<script\b([^>]*)>)([\s\S]*?)(<\/script\s*>)$/i.exec(part);
       if (script) {
         if (/\bsrc\s*=/i.test(script[2]) || !script[3].trim()) return part;
         const scriptChanges = [];
-        const branded = brandScript(script[3], scriptChanges);
+        const branded = brandScript(script[3], scriptChanges, rename);
         for (const change of scriptChanges) {
           changes.push({ offset: partOffset + script[1].length + change.offset, before: change.before });
         }
         return script[1] + branded + script[4];
       }
-      return record(part.replace(BRANDED_ATTRIBUTES, (_match, name, value) => name + brandText(value)));
+      return record(part.replace(BRANDED_ATTRIBUTES, (_match, name, value) => name + rename(value)));
     })
     .join('');
 }
 
 const BRANDERS = { json: brandScript, js: brandScript, html: brandHtml, markdown: brandMarkdown };
 
-export function brandEntry(entryPath, source, changes = []) {
-  const kind = entryKind(entryPath);
-  return kind ? BRANDERS[kind](source, changes) : source;
+export function brandEntry(entryPath, source, changes = [], rename = brandText, kind = entryKind(entryPath)) {
+  return kind ? BRANDERS[kind](source, changes, rename) : source;
 }
 
 function lineOf(source, offset) {
   let line = 1;
   for (let index = 0; index < offset; index += 1) if (source.charCodeAt(index) === 10) line += 1;
   return line;
+}
+
+function listFiles(root, relative = '') {
+  const files = [];
+  for (const entry of readdirSync(path.join(root, relative), { withFileTypes: true })) {
+    const child = relative ? `${relative}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) files.push(...listFiles(root, child));
+    else if (entry.isFile()) files.push(child);
+  }
+  return files;
 }
 
 export function brandArchive(archive, { report = false } = {}) {
@@ -177,9 +186,16 @@ export function brandArchive(archive, { report = false } = {}) {
   try {
     execFileSync('unzip', ['-q', '-o', absolute, '-d', stage]);
     const pluginId = JSON.parse(readFileSync(path.join(stage, 'ghost.json'), 'utf8')).id;
-    if (UNBRANDED_PLUGINS.has(pluginId)) {
-      console.log(`${path.basename(archive)}: ${pluginId} is not branded`);
-      return { files: 0, texts: 0 };
+    if (pluginId === BROWSER_PLUGIN_ID) {
+      // Banto's own browser extension identity, text and icons: browser/browser.mjs.
+      const before = new Map(listFiles(stage).map((entry) => [entry, readFileSync(path.join(stage, entry))]));
+      brandBrowserPlugin(stage, loadIdentity());
+      const changed = [...before].filter(([entry, bytes]) => !bytes.equals(readFileSync(path.join(stage, entry)))).map(([entry]) => entry);
+      for (let index = 0; index < changed.length; index += 200) {
+        execFileSync('zip', ['-q', absolute, ...changed.slice(index, index + 200)], { cwd: stage });
+      }
+      console.log(`${path.basename(archive)}: branded ${pluginId} as Banto Chrome in ${changed.length} files`);
+      return { files: changed.length, texts: changed.length };
     }
     const entries = execFileSync('unzip', ['-Z1', absolute], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
       .split('\n')

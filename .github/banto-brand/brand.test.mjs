@@ -37,6 +37,7 @@ test('brands only string and template literals in scripts and JSON values', () =
     "const searchCindy = 'Cindy AI';",
     'const label = `Ask Cindy about ${name}, Cindy`;',
     "const headers = { 'X-Cindy-Clipboard': token, 'Cindy': 'Cindy' };",
+    "const title = zh ? 'Cindy 助手' : 'Cindy helper';",
     'const pattern = /Cindy/;',
   ].join('\n');
   assert.equal(
@@ -46,6 +47,7 @@ test('brands only string and template literals in scripts and JSON values', () =
       "const searchCindy = 'Banto AI';",
       'const label = `Ask Banto about ${name}, Banto`;',
       "const headers = { 'X-Cindy-Clipboard': token, 'Cindy': 'Banto' };",
+      "const title = zh ? 'Banto 助手' : 'Banto helper';",
       'const pattern = /Cindy/;',
     ].join('\n'),
   );
@@ -151,20 +153,6 @@ test('rewrites the branded entries of an archive and leaves the rest byte for by
       execFileSync('unzip', ['-Z1', archive], { encoding: 'utf8' }).split('\n').filter(Boolean).sort().join(','),
       'LICENSE,assets/,assets/icon.png,ghost.json,main.js,vendor/,vendor/lib.js',
     );
-  } finally {
-    rmSync(directory, { recursive: true, force: true });
-  }
-});
-
-test('leaves the browser plugin unbranded', () => {
-  const directory = mkdtempSync(path.join(tmpdir(), 'banto-brand-test-'));
-  try {
-    const archive = makeArchive(directory, {
-      'ghost.json': '{\n  "id": "my-browser",\n  "name": "Cindy Chrome",\n  "author": "Cindy"\n}\n',
-    });
-    const before = readFileSync(archive);
-    assert.deepEqual(brandArchive(archive), { files: 0, texts: 0 });
-    assert.deepEqual(readFileSync(archive), before);
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }

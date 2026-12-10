@@ -1,0 +1,15 @@
+{
+  "nativeHost": "com.wangpisi.banto.browser",
+  "nativeRoot": "Banto",
+  "appScheme": "banto",
+  "downloadUrl": "https://hub.wangpisi.com/",
+  "developmentKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqQjj+BeOky2P5UfcbGM/2pIxDNUB0SC3fPQ75N2RT0rwfVkrEoS1WCmQjue/4p8o0z3sHzTkjPN7nd0LU5so67scaMGw1L2rNwiT7ExtCjPoUEZVJZr5FQfGMd9qy/GD4IboSuzJro5y6ADMDnPUpVKR3nIcTApZyQVVvW+CCkIvuaZ4W/OWKQf9RkkpVnDuvfSvhgJa4PmTfzQ3RaJ/t+ENz+6ubvSgVTP+dnP/jGUagllITAX9Q6Q/Q4RyMHMO6KTna4cu9P0OwbGo62XdNvZu0w2bdoH0xI4mLMv2C0Vt7nBnIYXfF2TnKKkdSfKOnqXzK24nBRDhPFJF6CPqywIDAQAB",
+  "chrome": {
+    "extensionId": null,
+    "storeUrl": null
+  },
+  "edge": {
+    "extensionId": null,
+    "storeUrl": null
+  }
+}

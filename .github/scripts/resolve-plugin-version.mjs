@@ -27,6 +27,11 @@ export const SHARED_PACKAGE_FILES = [
   '.github/banto-brand/brand.mjs',
 ];
 
+// Banto: files that change only one plugin's package.
+export const PLUGIN_PACKAGE_FILES = {
+  'my-browser': ['.github/banto-brand/browser'],
+};
+
 function git(args, cwd) {
   return execFileSync('git', args, {
     cwd,
@@ -144,7 +149,7 @@ export function resolvePluginVersion(pluginDirectory, options = {}) {
   }
 
   const commits = git(
-    ['rev-list', '--first-parent', '--reverse', commitRange, '--', ...lineage, ...SHARED_PACKAGE_FILES],
+    ['rev-list', '--first-parent', '--reverse', commitRange, '--', ...lineage, ...SHARED_PACKAGE_FILES, ...(PLUGIN_PACKAGE_FILES[pluginDirectory] ?? [])],
     cwd,
   )
     .trim()

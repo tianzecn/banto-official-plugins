@@ -73,7 +73,7 @@ jobs:
       - name: Validate Banto branding
         run: |
           npm ci --prefix .github/banto-brand --ignore-scripts --no-audit --no-fund
-          node --test .github/banto-brand/brand.test.mjs
+          node --test .github/banto-brand/brand.test.mjs .github/banto-brand/browser/browser.test.mjs
 
       - name: Validate community plugins
         env:
@@ -163,6 +163,8 @@ jobs:
             for (const file of changedFiles) {
               const root = pluginRoots.find((directory) => file === directory || file.startsWith(`${directory}/`));
               if (root) changedRoots.add(root);
+              // Banto's own browser extension identity, text and icons.
+              if (file.startsWith('.github/banto-brand/browser/') && pluginRoots.includes('my-browser')) changedRoots.add('my-browser');
             }
             return result(changedRoots, 'Changed');
 
