@@ -153,13 +153,17 @@ test('packages a companion with its open-source skills credited, always to the s
   }
 });
 
-test('publishes only what a push changed: a companion directory, its open-source skills or a team', () => {
+test('publishes only what a push changed, and refuses changed content whose version stayed the published one', () => {
   const root = mkdtempSync(path.join(tmpdir(), 'companions-git-'));
   const git = (...args) => execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' }).trim();
   const commit = (message) => {
     git('add', '-A');
     git('-c', 'user.name=Test', '-c', 'user.email=test@example.com', 'commit', '-q', '-m', message);
     return git('rev-parse', 'HEAD');
+  };
+  const bump = (file, version) => {
+    const manifest = JSON.parse(readFileSync(path.join(root, file), 'utf8'));
+    write(path.join(root, file), JSON.stringify({ ...manifest, version }));
   };
   try {
     git('init', '-q');
@@ -169,20 +173,31 @@ test('publishes only what a push changed: a companion directory, its open-source
     team(root, 'quote-team', ['quote-helper', 'second-helper']);
     const base = commit('base');
 
-    assert.deepEqual(changedSince('0'.repeat(40), base, root), { companions: ['quote-helper', 'second-helper'], teams: ['quote-team'] });
+    assert.deepEqual(changedSince('0'.repeat(40), base, root),
+      { companions: ['quote-helper', 'second-helper'], teams: ['quote-team'], unbumped: [] });
     write(path.join(root, 'companions/second-helper/IDENTITY.md'), '你是第二个助手。');
     const identity = commit('identity');
-    assert.deepEqual(changedSince(base, identity, root), { companions: ['second-helper'], teams: [] });
+    assert.deepEqual(changedSince(base, identity, root),
+      { companions: ['second-helper'], teams: [], unbumped: ['companions/second-helper/companion.json'] });
+    bump('companions/second-helper/companion.json', '1.0.1');
+    const bumped = commit('bump');
+    assert.deepEqual(changedSince(base, bumped, root), { companions: ['second-helper'], teams: [], unbumped: [] });
 
     const skills = structuredClone(SKILLS);
     skills.skills['open-skill'].commit = 'b'.repeat(40);
     write(path.join(root, 'skills.json'), JSON.stringify(skills));
     const pinned = commit('pin');
-    assert.deepEqual(changedSince(identity, pinned, root), { companions: ['quote-helper'], teams: [] });
+    assert.deepEqual(changedSince(bumped, pinned, root),
+      { companions: ['quote-helper'], teams: [], unbumped: ['companions/quote-helper/companion.json'] });
 
     write(path.join(root, 'companion-teams/quote-team/files/分工说明.md'), '# 新的分工\n');
+    bump('companion-teams/quote-team/team.json', '1.0.1');
     const notes = commit('notes');
-    assert.deepEqual(changedSince(pinned, notes, root), { companions: [], teams: ['quote-team'] });
+    assert.deepEqual(changedSince(pinned, notes, root), { companions: [], teams: ['quote-team'], unbumped: [] });
+
+    git('mv', 'companions/second-helper/skills/quote', 'companions/quote-helper/skills/quote-moved');
+    const moved = commit('move');
+    assert.deepEqual(changedSince(notes, moved, root).companions, ['quote-helper', 'second-helper']);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

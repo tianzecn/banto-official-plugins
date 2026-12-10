@@ -315,9 +315,11 @@ export function allProblems(options = {}) {
   const root = options.root ?? ROOT;
   const shared = { root, skills: options.skills ?? readSkills(), pluginIds: options.pluginIds ?? officialPluginIds(root) };
   const companions = companionSlugs(root);
+  const teams = teamSlugs(root);
   return [
     ...companions.flatMap((slug) => companionProblems(slug, shared)),
-    ...teamSlugs(root).flatMap((slug) => teamProblems(slug, { root, companions: new Set(companions) })),
+    ...teams.flatMap((slug) => teamProblems(slug, { root, companions: new Set(companions) })),
+    ...teams.filter((slug) => companions.includes(slug)).map((slug) => `${TEAMS}/${slug}: a companion already uses this slug`),
   ];
 }
 
@@ -427,31 +429,48 @@ function skillsAt(sha, root) {
   }
 }
 
+function versionAt(sha, file, root) {
+  try {
+    return JSON.parse(git(['-C', root, 'show', `${sha}:${file}`])).version ?? null;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * The companions and teams a push from `before` to `after` changes: a changed directory, a changed skills.json entry
  * of one of its open-source skills, or a changed packager (everything). Without a usable `before`, everything.
+ * `unbumped` names the entries whose own content changed while their version stayed the one already published,
+ * which the market would refuse.
  */
 export function changedSince(before, after, root = ROOT) {
-  const everything = { companions: companionSlugs(root), teams: teamSlugs(root) };
+  const everything = { companions: companionSlugs(root), teams: teamSlugs(root), unbumped: [] };
   if (!/^[0-9a-f]{40}$/i.test(before ?? '') || /^0{40}$/.test(before)) return everything;
   let changed;
   try {
-    changed = git(['-C', root, 'diff', '--name-only', '-z', before, after, '--', COMPANIONS, TEAMS, 'skills.json', ...PACKAGERS]).split('\0').filter(Boolean);
+    changed = git(['-C', root, 'diff', '--name-only', '--no-renames', '-z', before, after, '--', COMPANIONS, TEAMS, 'skills.json', ...PACKAGERS])
+      .split('\0').filter(Boolean);
   } catch {
     return everything;
   }
-  if (changed.some((file) => PACKAGERS.includes(file))) return everything;
+  if (changed.some((file) => PACKAGERS.includes(file))) return { ...everything, unbumped: [] };
   const previous = skillsAt(before, root);
   const current = skillsAt(after, root);
   const touched = (parent, slug) => changed.some((file) => file.startsWith(`${parent}/${slug}/`));
-  return {
-    companions: everything.companions.filter((slug) => {
-      if (touched(COMPANIONS, slug)) return true;
-      const manifest = readJson(path.join(root, COMPANIONS, slug, 'companion.json'));
-      return (manifest.openSkills ?? []).some((skill) => JSON.stringify(previous[skill]) !== JSON.stringify(current[skill]));
-    }),
-    teams: everything.teams.filter((slug) => touched(TEAMS, slug)),
-  };
+  const companions = everything.companions.filter((slug) => {
+    if (touched(COMPANIONS, slug)) return true;
+    const manifest = readJson(path.join(root, COMPANIONS, slug, 'companion.json'));
+    return (manifest.openSkills ?? []).some((skill) => JSON.stringify(previous[skill]) !== JSON.stringify(current[skill]));
+  });
+  const teams = everything.teams.filter((slug) => touched(TEAMS, slug));
+  const unbumped = [
+    ...companions.map((slug) => `${COMPANIONS}/${slug}/companion.json`),
+    ...teams.map((slug) => `${TEAMS}/${slug}/team.json`),
+  ].filter((file) => {
+    const published = versionAt(before, file, root);
+    return published !== null && published === readJson(path.join(root, file)).version;
+  });
+  return { companions, teams, unbumped };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -466,7 +485,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       for (const slug of companionSlugs()) console.log(`companion ${slug}`);
       for (const slug of teamSlugs()) console.log(`team ${slug}`);
     } else if (command === 'changed' && args.length === 2) {
-      console.log(JSON.stringify(changedSince(args[0], args[1])));
+      const { unbumped, ...changed } = changedSince(args[0], args[1]);
+      for (const file of unbumped) console.error(`${file}: content changed but the version is the one already published; raise it`);
+      if (unbumped.length > 0) process.exit(1);
+      console.log(JSON.stringify(changed));
     } else if (command === 'package' && args[0] === 'companion' && args.length === 3) {
       packageCompanion(args[1], args[2]);
     } else if (command === 'package' && args[0] === 'team' && args.length === 3) {
