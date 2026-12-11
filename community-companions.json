@@ -1242,8 +1242,7 @@
       "version": "1.0.2",
       "digest": "20e21930cad5d3b3f8f9a889cd20f3cf521beecc8bc3d6fe274a76833aa3a993",
       "changeNote": "同步 tianzecn/agency-agents-zh 的更新：Revert \"落地页冲刺团：分工说明补上线后的复盘\"",
-      "commit": "a5895875e8416f98aed63d21d50331863f85b0e2",
-      "pending": true
+      "commit": "a5895875e8416f98aed63d21d50331863f85b0e2"
     },
     "agency-language-translator": {
       "kind": "companion",
@@ -1411,8 +1410,7 @@
       "version": "1.0.2",
       "digest": "e045e85650ec8faf5a11aaa58172fa74b3405844980c96e6e817a8f6473f305a",
       "changeNote": "同步 tianzecn/agency-agents-zh 的更新：Revert \"中国电商运营专家：店铺运营覆盖小红书店铺\"",
-      "commit": "f1bfae21b49084eeaf2462c9ef61d8d620d97c93",
-      "pending": true
+      "commit": "f1bfae21b49084eeaf2462c9ef61d8d620d97c93"
     },
     "agency-marketing-china-market-localization-strategist": {
       "kind": "companion",
