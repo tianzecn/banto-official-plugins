@@ -1411,8 +1411,7 @@
       "digest": "12c9980460065d2dff18a4e1cd0511be8286a12a480027a2a70f82e935833712",
       "changeNote": "同步 tianzecn/agency-agents-zh 的更新：中国电商运营专家：店铺运营覆盖小红书店铺",
       "commit": "4730c5b83f9941121c9a719a362e1f457f21133d",
-      "delisted": true,
-      "pending": true
+      "delisted": true
     },
     "agency-marketing-china-market-localization-strategist": {
       "kind": "companion",
