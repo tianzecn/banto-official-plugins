@@ -2,7 +2,7 @@
   "repository": "tianzecn/agency-agents-zh",
   "license": "MIT",
   "author": "Michael Sitarzewski, jnMetaCode",
-  "commit": "be8e3205a3849d983003ff235be846ea9975c92f",
+  "commit": "f1bfae21b49084eeaf2462c9ef61d8d620d97c93",
   "items": {
     "agency-academic-anthropologist": {
       "kind": "companion",
@@ -1239,10 +1239,11 @@
     "agency-landing-page-team": {
       "kind": "team",
       "path": ".github/banto/teams/landing-page-team",
-      "version": "1.0.1",
-      "digest": "8bd17e005a820f2d08cd0198a81a1440f26a01435303444e0a1b3224ef0c1b83",
-      "changeNote": "同步 tianzecn/agency-agents-zh 的更新：落地页冲刺团：分工说明补上线后的复盘",
-      "commit": "e130455c8f37f1d9d56c4643cdd1beb8bb79fe70"
+      "version": "1.0.2",
+      "digest": "20e21930cad5d3b3f8f9a889cd20f3cf521beecc8bc3d6fe274a76833aa3a993",
+      "changeNote": "同步 tianzecn/agency-agents-zh 的更新：Revert \"落地页冲刺团：分工说明补上线后的复盘\"",
+      "commit": "a5895875e8416f98aed63d21d50331863f85b0e2",
+      "pending": true
     },
     "agency-language-translator": {
       "kind": "companion",
@@ -1407,11 +1408,11 @@
     "agency-marketing-china-ecommerce-operator": {
       "kind": "companion",
       "path": "marketing/marketing-china-ecommerce-operator.md",
-      "version": "1.0.1",
-      "digest": "12c9980460065d2dff18a4e1cd0511be8286a12a480027a2a70f82e935833712",
-      "changeNote": "同步 tianzecn/agency-agents-zh 的更新：中国电商运营专家：店铺运营覆盖小红书店铺",
-      "commit": "4730c5b83f9941121c9a719a362e1f457f21133d",
-      "delisted": true
+      "version": "1.0.2",
+      "digest": "e045e85650ec8faf5a11aaa58172fa74b3405844980c96e6e817a8f6473f305a",
+      "changeNote": "同步 tianzecn/agency-agents-zh 的更新：Revert \"中国电商运营专家：店铺运营覆盖小红书店铺\"",
+      "commit": "f1bfae21b49084eeaf2462c9ef61d8d620d97c93",
+      "pending": true
     },
     "agency-marketing-china-market-localization-strategist": {
       "kind": "companion",
