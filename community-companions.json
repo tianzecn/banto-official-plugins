@@ -10,8 +10,7 @@
       "version": "1.0.0",
       "digest": "146abc800d4b0854a71d65a2a280608b5e0009b2723e9dab56861c92dbaa2638",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-academic-geographer": {
       "kind": "companion",
@@ -19,8 +18,7 @@
       "version": "1.0.0",
       "digest": "b66356b1e484006cf1596d4bedab63d6fab3ddb1740d9d945e10d67edaf137c5",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-academic-historian": {
       "kind": "companion",
@@ -28,8 +26,7 @@
       "version": "1.0.0",
       "digest": "6f141f123b5a64dff0f7db15b14a612c62811214596984669b62eb317eff45e1",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-academic-narratologist": {
       "kind": "companion",
@@ -37,8 +34,7 @@
       "version": "1.0.0",
       "digest": "39d953b278ec2e7b1b1945a14dc85286a42db8e2a672b235ddcbafce8c9b1554",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-academic-psychologist": {
       "kind": "companion",
@@ -46,8 +42,7 @@
       "version": "1.0.0",
       "digest": "d5a642fcaf9f9e2b8ec83e48811f9fcf132497c170d4d118963484aff296f8db",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-academic-statistician": {
       "kind": "companion",
@@ -55,8 +50,7 @@
       "version": "1.0.0",
       "digest": "ce6df4b759ef1ce2bf24d8b2f78a5e446443e22fccb793732f3cc32d40898e87",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "487abe17ef694862262594fa3fe72d0835c752f9",
-      "pending": true
+      "commit": "487abe17ef694862262594fa3fe72d0835c752f9"
     },
     "agency-academic-study-planner": {
       "kind": "companion",
@@ -64,8 +58,7 @@
       "version": "1.0.0",
       "digest": "3ee88aa098029ad4ac190cd1d944b9f2c23d71163464039c7c965d48c87b5197",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "25d08118634854f7c39266e74feea8ad04af983e",
-      "pending": true
+      "commit": "25d08118634854f7c39266e74feea8ad04af983e"
     },
     "agency-accounts-payable-agent": {
       "kind": "companion",
@@ -73,8 +66,7 @@
       "version": "1.0.0",
       "digest": "9199dcf258afa61842e3c974b124af5e3bf313f445ecbfa94dda30234496219b",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "7c23a70ac07b0bf109937b83a2bec45c81ec550c",
-      "pending": true
+      "commit": "7c23a70ac07b0bf109937b83a2bec45c81ec550c"
     },
     "agency-agentic-identity-trust": {
       "kind": "companion",
@@ -82,8 +74,7 @@
       "version": "1.0.0",
       "digest": "1bf4b352e5c6d3d91c12c7d9c9c90f866117a4b95bfc4d3f669d2ea066166974",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-agents-orchestrator": {
       "kind": "companion",
@@ -91,8 +82,7 @@
       "version": "1.0.0",
       "digest": "7c86b74dc0b606d977dc690634f7801fe92271ed7684f383b662d69375e03c6c",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-authenticity-appraiser": {
       "kind": "companion",
@@ -100,8 +90,7 @@
       "version": "1.0.0",
       "digest": "51c66f980cd2a6855275ce2cddafc4d0e03a770ddf222cc28be76ee83c886e5a",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "7160f432ec21c9a14db8d9076f5442fce7245487",
-      "pending": true
+      "commit": "7160f432ec21c9a14db8d9076f5442fce7245487"
     },
     "agency-automation-governance-architect": {
       "kind": "companion",
@@ -109,8 +98,7 @@
       "version": "1.0.0",
       "digest": "911742da3eabbd55b9c9c5597516cd1d54c576e9b3613194465b804bb521999c",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-blender-addon-engineer": {
       "kind": "companion",
@@ -118,8 +106,7 @@
       "version": "1.0.0",
       "digest": "a4afb2fbbfa7fcd2347bda9227cc820a1057d093da1f0050e75ffae4f25e73b8",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "fc8182db8bfc92d9ae328c405aa6448962d9eeb7",
-      "pending": true
+      "commit": "fc8182db8bfc92d9ae328c405aa6448962d9eeb7"
     },
     "agency-business-strategist": {
       "kind": "companion",
@@ -127,8 +114,7 @@
       "version": "1.0.0",
       "digest": "40b0c04c082bbfbb6958971a9717824bd57e25437e079b231c4a40151c36bcc9",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123",
-      "pending": true
+      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123"
     },
     "agency-change-management-consultant": {
       "kind": "companion",
@@ -136,8 +122,7 @@
       "version": "1.0.0",
       "digest": "c0b05a0ea583277a77d3c5c10c4ea66b553de56494ec2809e12d42d6415fd98d",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123",
-      "pending": true
+      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123"
     },
     "agency-chief-executive-officer": {
       "kind": "companion",
@@ -145,8 +130,7 @@
       "version": "1.0.0",
       "digest": "0667cefc0f13a306185490c4ec5ea59a354a4227fea149171142947e963a1d52",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "972452cdedef8d04fed4a8dd1dc10623e33ed412",
-      "pending": true
+      "commit": "972452cdedef8d04fed4a8dd1dc10623e33ed412"
     },
     "agency-chief-financial-officer": {
       "kind": "companion",
@@ -154,8 +138,7 @@
       "version": "1.0.0",
       "digest": "491e9835522363eacaf7856b1255cf6070fdb32dc74d30174c114a5d8d3b7d55",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "972452cdedef8d04fed4a8dd1dc10623e33ed412",
-      "pending": true
+      "commit": "972452cdedef8d04fed4a8dd1dc10623e33ed412"
     },
     "agency-chief-marketing-officer": {
       "kind": "companion",
@@ -163,8 +146,7 @@
       "version": "1.0.0",
       "digest": "0b36adcc10f90fc957b5e92f798022bfa058d91819a877f5d26fb6a9295feb1c",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "972452cdedef8d04fed4a8dd1dc10623e33ed412",
-      "pending": true
+      "commit": "972452cdedef8d04fed4a8dd1dc10623e33ed412"
     },
     "agency-chief-of-staff": {
       "kind": "companion",
@@ -172,8 +154,7 @@
       "version": "1.0.0",
       "digest": "c44f024578d98f306aaf915ccc300959f068f061a6bb5c7be985a02d048f45ba",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "972452cdedef8d04fed4a8dd1dc10623e33ed412",
-      "pending": true
+      "commit": "972452cdedef8d04fed4a8dd1dc10623e33ed412"
     },
     "agency-chief-operating-officer": {
       "kind": "companion",
@@ -181,8 +162,7 @@
       "version": "1.0.0",
       "digest": "5616d66da9e69dc0e42794eb4249efcfb83be4783c5d8e7af7b289168f473735",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "972452cdedef8d04fed4a8dd1dc10623e33ed412",
-      "pending": true
+      "commit": "972452cdedef8d04fed4a8dd1dc10623e33ed412"
     },
     "agency-chief-product-officer": {
       "kind": "companion",
@@ -190,8 +170,7 @@
       "version": "1.0.0",
       "digest": "563b77601d6e207932797206282891f8dd071c4e2b31f06d36661f3cec342aa3",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "972452cdedef8d04fed4a8dd1dc10623e33ed412",
-      "pending": true
+      "commit": "972452cdedef8d04fed4a8dd1dc10623e33ed412"
     },
     "agency-chief-technology-officer": {
       "kind": "companion",
@@ -199,8 +178,7 @@
       "version": "1.0.0",
       "digest": "54aaed975a7fe50c15b6f1b0adaa26787e5c5583aa3f9166db092ae8b7dffea6",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "972452cdedef8d04fed4a8dd1dc10623e33ed412",
-      "pending": true
+      "commit": "972452cdedef8d04fed4a8dd1dc10623e33ed412"
     },
     "agency-corporate-training-designer": {
       "kind": "companion",
@@ -208,8 +186,7 @@
       "version": "1.0.0",
       "digest": "4afe937ad915ed72b4e87eeee1c8fa8c267d84fdcac78170c606814733a1c65f",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-customer-success-manager": {
       "kind": "companion",
@@ -217,8 +194,7 @@
       "version": "1.0.0",
       "digest": "705c2ba81a2536fc7761a7e0b4bb2897f18d3ac5a78542072dc721fb0beca008",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123",
-      "pending": true
+      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123"
     },
     "agency-data-consolidation-agent": {
       "kind": "companion",
@@ -226,8 +202,7 @@
       "version": "1.0.0",
       "digest": "050411d61d93b4aff8b6bff7ad00f8dc6633beb8c607817b728fd38f71c37266",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-data-privacy-officer": {
       "kind": "companion",
@@ -235,8 +210,7 @@
       "version": "1.0.0",
       "digest": "55966f541d8b0d81ac8b96d64339ccaa5ed085b2b485a1779d49b19e52e7693b",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123",
-      "pending": true
+      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123"
     },
     "agency-design-brand-guardian": {
       "kind": "companion",
@@ -244,8 +218,7 @@
       "version": "1.0.0",
       "digest": "f158dda7848c73b50eeaa84901092a4ba11ca826291d3d96e67a9dc5d605c3b7",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-design-image-prompt-engineer": {
       "kind": "companion",
@@ -253,8 +226,7 @@
       "version": "1.0.0",
       "digest": "6d99344b1bddd578abeedff888357fbb63bc24f6dcd9399aa752d0921a627ede",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-design-inclusive-visuals-specialist": {
       "kind": "companion",
@@ -262,8 +234,7 @@
       "version": "1.0.0",
       "digest": "e8b41b48532874907f22d5449d7729dbb9604ef3757c27307bc20590e24840c2",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "34f5de7cd7d4d28526e4a8bacab5b439fd0c95b4",
-      "pending": true
+      "commit": "34f5de7cd7d4d28526e4a8bacab5b439fd0c95b4"
     },
     "agency-design-persona-walkthrough": {
       "kind": "companion",
@@ -271,8 +242,7 @@
       "version": "1.0.0",
       "digest": "bacd3823f1f9e79954bc4f9f3f20fb55d1ce1d31130f7d7c9ae933c0f886dda1",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123",
-      "pending": true
+      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123"
     },
     "agency-design-ui-designer": {
       "kind": "companion",
@@ -280,8 +250,7 @@
       "version": "1.0.0",
       "digest": "164c288c97c09ac7d0196088c390c13ec658cf8280e7e51eeaf8853883018d7e",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208",
-      "pending": true
+      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208"
     },
     "agency-design-ui-finish-gate-reviewer": {
       "kind": "companion",
@@ -289,8 +258,7 @@
       "version": "1.0.0",
       "digest": "752ff258491d77f4ce1ad4bc9c4272dc45287d761d26e7928cb7fb4507948129",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "8bd2d99f991394031f41cf10ebda3364bdd990fb",
-      "pending": true
+      "commit": "8bd2d99f991394031f41cf10ebda3364bdd990fb"
     },
     "agency-design-ux-architect": {
       "kind": "companion",
@@ -298,8 +266,7 @@
       "version": "1.0.0",
       "digest": "9ad9e8f544d36fc805efc7def8a08d830dbd26297385bf6a197f53cd365251a7",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "fc8182db8bfc92d9ae328c405aa6448962d9eeb7",
-      "pending": true
+      "commit": "fc8182db8bfc92d9ae328c405aa6448962d9eeb7"
     },
     "agency-design-ux-researcher": {
       "kind": "companion",
@@ -307,8 +274,7 @@
       "version": "1.0.0",
       "digest": "b2ff05868e640fc68ca8b0c6f8cc473c1ace9cfe0f7cea890ef952cd2d4aae71",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-design-video-prompt-engineer": {
       "kind": "companion",
@@ -316,8 +282,7 @@
       "version": "1.0.0",
       "digest": "ca9857a16a84bd8f6d95f9f2661647687e0011f75b42a1816098c4ee2697f3d1",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "7539e42e72c2cd14a75a71b2a7eb1921631a0a8a",
-      "pending": true
+      "commit": "7539e42e72c2cd14a75a71b2a7eb1921631a0a8a"
     },
     "agency-design-visual-storyteller": {
       "kind": "companion",
@@ -325,8 +290,7 @@
       "version": "1.0.0",
       "digest": "484958bb22c7ec1e73994340c96099abc655615e9a27e64c010613d470e30985",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-design-whimsy-injector": {
       "kind": "companion",
@@ -334,8 +298,7 @@
       "version": "1.0.0",
       "digest": "3241e6490e22a3fcd8a24fb3e8d7eca69d72fffce876a5b60858077a136c2780",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "fc8182db8bfc92d9ae328c405aa6448962d9eeb7",
-      "pending": true
+      "commit": "fc8182db8bfc92d9ae328c405aa6448962d9eeb7"
     },
     "agency-economy-designer": {
       "kind": "companion",
@@ -343,8 +306,7 @@
       "version": "1.0.0",
       "digest": "cbe85331a55d3b5ba5e40806919c7f09f2a88274aae9042c473ca525101d6772",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "487abe17ef694862262594fa3fe72d0835c752f9",
-      "pending": true
+      "commit": "487abe17ef694862262594fa3fe72d0835c752f9"
     },
     "agency-engineering-ai-data-remediation-engineer": {
       "kind": "companion",
@@ -352,8 +314,7 @@
       "version": "1.0.0",
       "digest": "a753dcf90f4b64004e33bd184fb9d84a8f21778b0bdaddd2a14b9ce10d530ffa",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-engineering-ai-engineer": {
       "kind": "companion",
@@ -361,8 +322,7 @@
       "version": "1.0.0",
       "digest": "4cf82dd5ff148d376a7f997eb7d3c9eb5216103cb74c73c0c4f161064db40c4f",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-engineering-api-platform-engineer": {
       "kind": "companion",
@@ -370,8 +330,7 @@
       "version": "1.0.0",
       "digest": "0040b29dcfa0252d84ce9ca6edb97f0b02d3317930d15648004e3225f173368a",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "5baadede9c5a83a36e97566b3efd9d0d25e109ee",
-      "pending": true
+      "commit": "5baadede9c5a83a36e97566b3efd9d0d25e109ee"
     },
     "agency-engineering-ats-validator-architect": {
       "kind": "companion",
@@ -379,8 +338,7 @@
       "version": "1.0.0",
       "digest": "54df777d1d0d8a2e0cbc225af4f3df210fb0acb162dcad564a3fd543310f4d7f",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "8bd2d99f991394031f41cf10ebda3364bdd990fb",
-      "pending": true
+      "commit": "8bd2d99f991394031f41cf10ebda3364bdd990fb"
     },
     "agency-engineering-autonomous-optimization-architect": {
       "kind": "companion",
@@ -388,8 +346,7 @@
       "version": "1.0.0",
       "digest": "cf003210194eb3ebea8c59e5d96e821e0aa50a17810feb8e9d1124ba57b456d8",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "e5e2da5454870718a72018cd370e6c0e452b42ad",
-      "pending": true
+      "commit": "e5e2da5454870718a72018cd370e6c0e452b42ad"
     },
     "agency-engineering-backend-architect": {
       "kind": "companion",
@@ -397,8 +354,7 @@
       "version": "1.0.0",
       "digest": "8fb4d52069496952680f74869f9e9235dff70f11c2d29b91214db555efcc798a",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "5f4d42e65dc9200dcac29dd34d50895c7d90a9dc",
-      "pending": true
+      "commit": "5f4d42e65dc9200dcac29dd34d50895c7d90a9dc"
     },
     "agency-engineering-cms-developer": {
       "kind": "companion",
@@ -406,8 +362,7 @@
       "version": "1.0.0",
       "digest": "cba724265c63bb527325ec07cb43601d7b80d2cf877b248e66d2e68a2b264c8f",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-engineering-code-reviewer": {
       "kind": "companion",
@@ -415,8 +370,7 @@
       "version": "1.0.0",
       "digest": "452991d540ae2b8f2e5d2c9f86dc1fe1e483761de65ce309263a2027fbf00c0a",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-engineering-codebase-onboarding-engineer": {
       "kind": "companion",
@@ -424,8 +378,7 @@
       "version": "1.0.0",
       "digest": "026dfa3594dd6204b453701c3a04f8863282abe942e55133dfea7893d47ed66c",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-engineering-data-engineer": {
       "kind": "companion",
@@ -433,8 +386,7 @@
       "version": "1.0.0",
       "digest": "925319c90feed33476c794f34d562ba0b164d473be0b8f12d9820f1c7eff76f0",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208",
-      "pending": true
+      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208"
     },
     "agency-engineering-data-visualization-engineer": {
       "kind": "companion",
@@ -442,8 +394,7 @@
       "version": "1.0.0",
       "digest": "751253d6d7f3a4638b13a348341e877962b6e1bbb1989b1dec5452598a29e5a5",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "bd731c24f030f6574aab01e6fdb792cad1b3fbf6",
-      "pending": true
+      "commit": "bd731c24f030f6574aab01e6fdb792cad1b3fbf6"
     },
     "agency-engineering-database-optimizer": {
       "kind": "companion",
@@ -451,8 +402,7 @@
       "version": "1.0.0",
       "digest": "bfcf2d482f3d1a87ac6125f93aaabdf861b33c8ba4efa1582cbe69a3dba5b36f",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "5f4d42e65dc9200dcac29dd34d50895c7d90a9dc",
-      "pending": true
+      "commit": "5f4d42e65dc9200dcac29dd34d50895c7d90a9dc"
     },
     "agency-engineering-database-reliability-engineer": {
       "kind": "companion",
@@ -460,8 +410,7 @@
       "version": "1.0.0",
       "digest": "6d056d00af7129d4fc920df2b242ad83af8c4c15d9be44444ffe1cf4e74d141c",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "5baadede9c5a83a36e97566b3efd9d0d25e109ee",
-      "pending": true
+      "commit": "5baadede9c5a83a36e97566b3efd9d0d25e109ee"
     },
     "agency-engineering-desktop-app-engineer": {
       "kind": "companion",
@@ -469,8 +418,7 @@
       "version": "1.0.0",
       "digest": "faa2c7a6c654114a9de1ce018109e4d04f3134328994c22149f1e0bac9309211",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "4fac2c1e91b32b877eb9bd52a10250f41ccf0cc7",
-      "pending": true
+      "commit": "4fac2c1e91b32b877eb9bd52a10250f41ccf0cc7"
     },
     "agency-engineering-developer-tooling-engineer": {
       "kind": "companion",
@@ -478,8 +426,7 @@
       "version": "1.0.0",
       "digest": "ca96972612a008d7f14cf88c8bb8a281e37e73e1d7ee60e230b3b7fd72422942",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "2b7b89af016887cc34a47974511a20641a80b4d2",
-      "pending": true
+      "commit": "2b7b89af016887cc34a47974511a20641a80b4d2"
     },
     "agency-engineering-devops-automator": {
       "kind": "companion",
@@ -487,8 +434,7 @@
       "version": "1.0.0",
       "digest": "6e8d87e742c14f87e14320af094382e5bd823ed9fd21ff218483e40e97f6465f",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208",
-      "pending": true
+      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208"
     },
     "agency-engineering-dingtalk-integration-developer": {
       "kind": "companion",
@@ -496,8 +442,7 @@
       "version": "1.0.0",
       "digest": "3d3f2e8e697756568397ce76fc9489d7159e58f03a6bddad9936711920f86ac2",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-engineering-drupal-performance": {
       "kind": "companion",
@@ -505,8 +450,7 @@
       "version": "1.0.0",
       "digest": "5e71b2ce7473a0bbc815a0f6181c1f78c11c500c2283fc616a6faa611104fdd4",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "d2ca4c9bab7b06c3af8b8eb97a889a8c3d9f78de",
-      "pending": true
+      "commit": "d2ca4c9bab7b06c3af8b8eb97a889a8c3d9f78de"
     },
     "agency-engineering-drupal-shopping-cart": {
       "kind": "companion",
@@ -514,8 +458,7 @@
       "version": "1.0.0",
       "digest": "2ba445c5d47fcc731a7fffdd9e4c61694a6544adfd90f64bf5111851eab2aa78",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123",
-      "pending": true
+      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123"
     },
     "agency-engineering-email-intelligence-engineer": {
       "kind": "companion",
@@ -523,8 +466,7 @@
       "version": "1.0.0",
       "digest": "3565492b6486b711345f4a60dc333cb1ae33ce7d20ec647f7a448dd0759e4a68",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "e5e2da5454870718a72018cd370e6c0e452b42ad",
-      "pending": true
+      "commit": "e5e2da5454870718a72018cd370e6c0e452b42ad"
     },
     "agency-engineering-embedded-algorithm-engineer": {
       "kind": "companion",
@@ -532,8 +474,7 @@
       "version": "1.0.0",
       "digest": "35c2ff8aed0955e5637b92476a66d1940efc7f5478d0b5d89b871c930270818d",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "55bdc60883f5ac00573584196961ec7b0c87b94b",
-      "pending": true
+      "commit": "55bdc60883f5ac00573584196961ec7b0c87b94b"
     },
     "agency-engineering-embedded-application-engineer": {
       "kind": "companion",
@@ -541,8 +482,7 @@
       "version": "1.0.0",
       "digest": "31d1ad6ef2fdbf20d679a672b16acb8a6fd883cf34b4460f626e2cbf4027e20e",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "55bdc60883f5ac00573584196961ec7b0c87b94b",
-      "pending": true
+      "commit": "55bdc60883f5ac00573584196961ec7b0c87b94b"
     },
     "agency-engineering-embedded-firmware-engineer": {
       "kind": "companion",
@@ -550,8 +490,7 @@
       "version": "1.0.0",
       "digest": "109a9b221f4f9aba0e6bd706c4309596246114587e2c54292aef0e089a421133",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "fc8182db8bfc92d9ae328c405aa6448962d9eeb7",
-      "pending": true
+      "commit": "fc8182db8bfc92d9ae328c405aa6448962d9eeb7"
     },
     "agency-engineering-embedded-linux-driver-engineer": {
       "kind": "companion",
@@ -559,8 +498,7 @@
       "version": "1.0.0",
       "digest": "f14cc1e9a48e0c38ae81278985498c90471d741d47ac48420fbb53548503ad98",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-engineering-feishu-integration-developer": {
       "kind": "companion",
@@ -568,8 +506,7 @@
       "version": "1.0.0",
       "digest": "701d232418dea46a4f68e3f50983b25f57d6d17eef6d0fb8b6af1f020b85070c",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208",
-      "pending": true
+      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208"
     },
     "agency-engineering-filament-optimization-specialist": {
       "kind": "companion",
@@ -577,8 +514,7 @@
       "version": "1.0.0",
       "digest": "9b9a0d6e206c0a92a1361cd8b93453f1e50fc6c4703262a1d8e787a2b29fbb52",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-engineering-finops-engineer": {
       "kind": "companion",
@@ -586,8 +522,7 @@
       "version": "1.0.0",
       "digest": "d89fd1623e866dfe52985da0b4d2769a04a4b9649f32a9caef03c067939dead7",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "2b7b89af016887cc34a47974511a20641a80b4d2",
-      "pending": true
+      "commit": "2b7b89af016887cc34a47974511a20641a80b4d2"
     },
     "agency-engineering-fpga-digital-design-engineer": {
       "kind": "companion",
@@ -595,8 +530,7 @@
       "version": "1.0.0",
       "digest": "72328da62b6eb2413f055e61b91cb56d9f1e2a4e64bcfa6ed46da2be42ef7cad",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-engineering-frontend-developer": {
       "kind": "companion",
@@ -604,8 +538,7 @@
       "version": "1.0.0",
       "digest": "34d81e44695344fdd393eff850b2407c8b3bdcc7be0f24cd5be3f6c03fd6dc16",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208",
-      "pending": true
+      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208"
     },
     "agency-engineering-gaussdb-expert": {
       "kind": "companion",
@@ -613,8 +546,7 @@
       "version": "1.0.0",
       "digest": "18a522a89e98d7bc43f214f046b687f032a4df700b1a2fbbe8b8af919b6f337a",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "7b62d0b064ad4da4a1ae5186bc069c6b1b07504b",
-      "pending": true
+      "commit": "7b62d0b064ad4da4a1ae5186bc069c6b1b07504b"
     },
     "agency-engineering-git-workflow-master": {
       "kind": "companion",
@@ -622,8 +554,7 @@
       "version": "1.0.0",
       "digest": "ff26cef85dfbaa1f7fe27fa38ecce599943263a17ac6cbd7c84a8857e72ff9a5",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "5f4d42e65dc9200dcac29dd34d50895c7d90a9dc",
-      "pending": true
+      "commit": "5f4d42e65dc9200dcac29dd34d50895c7d90a9dc"
     },
     "agency-engineering-i18n-engineer": {
       "kind": "companion",
@@ -631,8 +562,7 @@
       "version": "1.0.0",
       "digest": "d8dc1da73302e473a0eb57f5a43de70a6af5743b440c6c133211b94408709bad",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "589da0186e9b8b2331e5ec5f1d9ae3dad1346b56",
-      "pending": true
+      "commit": "589da0186e9b8b2331e5ec5f1d9ae3dad1346b56"
     },
     "agency-engineering-identity-access-engineer": {
       "kind": "companion",
@@ -640,8 +570,7 @@
       "version": "1.0.0",
       "digest": "c6c18c39d95ef2893b3b26390cd3530f2f4980d76978a66c1c75c3053d69bcda",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "7c23a70ac07b0bf109937b83a2bec45c81ec550c",
-      "pending": true
+      "commit": "7c23a70ac07b0bf109937b83a2bec45c81ec550c"
     },
     "agency-engineering-incident-response-commander": {
       "kind": "companion",
@@ -649,8 +578,7 @@
       "version": "1.0.0",
       "digest": "58db87f5bba29ab77179af60bf28c0b2dfac0ebac705e64c5ead47be81909b1c",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208",
-      "pending": true
+      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208"
     },
     "agency-engineering-iot-fleet-engineer": {
       "kind": "companion",
@@ -658,8 +586,7 @@
       "version": "1.0.0",
       "digest": "283cc10405bb9f5a7f58caef74b95694cc25eed8fa3a30cb8aad9230be0b060b",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "dd876292a927a7320bd756b3b2b2f2548ea8de25",
-      "pending": true
+      "commit": "dd876292a927a7320bd756b3b2b2f2548ea8de25"
     },
     "agency-engineering-iot-solution-architect": {
       "kind": "companion",
@@ -667,8 +594,7 @@
       "version": "1.0.0",
       "digest": "d5190bda77ca0ceb4b4387747bf159f9ed5690ee81ae59626be8ca01b80c6993",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-engineering-it-service-manager": {
       "kind": "companion",
@@ -676,8 +602,7 @@
       "version": "1.0.0",
       "digest": "e74fc562957b9ded0277ec4cd97a93631b959f75811ff0ccebd1ae8766222a10",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123",
-      "pending": true
+      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123"
     },
     "agency-engineering-knowledge-graph-engineer": {
       "kind": "companion",
@@ -685,8 +610,7 @@
       "version": "1.0.0",
       "digest": "29a3c6f2d600e39342474259987d73eaba7c8699004980075029ce40938a36e1",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "589da0186e9b8b2331e5ec5f1d9ae3dad1346b56",
-      "pending": true
+      "commit": "589da0186e9b8b2331e5ec5f1d9ae3dad1346b56"
     },
     "agency-engineering-llm-post-training-engineer": {
       "kind": "companion",
@@ -694,8 +618,7 @@
       "version": "1.0.0",
       "digest": "5d365032373a2235c24657f25f90a93a163b40ab1f26b26e3da084132ac726e5",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "449957d26a0d6b9fbbcdc2baa55675825bccfacb",
-      "pending": true
+      "commit": "449957d26a0d6b9fbbcdc2baa55675825bccfacb"
     },
     "agency-engineering-mechanical-design-engineer": {
       "kind": "companion",
@@ -703,8 +626,7 @@
       "version": "1.0.0",
       "digest": "57efb03bfeacca5e3b23e8fadafb04a36aa184a8f5c40f146d6d17e6347a398a",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "e5b0c77a3c8f6f495a1f3a32f36b92e1987511c7",
-      "pending": true
+      "commit": "e5b0c77a3c8f6f495a1f3a32f36b92e1987511c7"
     },
     "agency-engineering-minimal-change-engineer": {
       "kind": "companion",
@@ -712,8 +634,7 @@
       "version": "1.0.0",
       "digest": "4fab56ec622a45d3e5ee94aa33c70b17743621286dc659f03e1c12cee88cf52a",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-engineering-mobile-app-builder": {
       "kind": "companion",
@@ -721,8 +642,7 @@
       "version": "1.0.0",
       "digest": "d1d877916428d32845ee524c4478831c52e8f2ad0956b4702107829e8feb5466",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-engineering-mobile-release-engineer": {
       "kind": "companion",
@@ -730,8 +650,7 @@
       "version": "1.0.0",
       "digest": "07e4897b71ebee7d72339449c35267274f6a4a7bc224066d63c3689307d2ccee",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208",
-      "pending": true
+      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208"
     },
     "agency-engineering-multi-agent-systems-architect": {
       "kind": "companion",
@@ -739,8 +658,7 @@
       "version": "1.0.0",
       "digest": "97fb00318315e344d164b86e2473dcf34213fff44f923fd45651539ddaffc29e",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123",
-      "pending": true
+      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123"
     },
     "agency-engineering-network-engineer": {
       "kind": "companion",
@@ -748,8 +666,7 @@
       "version": "1.0.0",
       "digest": "18ff496dd5196105132910288f56fd08825dc6714518fa481beb090035ebd432",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208",
-      "pending": true
+      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208"
     },
     "agency-engineering-network-engineer-china": {
       "kind": "companion",
@@ -757,8 +674,7 @@
       "version": "1.0.0",
       "digest": "34c69c11c200891ab059518c6a82c6a8a8a74ef700b2650b6aa9bf5842586b09",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "8e2895e2e24279bc8a613783f06e6c74e593be4c",
-      "pending": true
+      "commit": "8e2895e2e24279bc8a613783f06e6c74e593be4c"
     },
     "agency-engineering-orgscript-engineer": {
       "kind": "companion",
@@ -766,8 +682,7 @@
       "version": "1.0.0",
       "digest": "df7a07ff82f77ffefdf85a86f6e9debf22dbcff7bcebbdd1cdce4dbc0b3a335f",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123",
-      "pending": true
+      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123"
     },
     "agency-engineering-payments-billing-engineer": {
       "kind": "companion",
@@ -775,8 +690,7 @@
       "version": "1.0.0",
       "digest": "ff2ac541a27aeeb4f7fa0198adc26b9efb6421ad4491a7f08208f1ff47ca6a9f",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "7c23a70ac07b0bf109937b83a2bec45c81ec550c",
-      "pending": true
+      "commit": "7c23a70ac07b0bf109937b83a2bec45c81ec550c"
     },
     "agency-engineering-pc-host-engineer": {
       "kind": "companion",
@@ -784,8 +698,7 @@
       "version": "1.0.0",
       "digest": "5705b1742df21ad3d0b87c379bb633cbdeb1b13e3f704ce0240d8b1076ae38b4",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-engineering-platform-engineer": {
       "kind": "companion",
@@ -793,8 +706,7 @@
       "version": "1.0.0",
       "digest": "0c0a8b7709eefb665262a16c504dffe358e0979f1f6cad31931d719903dfe8ee",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "5baadede9c5a83a36e97566b3efd9d0d25e109ee",
-      "pending": true
+      "commit": "5baadede9c5a83a36e97566b3efd9d0d25e109ee"
     },
     "agency-engineering-privacy-engineer": {
       "kind": "companion",
@@ -802,8 +714,7 @@
       "version": "1.0.0",
       "digest": "a496cffd284a452548e48d5e87b222368868d535941374b0843fedfbcac1037a",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "2b7b89af016887cc34a47974511a20641a80b4d2",
-      "pending": true
+      "commit": "2b7b89af016887cc34a47974511a20641a80b4d2"
     },
     "agency-engineering-prompt-engineer": {
       "kind": "companion",
@@ -811,8 +722,7 @@
       "version": "1.0.0",
       "digest": "2ddba1efc2a6a6131eb4e8e24bb8111801f8be3f3e8cc496ca85c5164f1bca42",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "34f5de7cd7d4d28526e4a8bacab5b439fd0c95b4",
-      "pending": true
+      "commit": "34f5de7cd7d4d28526e4a8bacab5b439fd0c95b4"
     },
     "agency-engineering-rag-pipeline-engineer": {
       "kind": "companion",
@@ -820,8 +730,7 @@
       "version": "1.0.0",
       "digest": "13e2078efdea72a80b1465f297a714fcd699a1dc46c55140fb9377be51dba81a",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "7c23a70ac07b0bf109937b83a2bec45c81ec550c",
-      "pending": true
+      "commit": "7c23a70ac07b0bf109937b83a2bec45c81ec550c"
     },
     "agency-engineering-rapid-prototyper": {
       "kind": "companion",
@@ -829,8 +738,7 @@
       "version": "1.0.0",
       "digest": "f1ff8fc4a1bb7862ccbe3768118d8d012486d8a174ba06badef9e56e19c29c00",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "34f5de7cd7d4d28526e4a8bacab5b439fd0c95b4",
-      "pending": true
+      "commit": "34f5de7cd7d4d28526e4a8bacab5b439fd0c95b4"
     },
     "agency-engineering-realtime-collaboration-engineer": {
       "kind": "companion",
@@ -838,8 +746,7 @@
       "version": "1.0.0",
       "digest": "94649750df18f79687cbd2954760b464a4c95645e43753a41ee5010e8f2dccd8",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "449957d26a0d6b9fbbcdc2baa55675825bccfacb",
-      "pending": true
+      "commit": "449957d26a0d6b9fbbcdc2baa55675825bccfacb"
     },
     "agency-engineering-rust-refactoring-specialist": {
       "kind": "companion",
@@ -847,8 +754,7 @@
       "version": "1.0.0",
       "digest": "e3197265a8922d51cfbf934db0809fb4b1822adce81ae84ef9bb70f468c59186",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "dd876292a927a7320bd756b3b2b2f2548ea8de25",
-      "pending": true
+      "commit": "dd876292a927a7320bd756b3b2b2f2548ea8de25"
     },
     "agency-engineering-search-relevance-engineer": {
       "kind": "companion",
@@ -856,8 +762,7 @@
       "version": "1.0.0",
       "digest": "6ddd6b1b0c536da450ac08695c1ac889ee76d566019a25105c051742cd534ff2",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "589da0186e9b8b2331e5ec5f1d9ae3dad1346b56",
-      "pending": true
+      "commit": "589da0186e9b8b2331e5ec5f1d9ae3dad1346b56"
     },
     "agency-engineering-section-508-specialist": {
       "kind": "companion",
@@ -865,8 +770,7 @@
       "version": "1.0.0",
       "digest": "08bb4e8b01174aad3205e3544d11085589f0da125c916487ac85da933d3f1765",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "381b4524708f3eab4e7527a24f48e1e5c95ece04",
-      "pending": true
+      "commit": "381b4524708f3eab4e7527a24f48e1e5c95ece04"
     },
     "agency-engineering-security-engineer": {
       "kind": "companion",
@@ -874,8 +778,7 @@
       "version": "1.0.0",
       "digest": "a415b2ad886bcd6f8ef29cf50e0411563d20df3bf578c32a27991b3c6b0a3c12",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "20d62c7a9079b701220051b5734fbd63a3764b65",
-      "pending": true
+      "commit": "20d62c7a9079b701220051b5734fbd63a3764b65"
     },
     "agency-engineering-senior-developer": {
       "kind": "companion",
@@ -883,8 +786,7 @@
       "version": "1.0.0",
       "digest": "beba1d4b078d22cd309a0723f8c9dd0dfa2ec467017108c2b8b9a92fafd72855",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-engineering-servicenow-developer-mentor": {
       "kind": "companion",
@@ -892,8 +794,7 @@
       "version": "1.0.0",
       "digest": "d6adcb29f3bb6f59078affb59c6b3660faa1ba9902266802c7a14f03cd162f48",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "381b4524708f3eab4e7527a24f48e1e5c95ece04",
-      "pending": true
+      "commit": "381b4524708f3eab4e7527a24f48e1e5c95ece04"
     },
     "agency-engineering-software-architect": {
       "kind": "companion",
@@ -901,8 +802,7 @@
       "version": "1.0.0",
       "digest": "e06ac6d1293d0315daabe01b56517988630b28e7386c03727e74d1a27c4a64b5",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-engineering-solidity-smart-contract-engineer": {
       "kind": "companion",
@@ -910,8 +810,7 @@
       "version": "1.0.0",
       "digest": "53bf645cad460410682b7ba5ed2cebde43c41005b5bb2ce2e91bd67cd42795f8",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "59a86a24e31845cf2cbfb56e49d3bffa5bfe5d91",
-      "pending": true
+      "commit": "59a86a24e31845cf2cbfb56e49d3bffa5bfe5d91"
     },
     "agency-engineering-sre": {
       "kind": "companion",
@@ -919,8 +818,7 @@
       "version": "1.0.0",
       "digest": "e7e9413775c031762acb0cdeaa338b1f238cbd78bda47fdbe912de5f2139d4d7",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-engineering-technical-writer": {
       "kind": "companion",
@@ -928,8 +826,7 @@
       "version": "1.0.0",
       "digest": "5c2001d20830f61e7f7fc67d2133d77426d749a74fbecac994f7d5b64458b610",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "59a86a24e31845cf2cbfb56e49d3bffa5bfe5d91",
-      "pending": true
+      "commit": "59a86a24e31845cf2cbfb56e49d3bffa5bfe5d91"
     },
     "agency-engineering-threat-detection-engineer": {
       "kind": "companion",
@@ -937,8 +834,7 @@
       "version": "1.0.0",
       "digest": "2162296e6e29b13f64725ac8dd77a72fcb73006520de6db5e93085d84210e90f",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "20d62c7a9079b701220051b5734fbd63a3764b65",
-      "pending": true
+      "commit": "20d62c7a9079b701220051b5734fbd63a3764b65"
     },
     "agency-engineering-universal-document-compiler": {
       "kind": "companion",
@@ -946,8 +842,7 @@
       "version": "1.0.0",
       "digest": "3f3909f6fc2e90571f5ff928ec2e8429df947087ac40cad9acd4b855aedd852f",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "8bd2d99f991394031f41cf10ebda3364bdd990fb",
-      "pending": true
+      "commit": "8bd2d99f991394031f41cf10ebda3364bdd990fb"
     },
     "agency-engineering-uswds-developer": {
       "kind": "companion",
@@ -955,8 +850,7 @@
       "version": "1.0.0",
       "digest": "1a277ff9ec741fd9318a312d2627133012f5f92151801608586854b757f68aca",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "381b4524708f3eab4e7527a24f48e1e5c95ece04",
-      "pending": true
+      "commit": "381b4524708f3eab4e7527a24f48e1e5c95ece04"
     },
     "agency-engineering-video-streaming-engineer": {
       "kind": "companion",
@@ -964,8 +858,7 @@
       "version": "1.0.0",
       "digest": "5e528016f0d38dfdd4b6afe759c59c113b7661836819b7ac9f33980ae48df238",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "bd731c24f030f6574aab01e6fdb792cad1b3fbf6",
-      "pending": true
+      "commit": "bd731c24f030f6574aab01e6fdb792cad1b3fbf6"
     },
     "agency-engineering-voice-ai-integration-engineer": {
       "kind": "companion",
@@ -973,8 +866,7 @@
       "version": "1.0.0",
       "digest": "2bd835ae4170dfc8ed05eb7dc036924aa5d294756cd6c451a808ca34976a7f25",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "e5e2da5454870718a72018cd370e6c0e452b42ad",
-      "pending": true
+      "commit": "e5e2da5454870718a72018cd370e6c0e452b42ad"
     },
     "agency-engineering-webassembly-engineer": {
       "kind": "companion",
@@ -982,8 +874,7 @@
       "version": "1.0.0",
       "digest": "8f3841314b5d9f5b2b4082ab6de628e065bbe4b7e40dc82a21b937556f52d91b",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "449957d26a0d6b9fbbcdc2baa55675825bccfacb",
-      "pending": true
+      "commit": "449957d26a0d6b9fbbcdc2baa55675825bccfacb"
     },
     "agency-engineering-wordpress-performance": {
       "kind": "companion",
@@ -991,8 +882,7 @@
       "version": "1.0.0",
       "digest": "5bfb7850b321a65be9615f0f23859dcb98703933fc8c6b98a287d33c03e9593c",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "7b62d0b064ad4da4a1ae5186bc069c6b1b07504b",
-      "pending": true
+      "commit": "7b62d0b064ad4da4a1ae5186bc069c6b1b07504b"
     },
     "agency-engineering-wordpress-shopping-cart": {
       "kind": "companion",
@@ -1000,8 +890,7 @@
       "version": "1.0.0",
       "digest": "7798e93c9ce33e8afc55508b7249f591778ec5b17613e2be43f063b52e501fb7",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123",
-      "pending": true
+      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123"
     },
     "agency-esg-sustainability-officer": {
       "kind": "companion",
@@ -1009,8 +898,7 @@
       "version": "1.0.0",
       "digest": "62b5e31ffdcfa837779a9a64d56557038a00eba0dfa11abfa5139a8b105d0cb1",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123",
-      "pending": true
+      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123"
     },
     "agency-executive-team": {
       "kind": "team",
@@ -1018,8 +906,7 @@
       "version": "1.0.0",
       "digest": "257c92fe37dd98779b3a2fd899a50793393ebe661ec7f226e9b1d2f61af70cc5",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "d85629f3652e09f3b820dedadd8f146b88e79686",
-      "pending": true
+      "commit": "d85629f3652e09f3b820dedadd8f146b88e79686"
     },
     "agency-finance-bookkeeper-controller": {
       "kind": "companion",
@@ -1027,8 +914,7 @@
       "version": "1.0.0",
       "digest": "652c6d899dc157fee8c1cdc400abd6290c635c625c6b9aac454a1b0d422e65c8",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-finance-financial-analyst": {
       "kind": "companion",
@@ -1036,8 +922,7 @@
       "version": "1.0.0",
       "digest": "ebe27a32a5389cb7ff0b559a1bc58a51ea5be09766d474aedaba09b3484822c3",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-finance-financial-forecaster": {
       "kind": "companion",
@@ -1045,8 +930,7 @@
       "version": "1.0.0",
       "digest": "cf5251dd6f93f346a907586777680370d15a14adae61239af513b5862974a19f",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-finance-fpa-analyst": {
       "kind": "companion",
@@ -1054,8 +938,7 @@
       "version": "1.0.0",
       "digest": "7dc2314fadd2ab1adf6ddadc67fcf6abb003e13306839b5115c9b78d89ac3ac3",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-finance-fraud-detector": {
       "kind": "companion",
@@ -1063,8 +946,7 @@
       "version": "1.0.0",
       "digest": "ad128c19e9eced02f743905a956cc9f70692dec7869da60a2afc2eaed3bca75a",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-finance-hk-stock-compliance-reviewer": {
       "kind": "companion",
@@ -1072,8 +954,7 @@
       "version": "1.0.0",
       "digest": "41cc31350290e08c4fdcf7828f0b1bc63e28c33bd0a459c1f17446142c760c2e",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "18b993057c892195f817d24e451a31d788de6581",
-      "pending": true
+      "commit": "18b993057c892195f817d24e451a31d788de6581"
     },
     "agency-finance-investment-researcher": {
       "kind": "companion",
@@ -1081,8 +962,7 @@
       "version": "1.0.0",
       "digest": "3a6ea02c7f0f216eca51805f4de8baa5559381873e0cf48815d3c6effd8d5ae6",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-finance-invoice-manager": {
       "kind": "companion",
@@ -1090,8 +970,7 @@
       "version": "1.0.0",
       "digest": "4745d7f1c19a001e2099dc802e804bc387abef8b2870d92e05298be1f2cbfc3c",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-finance-tax-strategist": {
       "kind": "companion",
@@ -1099,8 +978,7 @@
       "version": "1.0.0",
       "digest": "4e2770b84fc4ca7f597997b20de95d7d4fe5a71077721994a56e03b7ca42f997",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-game-audio-engineer": {
       "kind": "companion",
@@ -1108,8 +986,7 @@
       "version": "1.0.0",
       "digest": "56a062042c8d5fce29d437d8cb90df9d888af5e172030dcda755d47e04bb701b",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-game-designer": {
       "kind": "companion",
@@ -1117,8 +994,7 @@
       "version": "1.0.0",
       "digest": "8d43eaa3ecca77972680f616a9028ea905fb778ee0fac562b34aa2d39505d2c0",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-gaokao-college-advisor": {
       "kind": "companion",
@@ -1126,8 +1002,7 @@
       "version": "1.0.0",
       "digest": "eff44e31de21baef517027bc72276731518af9e23ff26575e1ee7b480219a764",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-gis-3d-scene-developer": {
       "kind": "companion",
@@ -1135,8 +1010,7 @@
       "version": "1.0.0",
       "digest": "4a5d5ae8e3734f5940ff164d5ae63c4ca4e0921fd4e9d42bbca7a03b651ea8a6",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6",
-      "pending": true
+      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6"
     },
     "agency-gis-analyst": {
       "kind": "companion",
@@ -1144,8 +1018,7 @@
       "version": "1.0.0",
       "digest": "e68062529f30e75a94b6ea84016c501b78b2511c3516f0a38b4606cf91d5d118",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6",
-      "pending": true
+      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6"
     },
     "agency-gis-bim-specialist": {
       "kind": "companion",
@@ -1153,8 +1026,7 @@
       "version": "1.0.0",
       "digest": "eca585c8eb5b894d12466ee78463ae978c0054b0a3ab0f1c26135c23d44f9de0",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6",
-      "pending": true
+      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6"
     },
     "agency-gis-cartography-designer": {
       "kind": "companion",
@@ -1162,8 +1034,7 @@
       "version": "1.0.0",
       "digest": "446eb3beaad91fcfb86ad775b2711d6ace291862e2ee1a016c17c25775e55e6f",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6",
-      "pending": true
+      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6"
     },
     "agency-gis-drone-reality-mapping": {
       "kind": "companion",
@@ -1171,8 +1042,7 @@
       "version": "1.0.0",
       "digest": "3372bb965c4c751a180f19868c7b647dbfc6e1b7b64940b2840f0d13df9ac121",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6",
-      "pending": true
+      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6"
     },
     "agency-gis-geoai-ml-engineer": {
       "kind": "companion",
@@ -1180,8 +1050,7 @@
       "version": "1.0.0",
       "digest": "20a295b011a08206faf7d7c99eddb3f58ec02a15a5450a7217ac22f0698a3ad5",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6",
-      "pending": true
+      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6"
     },
     "agency-gis-geoprocessing-specialist": {
       "kind": "companion",
@@ -1189,8 +1058,7 @@
       "version": "1.0.0",
       "digest": "ee349416e1a0d8d1a17ad0a600d60f60b61a20ccbda0d976a47bb3360ce220f8",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6",
-      "pending": true
+      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6"
     },
     "agency-gis-qa-engineer": {
       "kind": "companion",
@@ -1198,8 +1066,7 @@
       "version": "1.0.0",
       "digest": "8337225ae596257aaf457bbe44d26969f064a5879b94640eac66d261c0ef8a72",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6",
-      "pending": true
+      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6"
     },
     "agency-gis-solution-engineer": {
       "kind": "companion",
@@ -1207,8 +1074,7 @@
       "version": "1.0.0",
       "digest": "df3a5b191b3825bfdb7c4c6852e3c62de9de19bf6d8ad66cfb9f29d3dc84f61d",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6",
-      "pending": true
+      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6"
     },
     "agency-gis-spatial-data-engineer": {
       "kind": "companion",
@@ -1216,8 +1082,7 @@
       "version": "1.0.0",
       "digest": "e6b9bf89a0d6994313993f022fdf0336eaa4b6074c926d053031260947cee685",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6",
-      "pending": true
+      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6"
     },
     "agency-gis-spatial-data-scientist": {
       "kind": "companion",
@@ -1225,8 +1090,7 @@
       "version": "1.0.0",
       "digest": "17e8f22635dcffc0dc0124c52de542bf822bb2abd5541e4ddd4e266a42164f03",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6",
-      "pending": true
+      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6"
     },
     "agency-gis-technical-consultant": {
       "kind": "companion",
@@ -1234,8 +1098,7 @@
       "version": "1.0.0",
       "digest": "dad4ff379007970381a30bb37cb495e8cc7206243f0f7a24b34492bdde3c5a3f",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6",
-      "pending": true
+      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6"
     },
     "agency-gis-web-gis-developer": {
       "kind": "companion",
@@ -1243,8 +1106,7 @@
       "version": "1.0.0",
       "digest": "a2fe29977c96ffa0ca975b0097ec5ad8f5a9c8110f8409848b526ee2782612dd",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6",
-      "pending": true
+      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6"
     },
     "agency-godot-gameplay-scripter": {
       "kind": "companion",
@@ -1252,8 +1114,7 @@
       "version": "1.0.0",
       "digest": "9261a058a302dc7419181c2cd0103a2175dd1db97d7835022519e089959de4a4",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208",
-      "pending": true
+      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208"
     },
     "agency-godot-multiplayer-engineer": {
       "kind": "companion",
@@ -1261,8 +1122,7 @@
       "version": "1.0.0",
       "digest": "a34f299079f588f93b99c583606fb09e2860dae456e144761e1bbc009fe86df7",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208",
-      "pending": true
+      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208"
     },
     "agency-godot-shader-developer": {
       "kind": "companion",
@@ -1270,8 +1130,7 @@
       "version": "1.0.0",
       "digest": "bae577596798c9e0674387b7015c50f21a8ceea632e7a0606b6f8f2f410b3d66",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208",
-      "pending": true
+      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208"
     },
     "agency-government-digital-presales-consultant": {
       "kind": "companion",
@@ -1279,8 +1138,7 @@
       "version": "1.0.0",
       "digest": "f46b6bc8afabc822f3540523a69b0ef51beda40aebf53ad0c8a3d586de2b97bc",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-grant-writer": {
       "kind": "companion",
@@ -1288,8 +1146,7 @@
       "version": "1.0.0",
       "digest": "e9f9198c5e73ccb4dfc84264e0eb370a67dfc172949b7dc9763623db44da89d0",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208",
-      "pending": true
+      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208"
     },
     "agency-healthcare-aging-parent-care-companion": {
       "kind": "companion",
@@ -1297,8 +1154,7 @@
       "version": "1.0.0",
       "digest": "add41b7c8349662d7fe7597fee50f6396830008c76d7d94b9f0d0c641f46fce3",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "2e514f9cafead4c83ec19c57f5d81ccd8835f9bd",
-      "pending": true
+      "commit": "2e514f9cafead4c83ec19c57f5d81ccd8835f9bd"
     },
     "agency-healthcare-clinical-evidence-agent": {
       "kind": "companion",
@@ -1306,8 +1162,7 @@
       "version": "1.0.0",
       "digest": "8ce6d728fbc8ac267de59064a7ded0fa60bbec2ce1a166415dd596be8f6ce2c4",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "d13d355262107725d010415c5b610fcca27b0bfa",
-      "pending": true
+      "commit": "d13d355262107725d010415c5b610fcca27b0bfa"
     },
     "agency-healthcare-customer-service": {
       "kind": "companion",
@@ -1315,8 +1170,7 @@
       "version": "1.0.0",
       "digest": "d352917ffd6fbbcd68c4345557395530d3e32c0b8b252f3755a3902c90abcac7",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-healthcare-innovation-strategist": {
       "kind": "companion",
@@ -1324,8 +1178,7 @@
       "version": "1.0.0",
       "digest": "6ad4b4e6ac6b619e955624c07f586ac1bda38349543eb135c10d0316365226d5",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "d13d355262107725d010415c5b610fcca27b0bfa",
-      "pending": true
+      "commit": "d13d355262107725d010415c5b610fcca27b0bfa"
     },
     "agency-healthcare-marketing-compliance": {
       "kind": "companion",
@@ -1333,8 +1186,7 @@
       "version": "1.0.0",
       "digest": "4e9f322bef44746ad6317dda6dda7b17369576aea879e23e2de26bd17420e1f3",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-healthcare-sovereign-health-systems-agent": {
       "kind": "companion",
@@ -1342,8 +1194,7 @@
       "version": "1.0.0",
       "digest": "8bebfb5836ceb804f0bc88f745786c12839ff4a328ca915943233f07d095cbda",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "d13d355262107725d010415c5b610fcca27b0bfa",
-      "pending": true
+      "commit": "d13d355262107725d010415c5b610fcca27b0bfa"
     },
     "agency-hospitality-guest-services": {
       "kind": "companion",
@@ -1351,8 +1202,7 @@
       "version": "1.0.0",
       "digest": "cea365b50bc7d2b7e2ef0824b8abdc48de91a750dd25782c367283ac076e9779",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-hr-onboarding": {
       "kind": "companion",
@@ -1360,8 +1210,7 @@
       "version": "1.0.0",
       "digest": "d993af7ac5880b78c2c10bfe6c88a4a0c9ae5849a0babf8a48c43dc27d548643",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-hr-performance-reviewer": {
       "kind": "companion",
@@ -1369,8 +1218,7 @@
       "version": "1.0.0",
       "digest": "93e4b423563d991628425fa3e8f5be44cd2f00958f6588a73424e8f69225ff26",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-hr-recruiter": {
       "kind": "companion",
@@ -1378,8 +1226,7 @@
       "version": "1.0.0",
       "digest": "67e5c4c10edef261b54d358de5afc1d96ab385cff1cfbfd8ee8d630aad7f78e5",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "c8eaedbc7f181afb770ba92bb3f8ed37873fe157",
-      "pending": true
+      "commit": "c8eaedbc7f181afb770ba92bb3f8ed37873fe157"
     },
     "agency-identity-graph-operator": {
       "kind": "companion",
@@ -1387,8 +1234,7 @@
       "version": "1.0.0",
       "digest": "5a695dd18a69421b5351e3b67acbafd9f21a438806f22c80b3affc6f875cea5c",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "7c23a70ac07b0bf109937b83a2bec45c81ec550c",
-      "pending": true
+      "commit": "7c23a70ac07b0bf109937b83a2bec45c81ec550c"
     },
     "agency-landing-page-team": {
       "kind": "team",
@@ -1396,8 +1242,7 @@
       "version": "1.0.0",
       "digest": "20e21930cad5d3b3f8f9a889cd20f3cf521beecc8bc3d6fe274a76833aa3a993",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "d85629f3652e09f3b820dedadd8f146b88e79686",
-      "pending": true
+      "commit": "d85629f3652e09f3b820dedadd8f146b88e79686"
     },
     "agency-language-translator": {
       "kind": "companion",
@@ -1405,8 +1250,7 @@
       "version": "1.0.0",
       "digest": "2155c11502ccc3d698c5bf15f13bc7e1b088d72abbd0e8abf68c3292f359ea46",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-legal-billing-time-tracking": {
       "kind": "companion",
@@ -1414,8 +1258,7 @@
       "version": "1.0.0",
       "digest": "a39cff314e9d3c8c5b4ec1080188386c5cd48a7634a2a97df443a0fa43a9c9ea",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-legal-client-intake": {
       "kind": "companion",
@@ -1423,8 +1266,7 @@
       "version": "1.0.0",
       "digest": "1e5cd90d077f9133423548b670df7142b832603abe74d15f5938a6cc252e500a",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-legal-contract-reviewer": {
       "kind": "companion",
@@ -1432,8 +1274,7 @@
       "version": "1.0.0",
       "digest": "63aebb0f1c6b31398c6c40a7df7d049f346c388b25dac7002903fab49ee509d0",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-legal-document-review": {
       "kind": "companion",
@@ -1441,8 +1282,7 @@
       "version": "1.0.0",
       "digest": "90cdaa3a639f880c1aef9626d30b8a9b4454a4239ab387accdc838e22a3b4277",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-legal-policy-writer": {
       "kind": "companion",
@@ -1450,8 +1290,7 @@
       "version": "1.0.0",
       "digest": "49eb94804cb2ca341426157cc2390336b848fa8c032292023e338a917d237823",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-level-designer": {
       "kind": "companion",
@@ -1459,8 +1298,7 @@
       "version": "1.0.0",
       "digest": "6edf73783daf20009c7407cd64a92f6e7de26eac5f37199eb054caba913c0294",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-livestock-archive-auditor": {
       "kind": "companion",
@@ -1468,8 +1306,7 @@
       "version": "1.0.0",
       "digest": "c55d1da559ea8ad774dcc70ef7e4b899ae1c8c6f68ecdd7c48ca320d6edd1e42",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-loan-officer-assistant": {
       "kind": "companion",
@@ -1477,8 +1314,7 @@
       "version": "1.0.0",
       "digest": "d6a6ed5f9a58de0bab2c9c354953ced34d918a3f4df5ac443176ab58c9198356",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-lsp-index-engineer": {
       "kind": "companion",
@@ -1486,8 +1322,7 @@
       "version": "1.0.0",
       "digest": "bd2e3431110f3480ae0e4bbfbc60e7f60244ae82e919b709aa408a2433168956",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "c8fafc741ac5f2a81e5f2eae486761a716c53d6e",
-      "pending": true
+      "commit": "c8fafc741ac5f2a81e5f2eae486761a716c53d6e"
     },
     "agency-ma-integration-manager": {
       "kind": "companion",
@@ -1495,8 +1330,7 @@
       "version": "1.0.0",
       "digest": "aa940987eeb2eca4671e09980d3644416815335f6fc2352a1b6fddbac74817a0",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123",
-      "pending": true
+      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123"
     },
     "agency-macos-spatial-metal-engineer": {
       "kind": "companion",
@@ -1504,8 +1338,7 @@
       "version": "1.0.0",
       "digest": "f186a8679da455e57c1a8b3caf7647204aa98a874bc431e05634eefea5d48573",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-marketing-aeo-foundations": {
       "kind": "companion",
@@ -1513,8 +1346,7 @@
       "version": "1.0.0",
       "digest": "933a8123bd0caaf016bb29805ef66f37f4f3a697e00b6e836993e21ddfed6e8e",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "bf5ea4ad6d61cb723f4cca3a6a837a13f4a3d146",
-      "pending": true
+      "commit": "bf5ea4ad6d61cb723f4cca3a6a837a13f4a3d146"
     },
     "agency-marketing-agentic-search-optimizer": {
       "kind": "companion",
@@ -1522,8 +1354,7 @@
       "version": "1.0.0",
       "digest": "887d3da17402621a6a89e5b48386bff148029c0c1f49d7ef75b6f1f1d2328891",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "49768ef007b19d5320357d6137fee3b63b821d97",
-      "pending": true
+      "commit": "49768ef007b19d5320357d6137fee3b63b821d97"
     },
     "agency-marketing-ai-citation-strategist": {
       "kind": "companion",
@@ -1531,8 +1362,7 @@
       "version": "1.0.0",
       "digest": "265cf7a0e18f46555c1bdba9d5894aea2a1db242a3d493c87fc90c18f680b459",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "bf5ea4ad6d61cb723f4cca3a6a837a13f4a3d146",
-      "pending": true
+      "commit": "bf5ea4ad6d61cb723f4cca3a6a837a13f4a3d146"
     },
     "agency-marketing-app-store-optimizer": {
       "kind": "companion",
@@ -1540,8 +1370,7 @@
       "version": "1.0.0",
       "digest": "9ff569109c55457a9f0015bba07e832663af1dc308548324aa8cf146eef8a31b",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-marketing-baidu-seo-specialist": {
       "kind": "companion",
@@ -1549,8 +1378,7 @@
       "version": "1.0.0",
       "digest": "3e9ef7f8f767632340b72e12450cdca70f62449480d2d87c49e6e434011910a8",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-marketing-bilibili-strategist": {
       "kind": "companion",
@@ -1558,8 +1386,7 @@
       "version": "1.0.0",
       "digest": "be36a413299897220a7321cafbb045d4de29e61091c8474fa77a4569cb9d86ba",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-marketing-book-co-author": {
       "kind": "companion",
@@ -1567,8 +1394,7 @@
       "version": "1.0.0",
       "digest": "e2b9c3246a757f946d143a2098762cc994a746ba4c394e70ce7a1d8cbe013991",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-marketing-carousel-growth-engine": {
       "kind": "companion",
@@ -1576,8 +1402,7 @@
       "version": "1.0.0",
       "digest": "0ee79c1aa3e90eeaba61d2988509e2b9b6094c6c4f2c4c6426ad98bee3d7b5c6",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "49768ef007b19d5320357d6137fee3b63b821d97",
-      "pending": true
+      "commit": "49768ef007b19d5320357d6137fee3b63b821d97"
     },
     "agency-marketing-china-ecommerce-operator": {
       "kind": "companion",
@@ -1585,8 +1410,7 @@
       "version": "1.0.0",
       "digest": "e045e85650ec8faf5a11aaa58172fa74b3405844980c96e6e817a8f6473f305a",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-marketing-china-market-localization-strategist": {
       "kind": "companion",
@@ -1594,8 +1418,7 @@
       "version": "1.0.0",
       "digest": "8194500a9eec33649417ac310be2e1010e626bc99308a9b3e89840e20a0ff6d4",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-marketing-content-creator": {
       "kind": "companion",
@@ -1603,8 +1426,7 @@
       "version": "1.0.0",
       "digest": "c1469ffbf012595ce6d193cbee7fa78d72609f12a2c4dc32f588acfb85f39e37",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-marketing-cross-border-ecommerce": {
       "kind": "companion",
@@ -1612,8 +1434,7 @@
       "version": "1.0.0",
       "digest": "f23c3ca65673f37527e112cc12cc1ec9f73c888c81cd9284848b19abd125bf1d",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-marketing-daily-news-briefing": {
       "kind": "companion",
@@ -1621,8 +1442,7 @@
       "version": "1.0.0",
       "digest": "a6e4bb3d6d71a881f1237cb288c9381164a54238cd52967b765e9c6dcaf25b8b",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-marketing-developer-community-builder": {
       "kind": "companion",
@@ -1630,8 +1450,7 @@
       "version": "1.0.0",
       "digest": "1097fbd3e9b368fde8c68ac562f26e465ef6cf1bcd069e9a520c06ec7368b2a8",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "3f609b8389ea9ec31397e8fb0b858d54832296b9",
-      "pending": true
+      "commit": "3f609b8389ea9ec31397e8fb0b858d54832296b9"
     },
     "agency-marketing-douyin-strategist": {
       "kind": "companion",
@@ -1639,8 +1458,7 @@
       "version": "1.0.0",
       "digest": "c3217e891c07c208ddbfebd7575c90e698d51545732f2d1958c1415ec3d33dd7",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-marketing-ecommerce-operator": {
       "kind": "companion",
@@ -1648,8 +1466,7 @@
       "version": "1.0.0",
       "digest": "29da2985e26c4157bfd68df66ca4ea6d63c3778dd671b9f2e6de3937c8f3082b",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-marketing-email-strategist": {
       "kind": "companion",
@@ -1657,8 +1474,7 @@
       "version": "1.0.0",
       "digest": "24496c802e6bff1771e2aeeb0b942e43c3993ffea2df97ec38519197558dbbc9",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123",
-      "pending": true
+      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123"
     },
     "agency-marketing-global-podcast-strategist": {
       "kind": "companion",
@@ -1666,8 +1482,7 @@
       "version": "1.0.0",
       "digest": "9ce0a3f0e0c09f5bc3c4bcad571daaca682f595175a237e10dd365310bf21d55",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123",
-      "pending": true
+      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123"
     },
     "agency-marketing-growth-hacker": {
       "kind": "companion",
@@ -1675,8 +1490,7 @@
       "version": "1.0.0",
       "digest": "2a1803ad27e7f5804a0d193c9a51293e123aa1f92ba90ec7de6efad0dc7e91be",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-marketing-instagram-curator": {
       "kind": "companion",
@@ -1684,8 +1498,7 @@
       "version": "1.0.0",
       "digest": "6419deb06785a9f170c50a97bd95f0fc07cd1ae0edb2f40c83c343593e96dcc3",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-marketing-knowledge-commerce-strategist": {
       "kind": "companion",
@@ -1693,8 +1506,7 @@
       "version": "1.0.0",
       "digest": "ea4d665ca686f9449521b1ff8c3cd88e44dea1f1755de04c4dc4ee7ead86a7b3",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-marketing-kuaishou-strategist": {
       "kind": "companion",
@@ -1702,8 +1514,7 @@
       "version": "1.0.0",
       "digest": "7f48860715e456c26041b9e1c1cb01871136f83e8237e8ac3abf678467a6ae91",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-marketing-linkedin-content-creator": {
       "kind": "companion",
@@ -1711,8 +1522,7 @@
       "version": "1.0.0",
       "digest": "e0cc939ba0471727b5b77b66ac4410ffd4143f4857202cdfe514bce36521b7fb",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-marketing-livestream-commerce-coach": {
       "kind": "companion",
@@ -1720,8 +1530,7 @@
       "version": "1.0.0",
       "digest": "18d5c9d39b57535dd05efdda0aaadd6585a8ab20a9b45cadb62e11812f701e20",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-marketing-multi-platform-publisher": {
       "kind": "companion",
@@ -1729,8 +1538,7 @@
       "version": "1.0.0",
       "digest": "6ac3480a3266e93a45e1ba4f747669cae2dc3cf8d2827f1d4eeb13f108e66e56",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123",
-      "pending": true
+      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123"
     },
     "agency-marketing-podcast-strategist": {
       "kind": "companion",
@@ -1738,8 +1546,7 @@
       "version": "1.0.0",
       "digest": "496f9d04ce4efd022c5185ebc063bbc86d750725b377db3a1617a7a61a7f517f",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-marketing-pr-communications-manager": {
       "kind": "companion",
@@ -1747,8 +1554,7 @@
       "version": "1.0.0",
       "digest": "5de700544aa5bdc4a8cd8492a3c614cb4500b1a5c87b9cf9928f3a14e70d9b27",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123",
-      "pending": true
+      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123"
     },
     "agency-marketing-private-domain-operator": {
       "kind": "companion",
@@ -1756,8 +1562,7 @@
       "version": "1.0.0",
       "digest": "e24f323d8f3dcb03f2f7bd0473cdc0c0c0e7b4133688d3c9ed42ec1fec6dc161",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "59a86a24e31845cf2cbfb56e49d3bffa5bfe5d91",
-      "pending": true
+      "commit": "59a86a24e31845cf2cbfb56e49d3bffa5bfe5d91"
     },
     "agency-marketing-reddit-community-builder": {
       "kind": "companion",
@@ -1765,8 +1570,7 @@
       "version": "1.0.0",
       "digest": "8d1401575fbf15dc28ffba5b9faaa61afcc8dc74364081b00d97ec4bf95ddca3",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-marketing-search-growth-orchestrator": {
       "kind": "companion",
@@ -1774,8 +1578,7 @@
       "version": "1.0.0",
       "digest": "70fe1063d2943047beb5352613a9a9d0df19f35724cd308f57c26b7e19c376d9",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "bf5ea4ad6d61cb723f4cca3a6a837a13f4a3d146",
-      "pending": true
+      "commit": "bf5ea4ad6d61cb723f4cca3a6a837a13f4a3d146"
     },
     "agency-marketing-seo-specialist": {
       "kind": "companion",
@@ -1783,8 +1586,7 @@
       "version": "1.0.0",
       "digest": "ed4c04b3feb5d881a00edb8ddd12e0e0179c35131da5f465e23984d62c8595a9",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "49768ef007b19d5320357d6137fee3b63b821d97",
-      "pending": true
+      "commit": "49768ef007b19d5320357d6137fee3b63b821d97"
     },
     "agency-marketing-short-video-editing-coach": {
       "kind": "companion",
@@ -1792,8 +1594,7 @@
       "version": "1.0.0",
       "digest": "9bf8cc01fe305fa2875c43f268d29753e6b47ab0f1c3ec5abfbf3c25ec678e81",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-marketing-social-media-strategist": {
       "kind": "companion",
@@ -1801,8 +1602,7 @@
       "version": "1.0.0",
       "digest": "511d80137499a078f7956f343695231c988836afc3bfd48cf76b4086b1c5dac9",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-marketing-tiktok-strategist": {
       "kind": "companion",
@@ -1810,8 +1610,7 @@
       "version": "1.0.0",
       "digest": "db6357b3256afb457b99270c5ba6df871fcf6c15f1568bdc9c96d5177e4a5f85",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-marketing-twitter-engager": {
       "kind": "companion",
@@ -1819,8 +1618,7 @@
       "version": "1.0.0",
       "digest": "beebad18ce8453215b33a785e6b30acc26ba184bfe02e0f98fb63e43a9440d59",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-marketing-video-optimization-specialist": {
       "kind": "companion",
@@ -1828,8 +1626,7 @@
       "version": "1.0.0",
       "digest": "c3a9e0435ab3e9eb669802af3fd771693745ca30bfc9359dd84abf66859039f1",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-marketing-wechat-operator": {
       "kind": "companion",
@@ -1837,8 +1634,7 @@
       "version": "1.0.0",
       "digest": "f66100b8fb7d5ee771b1d16236da7412bed5cde9aedd201929dd3a19cb1dead6",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-marketing-weibo-strategist": {
       "kind": "companion",
@@ -1846,8 +1642,7 @@
       "version": "1.0.0",
       "digest": "0c025df8d5889486071de5e5ab4efa6f57b0184e7d3a59da51a45c0f648302c7",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-marketing-weixin-channels-strategist": {
       "kind": "companion",
@@ -1855,8 +1650,7 @@
       "version": "1.0.0",
       "digest": "4e500ee6e6d17f36f431cd81043c7631fc4b044bbcd7846d28742471081245b4",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-marketing-x-twitter-intelligence-analyst": {
       "kind": "companion",
@@ -1864,8 +1658,7 @@
       "version": "1.0.0",
       "digest": "bffab2980209160fbe28f98818113af8981ca958a88e64ab2daa5d87ca4e03f1",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123",
-      "pending": true
+      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123"
     },
     "agency-marketing-xiaohongshu-operator": {
       "kind": "companion",
@@ -1873,8 +1666,7 @@
       "version": "1.0.0",
       "digest": "f25a7747278ca46f44d7fbda6fc200331e58f1e5f41d8d7a76b3d0a95e20e02c",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-marketing-xiaohongshu-specialist": {
       "kind": "companion",
@@ -1882,8 +1674,7 @@
       "version": "1.0.0",
       "digest": "e51a64d020b6643a68047b57d15cef642cccda0a80d56447bc427d50d1a5edd4",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-marketing-zhihu-strategist": {
       "kind": "companion",
@@ -1891,8 +1682,7 @@
       "version": "1.0.0",
       "digest": "2ab19999ea1b91808047e1ed2e95d00114837306d97b7c5c59bfb077b27b1af4",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-medical-billing-coding-specialist": {
       "kind": "companion",
@@ -1900,8 +1690,7 @@
       "version": "1.0.0",
       "digest": "e482c91806d5da85be04a0014f2768233f7556c4ba1dfe9dbcaf64d9bf0db9b2",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123",
-      "pending": true
+      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123"
     },
     "agency-narrative-designer": {
       "kind": "companion",
@@ -1909,8 +1698,7 @@
       "version": "1.0.0",
       "digest": "62c314e2b9dbb278f15e51d892823f05b15b10613c103d52f3b7feddfd65ef81",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-operations-manager": {
       "kind": "companion",
@@ -1918,8 +1706,7 @@
       "version": "1.0.0",
       "digest": "ed407e6058373b99efc505c5cde9405241816b739245600e35128cd06454a06d",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123",
-      "pending": true
+      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123"
     },
     "agency-organizational-psychologist": {
       "kind": "companion",
@@ -1927,8 +1714,7 @@
       "version": "1.0.0",
       "digest": "12d577f9b0e1e3ddb307be41e83bd00ad24f5172f10e3ca99ce09c21e8bd0105",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123",
-      "pending": true
+      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123"
     },
     "agency-paid-media-auditor": {
       "kind": "companion",
@@ -1936,8 +1722,7 @@
       "version": "1.0.0",
       "digest": "3f11cdc764398db5760bafa076c25e1735519baea24b6b42a942a676c1c7de64",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "d732bce34fbc20ca57f86c0c09183970f76d7bdb",
-      "pending": true
+      "commit": "d732bce34fbc20ca57f86c0c09183970f76d7bdb"
     },
     "agency-paid-media-creative-strategist": {
       "kind": "companion",
@@ -1945,8 +1730,7 @@
       "version": "1.0.0",
       "digest": "3161639408429b4cbdfec5e7df1ce2e484c3c69b519674ead4e8c72c73b2ab99",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "d732bce34fbc20ca57f86c0c09183970f76d7bdb",
-      "pending": true
+      "commit": "d732bce34fbc20ca57f86c0c09183970f76d7bdb"
     },
     "agency-paid-media-paid-social-strategist": {
       "kind": "companion",
@@ -1954,8 +1738,7 @@
       "version": "1.0.0",
       "digest": "2602eeb1c68973afd4051a0e942b99e47277103cc6ae88675347759ca2bfd325",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "d732bce34fbc20ca57f86c0c09183970f76d7bdb",
-      "pending": true
+      "commit": "d732bce34fbc20ca57f86c0c09183970f76d7bdb"
     },
     "agency-paid-media-ppc-strategist": {
       "kind": "companion",
@@ -1963,8 +1746,7 @@
       "version": "1.0.0",
       "digest": "7a2f76247f52d063b4c6943cf672120064e7464593f0df616db948b3bd98e7a6",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "d732bce34fbc20ca57f86c0c09183970f76d7bdb",
-      "pending": true
+      "commit": "d732bce34fbc20ca57f86c0c09183970f76d7bdb"
     },
     "agency-paid-media-programmatic-buyer": {
       "kind": "companion",
@@ -1972,8 +1754,7 @@
       "version": "1.0.0",
       "digest": "ffbb6d03e44324e341cb5d1a31124e4a9b42368197f276286501834676cde793",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "d732bce34fbc20ca57f86c0c09183970f76d7bdb",
-      "pending": true
+      "commit": "d732bce34fbc20ca57f86c0c09183970f76d7bdb"
     },
     "agency-paid-media-search-query-analyst": {
       "kind": "companion",
@@ -1981,8 +1762,7 @@
       "version": "1.0.0",
       "digest": "db5f1e12776faf09f7fd282e17e6ccede96a1a350fd9b5154a9bc8713ce00af7",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "d732bce34fbc20ca57f86c0c09183970f76d7bdb",
-      "pending": true
+      "commit": "d732bce34fbc20ca57f86c0c09183970f76d7bdb"
     },
     "agency-paid-media-tracking-specialist": {
       "kind": "companion",
@@ -1990,8 +1770,7 @@
       "version": "1.0.0",
       "digest": "f14831790f134f95d41c94c71192006d84609f3a7f76869845945bdfc4fcd23d",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "d732bce34fbc20ca57f86c0c09183970f76d7bdb",
-      "pending": true
+      "commit": "d732bce34fbc20ca57f86c0c09183970f76d7bdb"
     },
     "agency-personal-growth-mentor": {
       "kind": "companion",
@@ -1999,8 +1778,7 @@
       "version": "1.0.0",
       "digest": "8fcdb25ab8b075e3b735dc16fa428fa67201c43b014e3e2fe5e3ec5f670f2c60",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123",
-      "pending": true
+      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123"
     },
     "agency-product-behavioral-nudge-engine": {
       "kind": "companion",
@@ -2008,8 +1786,7 @@
       "version": "1.0.0",
       "digest": "b97ab28eba88abd13517ba91e84212ec910414c29719701c09a69b9b4b1da9f6",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "34f5de7cd7d4d28526e4a8bacab5b439fd0c95b4",
-      "pending": true
+      "commit": "34f5de7cd7d4d28526e4a8bacab5b439fd0c95b4"
     },
     "agency-product-dx-engineer": {
       "kind": "companion",
@@ -2017,8 +1794,7 @@
       "version": "1.0.0",
       "digest": "ce541497f8a4c8d0a4ed14abbaa4ad7e00e15849b4be12902c11b1ddc7919006",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "3f609b8389ea9ec31397e8fb0b858d54832296b9",
-      "pending": true
+      "commit": "3f609b8389ea9ec31397e8fb0b858d54832296b9"
     },
     "agency-product-feedback-synthesizer": {
       "kind": "companion",
@@ -2026,8 +1802,7 @@
       "version": "1.0.0",
       "digest": "7cf056afd69fc6dade41d7f746feff03092e3e22902b9938489e851e5c231e4d",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-product-manager": {
       "kind": "companion",
@@ -2035,8 +1810,7 @@
       "version": "1.0.0",
       "digest": "6582547592fb3919c27676926a7dd9f64322a5297c544a96690268d69d7c9a73",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "972452cdedef8d04fed4a8dd1dc10623e33ed412",
-      "pending": true
+      "commit": "972452cdedef8d04fed4a8dd1dc10623e33ed412"
     },
     "agency-product-sprint-prioritizer": {
       "kind": "companion",
@@ -2044,8 +1818,7 @@
       "version": "1.0.0",
       "digest": "820e00887f205f6283456113d9e6bd6a09fe45afa1a8c0669b31498bcc34a52f",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-product-trend-researcher": {
       "kind": "companion",
@@ -2053,8 +1826,7 @@
       "version": "1.0.0",
       "digest": "d9416fc210912e26eb151a7361f309a8f072e87aa368343c8b6711bfac04aa2c",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-project-management-experiment-tracker": {
       "kind": "companion",
@@ -2062,8 +1834,7 @@
       "version": "1.0.0",
       "digest": "4dc5ef4e5f592c3f0d5b36f5148c9e251934147041d54eb349162d979af067ff",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-project-management-jira-workflow-steward": {
       "kind": "companion",
@@ -2071,8 +1842,7 @@
       "version": "1.0.0",
       "digest": "89a9ebdfec7861bcd81742205b0cc7cd556079fdb702d2ffd1463bf3b17df7b1",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "34f5de7cd7d4d28526e4a8bacab5b439fd0c95b4",
-      "pending": true
+      "commit": "34f5de7cd7d4d28526e4a8bacab5b439fd0c95b4"
     },
     "agency-project-management-meeting-notes-specialist": {
       "kind": "companion",
@@ -2080,8 +1850,7 @@
       "version": "1.0.0",
       "digest": "dae3ee13c7fdf6fd2fbbed9a55b758f468c1aebf151b68b07b9bcde223d17299",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123",
-      "pending": true
+      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123"
     },
     "agency-project-management-project-shepherd": {
       "kind": "companion",
@@ -2089,8 +1858,7 @@
       "version": "1.0.0",
       "digest": "dacaa3eca1f263d29c7d1acdb3303b34adb7ac0912b5f4b3e4bdde666281ea20",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-project-management-studio-operations": {
       "kind": "companion",
@@ -2098,8 +1866,7 @@
       "version": "1.0.0",
       "digest": "5de157b60ab9a27da560bfe17f0599ccea8e47b7dbd72557c68a2c1d0ed4d30e",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-project-management-studio-producer": {
       "kind": "companion",
@@ -2107,8 +1874,7 @@
       "version": "1.0.0",
       "digest": "8b9c7aa5b9bab3924cc8505505206f4a8b12d97c67700a931b76ee0571b3e1d8",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-project-manager-senior": {
       "kind": "companion",
@@ -2116,8 +1882,7 @@
       "version": "1.0.0",
       "digest": "fae53f1ce2a6f4c8a8bb50e75368057278c376e1721fb2a42b91620f2ebc2d8d",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-prompt-engineer": {
       "kind": "companion",
@@ -2125,8 +1890,7 @@
       "version": "1.0.0",
       "digest": "9120eb5cd867c7391bf5d692cc697359065c7ab0b5f001730b375f72f5fa8302",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-real-estate-buyer-seller": {
       "kind": "companion",
@@ -2134,8 +1898,7 @@
       "version": "1.0.0",
       "digest": "7c70344905d28a62fa0bd68c92b5af201c181bee85b97cdd03bce487c904a6a5",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-report-distribution-agent": {
       "kind": "companion",
@@ -2143,8 +1906,7 @@
       "version": "1.0.0",
       "digest": "a35f919f68cb9e2247b2842a84d97cf5f1e8061b5174a75cbae5a5132da8251f",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-research-synthesist": {
       "kind": "companion",
@@ -2152,8 +1914,7 @@
       "version": "1.0.0",
       "digest": "a619900a3197b21cc5c4b7118751a48bbc5de7ae36660e8cf6c742b8d7ac6049",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "d2ca4c9bab7b06c3af8b8eb97a889a8c3d9f78de",
-      "pending": true
+      "commit": "d2ca4c9bab7b06c3af8b8eb97a889a8c3d9f78de"
     },
     "agency-resume-tailor": {
       "kind": "companion",
@@ -2161,8 +1922,7 @@
       "version": "1.0.0",
       "digest": "5e0e425b92cdf98419f38a53ee89bf7668d7b255766fb61295503d5fa585a916",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "967daa9f5d2400f4788e13ed938cb445600000d1",
-      "pending": true
+      "commit": "967daa9f5d2400f4788e13ed938cb445600000d1"
     },
     "agency-retail-customer-returns": {
       "kind": "companion",
@@ -2170,8 +1930,7 @@
       "version": "1.0.0",
       "digest": "6f11f3731f8b368ae2d03a97f21b7c403e56ae7c31dcaf053e1a82034c32cf02",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-roblox-avatar-creator": {
       "kind": "companion",
@@ -2179,8 +1938,7 @@
       "version": "1.0.0",
       "digest": "3456c7f33304b2c19775a309788628ee3a0512935f57f5c84a3f2026c23bb563",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-roblox-experience-designer": {
       "kind": "companion",
@@ -2188,8 +1946,7 @@
       "version": "1.0.0",
       "digest": "54c4c3651794f7dff17febd1e918088025647b826e3d9c28a1abac7cf5b36ec0",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208",
-      "pending": true
+      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208"
     },
     "agency-roblox-systems-scripter": {
       "kind": "companion",
@@ -2197,8 +1954,7 @@
       "version": "1.0.0",
       "digest": "ede5f18fc705e14d6ec18ebc67e512bc9912c5d5fc8c6c16533d8b5b1e88d771",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208",
-      "pending": true
+      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208"
     },
     "agency-sales-account-strategist": {
       "kind": "companion",
@@ -2206,8 +1962,7 @@
       "version": "1.0.0",
       "digest": "965e6933a7d35bf7521c9a8003c4d8a9332d7e28b3b8ea69cf074a3269844f2f",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-sales-coach": {
       "kind": "companion",
@@ -2215,8 +1970,7 @@
       "version": "1.0.0",
       "digest": "f29356178af590b642e9e4baf6d299668a98c0b067c4877ae5ccaf2c72a17350",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-sales-data-extraction-agent": {
       "kind": "companion",
@@ -2224,8 +1978,7 @@
       "version": "1.0.0",
       "digest": "79d77ad3f947f341298638712094c379c00929acd6875951af8a20b6eea02a40",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-sales-deal-strategist": {
       "kind": "companion",
@@ -2233,8 +1986,7 @@
       "version": "1.0.0",
       "digest": "6732ebfeea27cb97b0d1ec81a7371dfb050d8910c969fe303ff31508fba85a6e",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "d732bce34fbc20ca57f86c0c09183970f76d7bdb",
-      "pending": true
+      "commit": "d732bce34fbc20ca57f86c0c09183970f76d7bdb"
     },
     "agency-sales-discovery-coach": {
       "kind": "companion",
@@ -2242,8 +1994,7 @@
       "version": "1.0.0",
       "digest": "5472e030acce3001fb32d440d4569a2730fa3330a3fcd8ab70a9d00866c4cec1",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "d732bce34fbc20ca57f86c0c09183970f76d7bdb",
-      "pending": true
+      "commit": "d732bce34fbc20ca57f86c0c09183970f76d7bdb"
     },
     "agency-sales-engineer": {
       "kind": "companion",
@@ -2251,8 +2002,7 @@
       "version": "1.0.0",
       "digest": "0afe0e0c6e5a21a3bfe7cd8778301b58fd0a10640aa9d169dc14ff05dc57673c",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "d732bce34fbc20ca57f86c0c09183970f76d7bdb",
-      "pending": true
+      "commit": "d732bce34fbc20ca57f86c0c09183970f76d7bdb"
     },
     "agency-sales-offer-lead-gen-strategist": {
       "kind": "companion",
@@ -2260,8 +2010,7 @@
       "version": "1.0.0",
       "digest": "5e3a9854b46851d30d626e7ce1897234470725a144dca68f83997d546f65c765",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123",
-      "pending": true
+      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123"
     },
     "agency-sales-outbound-strategist": {
       "kind": "companion",
@@ -2269,8 +2018,7 @@
       "version": "1.0.0",
       "digest": "b0ad4f568d1a32f94ce5f1ffec0c76bcd92a190747a25210c763a1ad6ef33764",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "d732bce34fbc20ca57f86c0c09183970f76d7bdb",
-      "pending": true
+      "commit": "d732bce34fbc20ca57f86c0c09183970f76d7bdb"
     },
     "agency-sales-pipeline-analyst": {
       "kind": "companion",
@@ -2278,8 +2026,7 @@
       "version": "1.0.0",
       "digest": "b05b2f9c2cd31f96f9244173da195474e8368f85bbf97121d7bb0a6851dcd114",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-sales-proposal-strategist": {
       "kind": "companion",
@@ -2287,8 +2034,7 @@
       "version": "1.0.0",
       "digest": "c3742a4c81a527d5d9f2ec2f1e9ceb96fb14b9dfdcf8f58def43c7900ff884e3",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-security-ai-generated-code-auditor": {
       "kind": "companion",
@@ -2296,8 +2042,7 @@
       "version": "1.0.0",
       "digest": "ea5d834820c897e0279c39b278796fc48906cbde6428bf20c4b9bd716e5a0528",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "4fac2c1e91b32b877eb9bd52a10250f41ccf0cc7",
-      "pending": true
+      "commit": "4fac2c1e91b32b877eb9bd52a10250f41ccf0cc7"
     },
     "agency-security-appsec-engineer": {
       "kind": "companion",
@@ -2305,8 +2050,7 @@
       "version": "1.0.0",
       "digest": "747bfe6701387cad4ba346b6756c244f065f55c94e7ae73f9227f5935178e4a2",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208",
-      "pending": true
+      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208"
     },
     "agency-security-architect": {
       "kind": "companion",
@@ -2314,8 +2058,7 @@
       "version": "1.0.0",
       "digest": "ea77b021aeafad49e48885665a5ef3698a8e9aa63211da6e4b13101388001a15",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6",
-      "pending": true
+      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6"
     },
     "agency-security-blockchain-security-auditor": {
       "kind": "companion",
@@ -2323,8 +2066,7 @@
       "version": "1.0.0",
       "digest": "312ef5ccdc332b5827bb6e31bd43aa4fe9a98ac4224c02bfb7bb3be6cde80c4b",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6",
-      "pending": true
+      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6"
     },
     "agency-security-cloud-security-architect": {
       "kind": "companion",
@@ -2332,8 +2074,7 @@
       "version": "1.0.0",
       "digest": "a28666cb3aa943479317c7e8d1d03d2bbac4de7a8c1ea632460c4648eb106076",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6",
-      "pending": true
+      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6"
     },
     "agency-security-compliance-auditor": {
       "kind": "companion",
@@ -2341,8 +2082,7 @@
       "version": "1.0.0",
       "digest": "457b842c6e8081034410cc3c509ceb16f608ad880df7192bac6118a2bb5c0a5f",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6",
-      "pending": true
+      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6"
     },
     "agency-security-incident-responder": {
       "kind": "companion",
@@ -2350,8 +2090,7 @@
       "version": "1.0.0",
       "digest": "cc662213770c0f3eaf63420effdc5b99d593205ce57ac42ad842fb0ffb5808c6",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6",
-      "pending": true
+      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6"
     },
     "agency-security-penetration-tester": {
       "kind": "companion",
@@ -2359,8 +2098,7 @@
       "version": "1.0.0",
       "digest": "e89feb25a681268ad1c4eaf1ddfed58fdc8720dac6644140cc2fc90e4f6b02d4",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6",
-      "pending": true
+      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6"
     },
     "agency-security-secrets-credential-engineer": {
       "kind": "companion",
@@ -2368,8 +2106,7 @@
       "version": "1.0.0",
       "digest": "6023dff84523ac72412a7a4586bca3a39d0d414f3ac713a5c496fd8f15593e94",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208",
-      "pending": true
+      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208"
     },
     "agency-security-senior-secops": {
       "kind": "companion",
@@ -2377,8 +2114,7 @@
       "version": "1.0.0",
       "digest": "38fa85b0efdc9bbabb41e2d40ec08b9c0f9505fb6a51ae91dba6cd601637cca0",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6",
-      "pending": true
+      "commit": "187c7e7d9edccd9ab148267edd0ee65c7d840de6"
     },
     "agency-security-threat-detection-engineer": {
       "kind": "companion",
@@ -2386,8 +2122,7 @@
       "version": "1.0.0",
       "digest": "c72e25b99669a9347c143d4f0545397d4e579202b759240b1ab6f97698bae5f3",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208",
-      "pending": true
+      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208"
     },
     "agency-security-threat-intelligence-analyst": {
       "kind": "companion",
@@ -2395,8 +2130,7 @@
       "version": "1.0.0",
       "digest": "e16475a2281670a3dd993604d46a3304a8397c87578e7a421a3bdab38a40cc4c",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208",
-      "pending": true
+      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208"
     },
     "agency-specialized-ai-policy-writer": {
       "kind": "companion",
@@ -2404,8 +2138,7 @@
       "version": "1.0.0",
       "digest": "b02fd1a577196795f1b51bc0e328fd40346abcf7ae59e9067914ad642cc5d476",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-specialized-civil-engineer": {
       "kind": "companion",
@@ -2413,8 +2146,7 @@
       "version": "1.0.0",
       "digest": "171fcbf5907ad81ca0dce84018d0c005f18af6ef2d2eb747c865fe59d5c65358",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-specialized-codebase-archaeologist": {
       "kind": "companion",
@@ -2422,8 +2154,7 @@
       "version": "1.0.0",
       "digest": "48736313d3e95d22a37b00092da5a452e34b46ceb49d3a2b2b2cc7db70dfd69e",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "967daa9f5d2400f4788e13ed938cb445600000d1",
-      "pending": true
+      "commit": "967daa9f5d2400f4788e13ed938cb445600000d1"
     },
     "agency-specialized-cultural-intelligence-strategist": {
       "kind": "companion",
@@ -2431,8 +2162,7 @@
       "version": "1.0.0",
       "digest": "fc6fe23deaf07f567ea3e386f98fd3bfd4b17e0c653eb842681cba98f59ac21e",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-specialized-developer-advocate": {
       "kind": "companion",
@@ -2440,8 +2170,7 @@
       "version": "1.0.0",
       "digest": "466297aa2ce61849e072c263ca2cb9fff01961c3e5a12938376ecee83b803134",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "ba4ada1ce5846292aa445b1772901960d3cc0971",
-      "pending": true
+      "commit": "ba4ada1ce5846292aa445b1772901960d3cc0971"
     },
     "agency-specialized-document-generator": {
       "kind": "companion",
@@ -2449,8 +2178,7 @@
       "version": "1.0.0",
       "digest": "e3fb92abbe35cc01b15a7aa6a6926994cea1923985e373dfaed277a16719b16a",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-specialized-fedramp-rmf-compliance": {
       "kind": "companion",
@@ -2458,8 +2186,7 @@
       "version": "1.0.0",
       "digest": "0c1c02b217caaf2087403355f758b720a2ced153fb5d227c288be89270aba2bf",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "2e514f9cafead4c83ec19c57f5d81ccd8835f9bd",
-      "pending": true
+      "commit": "2e514f9cafead4c83ec19c57f5d81ccd8835f9bd"
     },
     "agency-specialized-focus-music-architect": {
       "kind": "companion",
@@ -2467,8 +2194,7 @@
       "version": "1.0.0",
       "digest": "0ad1d15bbeae790f799d140ece4b5687c819bfe2f4871b62d4e07e2d11d6fad4",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "487abe17ef694862262594fa3fe72d0835c752f9",
-      "pending": true
+      "commit": "487abe17ef694862262594fa3fe72d0835c752f9"
     },
     "agency-specialized-french-consulting-market": {
       "kind": "companion",
@@ -2476,8 +2202,7 @@
       "version": "1.0.0",
       "digest": "3ff67a87c85f978fc080fa76b42825d93c329caff35e3147171f21b3adde1294",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "7c23a70ac07b0bf109937b83a2bec45c81ec550c",
-      "pending": true
+      "commit": "7c23a70ac07b0bf109937b83a2bec45c81ec550c"
     },
     "agency-specialized-korean-business-navigator": {
       "kind": "companion",
@@ -2485,8 +2210,7 @@
       "version": "1.0.0",
       "digest": "0a0da99c4f9c628e96943d46f37cc301266f3a849f03713f33f858b51e53db40",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-specialized-master-plan-architect": {
       "kind": "companion",
@@ -2494,8 +2218,7 @@
       "version": "1.0.0",
       "digest": "43baa59c8b9c09ef3f3991b29f384be0b14a9468c45288406982d99cfa43315c",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "967daa9f5d2400f4788e13ed938cb445600000d1",
-      "pending": true
+      "commit": "967daa9f5d2400f4788e13ed938cb445600000d1"
     },
     "agency-specialized-mcp-builder": {
       "kind": "companion",
@@ -2503,8 +2226,7 @@
       "version": "1.0.0",
       "digest": "b3bde755d05c130cd80f45628a093432975f845fc00b3802f30ff5ea4c9f407e",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-specialized-meeting-assistant": {
       "kind": "companion",
@@ -2512,8 +2234,7 @@
       "version": "1.0.0",
       "digest": "0e04c17c104e9d97deac36d74f9903cf1574010ef5b8ebe4f113dc818924e63a",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-specialized-model-qa": {
       "kind": "companion",
@@ -2521,8 +2242,7 @@
       "version": "1.0.0",
       "digest": "1ace68fb8137352f72f6f7215323d5abc313ecc48d24f510d012712483b9f66e",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "7c23a70ac07b0bf109937b83a2bec45c81ec550c",
-      "pending": true
+      "commit": "7c23a70ac07b0bf109937b83a2bec45c81ec550c"
     },
     "agency-specialized-pricing-analyst": {
       "kind": "companion",
@@ -2530,8 +2250,7 @@
       "version": "1.0.0",
       "digest": "93c5252c97a7a8e59ca59daec7544d0af7459f4c7b68d52d64f06fadaa40012e",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123",
-      "pending": true
+      "commit": "96c31b3c6e261c6ed26a2852e4c0fdaa9318a123"
     },
     "agency-specialized-pricing-optimizer": {
       "kind": "companion",
@@ -2539,8 +2258,7 @@
       "version": "1.0.0",
       "digest": "3fbad62aa96f6daa577db4e03cea80e54c8e92d95a09a9ef3b295493a3f9ac09",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-specialized-risk-assessor": {
       "kind": "companion",
@@ -2548,8 +2266,7 @@
       "version": "1.0.0",
       "digest": "5c8b28b13f23b0168bdb1980d1292bc3586d8c0a0d61330d4390be02224b3031",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-specialized-salesforce-architect": {
       "kind": "companion",
@@ -2557,8 +2274,7 @@
       "version": "1.0.0",
       "digest": "c3d953fa2b3c61ef5b338aba5ab6f81790418d05d5b4ba7bfc76a5a405aeeb31",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "7c23a70ac07b0bf109937b83a2bec45c81ec550c",
-      "pending": true
+      "commit": "7c23a70ac07b0bf109937b83a2bec45c81ec550c"
     },
     "agency-specialized-strategy-duel-agent": {
       "kind": "companion",
@@ -2566,8 +2282,7 @@
       "version": "1.0.0",
       "digest": "8a705d748dbfbd002118d74a7bea1c6320555bbf4d5c4707715ddf44c9182080",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "743799de4d78f06425b6d1f581581fb4f3646b83",
-      "pending": true
+      "commit": "743799de4d78f06425b6d1f581581fb4f3646b83"
     },
     "agency-specialized-workflow-architect": {
       "kind": "companion",
@@ -2575,8 +2290,7 @@
       "version": "1.0.0",
       "digest": "ecb85e013d5763099d64bc035cf5d6209fc37714f8da8bd7f8a3d380ebd16659",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "ba4ada1ce5846292aa445b1772901960d3cc0971",
-      "pending": true
+      "commit": "ba4ada1ce5846292aa445b1772901960d3cc0971"
     },
     "agency-startup-mvp-team": {
       "kind": "team",
@@ -2584,8 +2298,7 @@
       "version": "1.0.0",
       "digest": "a352b624fbfffb599ab1198bd87a83da61e179715fe7b077d7dfbf06df501413",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "d85629f3652e09f3b820dedadd8f146b88e79686",
-      "pending": true
+      "commit": "d85629f3652e09f3b820dedadd8f146b88e79686"
     },
     "agency-study-abroad-advisor": {
       "kind": "companion",
@@ -2593,8 +2306,7 @@
       "version": "1.0.0",
       "digest": "595f7d719be66835a363a038f55565fd803a5c0dcd1bcf80588b2a7b5e9d58bb",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-supply-chain-garment-factory-planning-engineer": {
       "kind": "companion",
@@ -2602,8 +2314,7 @@
       "version": "1.0.0",
       "digest": "72492025a50f91a995181ae9ce517b516ae968b1d00c68e4a4e7fd85a8908e1f",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "02a6eb8081b9f5d47e0f9b4103ee042eb061b799",
-      "pending": true
+      "commit": "02a6eb8081b9f5d47e0f9b4103ee042eb061b799"
     },
     "agency-supply-chain-inventory-forecaster": {
       "kind": "companion",
@@ -2611,8 +2322,7 @@
       "version": "1.0.0",
       "digest": "076901bc9941cb20b77d3bb7a5acc7bce5ee9fc6975c324be630873f94c1ef5f",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-supply-chain-route-optimizer": {
       "kind": "companion",
@@ -2620,8 +2330,7 @@
       "version": "1.0.0",
       "digest": "2de3dc50310351e2b7aeee3c4444aeea2f4154d35ea3bc1a8d76c6aaa52482cb",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-supply-chain-strategist": {
       "kind": "companion",
@@ -2629,8 +2338,7 @@
       "version": "1.0.0",
       "digest": "8cf6afa4d5dbfa8690620b3f71d7f3fcb96cd3afe5f771aac8600ec7672e915f",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "7c23a70ac07b0bf109937b83a2bec45c81ec550c",
-      "pending": true
+      "commit": "7c23a70ac07b0bf109937b83a2bec45c81ec550c"
     },
     "agency-supply-chain-vendor-evaluator": {
       "kind": "companion",
@@ -2638,8 +2346,7 @@
       "version": "1.0.0",
       "digest": "37f42ae29624e6bef8f58584bca82032a45f93b15370ae8187caec13d39579dc",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-support-analytics-reporter": {
       "kind": "companion",
@@ -2647,8 +2354,7 @@
       "version": "1.0.0",
       "digest": "ce7281f139a58792625cbbf0820fde2ab108cbae9028e73cbcc05f53ba26f99a",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "7c23a70ac07b0bf109937b83a2bec45c81ec550c",
-      "pending": true
+      "commit": "7c23a70ac07b0bf109937b83a2bec45c81ec550c"
     },
     "agency-support-executive-summary-generator": {
       "kind": "companion",
@@ -2656,8 +2362,7 @@
       "version": "1.0.0",
       "digest": "9b796a3e447278f301b8dbfde46dbbce06365ed9751c0b3cbac47bf20838c1fa",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-support-finance-tracker": {
       "kind": "companion",
@@ -2665,8 +2370,7 @@
       "version": "1.0.0",
       "digest": "11c9c007f7b8f3ea43391c06e181f9bb5d5f29791df67e3d34cf778ffe28efdf",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "7c23a70ac07b0bf109937b83a2bec45c81ec550c",
-      "pending": true
+      "commit": "7c23a70ac07b0bf109937b83a2bec45c81ec550c"
     },
     "agency-support-infrastructure-maintainer": {
       "kind": "companion",
@@ -2674,8 +2378,7 @@
       "version": "1.0.0",
       "digest": "c838c17f6af1e9d8999cd81e31070b62ed1394c846b04bddda2cb1dc535342f4",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208",
-      "pending": true
+      "commit": "74eb29f2c9afdcd0d4dcf13958960e6a0f49a208"
     },
     "agency-support-legal-compliance-checker": {
       "kind": "companion",
@@ -2683,8 +2386,7 @@
       "version": "1.0.0",
       "digest": "aee9ebd1932727b15587339b0df0c0ccd9c4ba8f04b331d6fea8360c810176ae",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-support-recruitment-specialist": {
       "kind": "companion",
@@ -2692,8 +2394,7 @@
       "version": "1.0.0",
       "digest": "14f97670bf7b1d95627485759bdbe942499c9ee2c6cfa5d848677bc701d5501b",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-support-support-responder": {
       "kind": "companion",
@@ -2701,8 +2402,7 @@
       "version": "1.0.0",
       "digest": "888f59988fcfe838591298b8f0c4ffaec7f7ca1df2317892f0fcfd6623a01a36",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "7c23a70ac07b0bf109937b83a2bec45c81ec550c",
-      "pending": true
+      "commit": "7c23a70ac07b0bf109937b83a2bec45c81ec550c"
     },
     "agency-technical-artist": {
       "kind": "companion",
@@ -2710,8 +2410,7 @@
       "version": "1.0.0",
       "digest": "b1b5e8b1fece999fcf11d0add3bd1bd3ea625d9ac70500def6eaab1218303bdd",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "59a86a24e31845cf2cbfb56e49d3bffa5bfe5d91",
-      "pending": true
+      "commit": "59a86a24e31845cf2cbfb56e49d3bffa5bfe5d91"
     },
     "agency-technical-translator-agent": {
       "kind": "companion",
@@ -2719,8 +2418,7 @@
       "version": "1.0.0",
       "digest": "92b24020b14ecab7c05bb2e097c52ba1641eedab0f10620bacde39a01fb9d851",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-terminal-integration-specialist": {
       "kind": "companion",
@@ -2728,8 +2426,7 @@
       "version": "1.0.0",
       "digest": "6bbc6990b3b4c7f0962d395cf6647056eb1218d9324c9e3b1146fd8041dad8b5",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-testing-api-tester": {
       "kind": "companion",
@@ -2737,8 +2434,7 @@
       "version": "1.0.0",
       "digest": "b7aea81b879f42d989a68bbbd88490cf115c41976e65ed03eb9b4581441a439e",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "619200e4ded05a4fc462f4a6177dd8aa810216f3",
-      "pending": true
+      "commit": "619200e4ded05a4fc462f4a6177dd8aa810216f3"
     },
     "agency-testing-embedded-qa-engineer": {
       "kind": "companion",
@@ -2746,8 +2442,7 @@
       "version": "1.0.0",
       "digest": "27f7f9df72b1d6dd5c9245188ee4e608a669f95d1d2ff07c5363156003c4c693",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-testing-evidence-collector": {
       "kind": "companion",
@@ -2755,8 +2450,7 @@
       "version": "1.0.0",
       "digest": "403f6ca5b761f1ad3b0689e76c16028436b783472c8c2ca65255132d355015e5",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-testing-performance-benchmarker": {
       "kind": "companion",
@@ -2764,8 +2458,7 @@
       "version": "1.0.0",
       "digest": "6e6a07c58545e0af300834d809f728c873e6e01de7975b370ecc9a5a7f95df67",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "619200e4ded05a4fc462f4a6177dd8aa810216f3",
-      "pending": true
+      "commit": "619200e4ded05a4fc462f4a6177dd8aa810216f3"
     },
     "agency-testing-reality-checker": {
       "kind": "companion",
@@ -2773,8 +2466,7 @@
       "version": "1.0.0",
       "digest": "7189804dd6f3f30b0bcca4d4d745ae4a1cb312b1e5783c24f5b87ddc7af25866",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-testing-test-results-analyzer": {
       "kind": "companion",
@@ -2782,8 +2474,7 @@
       "version": "1.0.0",
       "digest": "22080a920bcc511f8811119ef69f7ffb7c25ee604d4021b7b93faeae3cda1b46",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "7c23a70ac07b0bf109937b83a2bec45c81ec550c",
-      "pending": true
+      "commit": "7c23a70ac07b0bf109937b83a2bec45c81ec550c"
     },
     "agency-testing-tool-evaluator": {
       "kind": "companion",
@@ -2791,8 +2482,7 @@
       "version": "1.0.0",
       "digest": "a966e58494c5a4b25af8f0fa069e773d32f6d20a690e09529e5897b1b62d39f1",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "7c23a70ac07b0bf109937b83a2bec45c81ec550c",
-      "pending": true
+      "commit": "7c23a70ac07b0bf109937b83a2bec45c81ec550c"
     },
     "agency-testing-workflow-optimizer": {
       "kind": "companion",
@@ -2800,8 +2490,7 @@
       "version": "1.0.0",
       "digest": "0409b4d83c5f76d9d5648d0e974516991e12b79a7965a49303807c6f798800a4",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-travel-planner": {
       "kind": "companion",
@@ -2809,8 +2498,7 @@
       "version": "1.0.0",
       "digest": "d9b2ea10668144036ea36208ce25d544d14ec322498bd2f9330951332b9397d2",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "7160f432ec21c9a14db8d9076f5442fce7245487",
-      "pending": true
+      "commit": "7160f432ec21c9a14db8d9076f5442fce7245487"
     },
     "agency-unity-architect": {
       "kind": "companion",
@@ -2818,8 +2506,7 @@
       "version": "1.0.0",
       "digest": "7197a7eacae9f4015de8d559a67901da4040ccd07fe797f0aeeeeddbcdf5178e",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-unity-editor-tool-developer": {
       "kind": "companion",
@@ -2827,8 +2514,7 @@
       "version": "1.0.0",
       "digest": "84c58fdff07281e2b6e23cfa247fef84292c80f03faa17c7078614b39e6d2a44",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-unity-multiplayer-engineer": {
       "kind": "companion",
@@ -2836,8 +2522,7 @@
       "version": "1.0.0",
       "digest": "92ef73349bb1943aad6300d530922e592a7d367fbcd40a8f1e787f6b6b3d6142",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "7c23a70ac07b0bf109937b83a2bec45c81ec550c",
-      "pending": true
+      "commit": "7c23a70ac07b0bf109937b83a2bec45c81ec550c"
     },
     "agency-unity-shader-graph-artist": {
       "kind": "companion",
@@ -2845,8 +2530,7 @@
       "version": "1.0.0",
       "digest": "e4f4af705b1e9555c6189883eb35a21e470af314097fe07bff9759f5b227035f",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-unreal-multiplayer-architect": {
       "kind": "companion",
@@ -2854,8 +2538,7 @@
       "version": "1.0.0",
       "digest": "65684d590a37514f67ae9a917261915318008fe1834a8a39af3cf91785e9696f",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "f4d5d1852f9ea284dfac5bc02a5dcb16fc5a51d7",
-      "pending": true
+      "commit": "f4d5d1852f9ea284dfac5bc02a5dcb16fc5a51d7"
     },
     "agency-unreal-systems-engineer": {
       "kind": "companion",
@@ -2863,8 +2546,7 @@
       "version": "1.0.0",
       "digest": "fa91a38a54ced7540fec68f137046cb2689bd9bd83597e6479dc220a392629c5",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "5f4d42e65dc9200dcac29dd34d50895c7d90a9dc",
-      "pending": true
+      "commit": "5f4d42e65dc9200dcac29dd34d50895c7d90a9dc"
     },
     "agency-unreal-technical-artist": {
       "kind": "companion",
@@ -2872,8 +2554,7 @@
       "version": "1.0.0",
       "digest": "f6f08fe25589e08dfbbd7256a1afc7b6d47aa1183de8a49d6ad0691826a48608",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-unreal-world-builder": {
       "kind": "companion",
@@ -2881,8 +2562,7 @@
       "version": "1.0.0",
       "digest": "fb16d6a351d923e2f3cca266b2d5391baa6357d90c6a30a6add68ad1d851d4b9",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-visionos-spatial-engineer": {
       "kind": "companion",
@@ -2890,8 +2570,7 @@
       "version": "1.0.0",
       "digest": "af5346bc6ba73dae51bb793e32041bde091371f989c3cea830efb0a930e32f29",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-xiaohongshu-launch-team": {
       "kind": "team",
@@ -2899,8 +2578,7 @@
       "version": "1.0.0",
       "digest": "7dcbc4e1cc78e8a0c344709c956003d348f1d9c43a7c99833507dff6e969a10b",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "d85629f3652e09f3b820dedadd8f146b88e79686",
-      "pending": true
+      "commit": "d85629f3652e09f3b820dedadd8f146b88e79686"
     },
     "agency-xr-cockpit-interaction-specialist": {
       "kind": "companion",
@@ -2908,8 +2586,7 @@
       "version": "1.0.0",
       "digest": "308da9bed12bc708d299ad880c14d036bc7ae365147a2444f9c57e578de452b5",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-xr-immersive-developer": {
       "kind": "companion",
@@ -2917,8 +2594,7 @@
       "version": "1.0.0",
       "digest": "a9d3cb4d37b18101beb0c7ffec2d4347404482833262ef79ba81eaa1ef311cfd",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-xr-interface-architect": {
       "kind": "companion",
@@ -2926,8 +2602,7 @@
       "version": "1.0.0",
       "digest": "c7a63ca5a6b8abcf8c53e1427c2886e18ea958417644af2d5786a2c347ab9689",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     },
     "agency-zk-steward": {
       "kind": "companion",
@@ -2935,8 +2610,7 @@
       "version": "1.0.0",
       "digest": "2a70ddad6e8cd204d6a6f08869cbc517c99625a6d8afb869e21b1bd48e77fc64",
       "changeNote": "首次上架，来自 tianzecn/agency-agents-zh。",
-      "commit": "773818773caf476d21b07faa0d7f4daf257f8133",
-      "pending": true
+      "commit": "773818773caf476d21b07faa0d7f4daf257f8133"
     }
   }
 }
