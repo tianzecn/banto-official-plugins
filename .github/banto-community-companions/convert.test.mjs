@@ -282,6 +282,31 @@ describe('plan', () => {
     ]);
   });
 
+  test('keeps a slug for its role while that role is skipped, and lets a moved role take it', () => {
+    const first = plan(path.join(work, 'out'), { url: `file://${fork}`, lock: emptyLock() });
+    write('marketing/marketing-writer.md', '---\nname: 写手\ndescription: 正文还没写。\n---\n\n');
+    write('sales/marketing-writer.md', role('另一个写手', '同名的另一个角色。'));
+    write('.github/banto/catalog.json', json({ schemaVersion: 1, directories: { marketing: ['content'], sales: ['business'] }, files: {}, exclude: {} }));
+    commit('写手的正文被清空');
+    const second = plan(path.join(work, 'second'), { url: `file://${fork}`, lock: first.lock });
+    assert.ok(!second.publish.some((item) => item.slug === 'agency-marketing-writer'));
+    assert.ok(second.skipped.some((item) => item.path === 'sales/marketing-writer.md'));
+    rmSync(path.join(fork, 'marketing/marketing-writer.md'));
+    commit('写手搬到销售');
+    const third = plan(path.join(work, 'third'), { url: `file://${fork}`, lock: second.lock });
+    assert.equal(third.lock.items['agency-marketing-writer'].path, 'sales/marketing-writer.md');
+  });
+
+  test('reads no directory through a symbolic link', () => {
+    write('outside/marketing-secret.md', role('外部', '不该被读到的文件。'));
+    symlinkSync(path.join(fork, 'outside'), path.join(fork, 'linked'));
+    write('.github/banto/catalog.json', json({ schemaVersion: 1, directories: { marketing: ['content'], linked: ['content'] }, files: {}, exclude: {} }));
+    commit('加一个目录链接');
+    const first = plan(path.join(work, 'out'), { url: `file://${fork}`, lock: emptyLock() });
+    assert.ok(!first.publish.some((item) => item.slug === 'agency-marketing-secret'));
+    assert.deepEqual(first.skipped, [{ path: 'linked', reason: '不是普通目录' }]);
+  });
+
   test('reads no role through a symbolic link', () => {
     write('outside/secret.md', role('外部', '不该被读到的文件。'));
     symlinkSync(path.join(fork, 'outside/secret.md'), path.join(fork, 'marketing/marketing-linked.md'));

@@ -207,10 +207,11 @@ function readTeam(teamsDirectory, directory) {
 }
 
 /**
- * Keeps one entry per market slug: the one the lock already gives it (same kind and path), else the first. An entry
- * of another kind than the lock's never takes a slug, as the market keeps a slug a companion or a team for good.
+ * Keeps one entry per market slug: the one the lock already gives it (same kind and path), else the first. While the
+ * lock's path is still in the fork no other path takes its slug, even when that role is skipped for now, and an entry
+ * of another kind than the lock's never does, as the market keeps a slug a companion or a team for good.
  */
-function claim(entries, lock) {
+function claim(entries, lock, inFork) {
   const bySlug = new Map();
   for (const entry of entries) {
     const list = bySlug.get(entry.manifest.slug) ?? [];
@@ -221,7 +222,9 @@ function claim(entries, lock) {
   const lost = [];
   for (const [slug, list] of bySlug) {
     const held = lock.items?.[slug];
-    const eligible = held ? list.filter((entry) => entry.manifest.kind === held.kind) : list;
+    const eligible = !held ? list
+      : inFork(held.path) ? list.filter((entry) => entry.manifest.kind === held.kind && entry.manifest.source.path === held.path)
+        : list.filter((entry) => entry.manifest.kind === held.kind);
     const owner = eligible.find((entry) => entry.manifest.source.path === held?.path) ?? eligible[0];
     if (owner) kept.add(owner);
     for (const entry of list) {
@@ -243,6 +246,10 @@ export function convertFork(fork, lock) {
   const warnings = [];
   for (const [directory, categories] of Object.entries(catalog.directories)) {
     if (!existsSync(path.join(fork, directory))) continue;
+    if (!lstatSync(path.join(fork, directory)).isDirectory()) {
+      skipped.push({ path: directory, reason: '不是普通目录' });
+      continue;
+    }
     for (const file of markdownFiles(fork, directory)) {
       const text = readFileSync(path.join(fork, file), 'utf8');
       const fields = frontmatter(text);
@@ -265,7 +272,7 @@ export function convertFork(fork, lock) {
   for (const directory of teamDirectories.filter((name) => !SLUG.test(teamSlug(name)))) {
     skipped.push({ path: `${DATA}/teams/${directory}`, reason: '目录名只能用小写字母、数字和连字符' });
   }
-  const { kept, lost } = claim([...roles, ...placeholders], lock);
+  const { kept, lost } = claim([...roles, ...placeholders], lock, (where) => existsSync(path.join(fork, where)));
   skipped.push(...lost);
   const companions = roles.filter((entry) => kept.has(entry));
   const members = new Map(companions.map((entry) => [entry.manifest.source.path, entry.manifest.slug]));

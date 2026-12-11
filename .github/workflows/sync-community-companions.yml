@@ -11,6 +11,10 @@ name: Sync Banto Community Companions
 # byte-identical unless the fork changed them meanwhile, which moves them on to
 # the next version.
 #
+# Each run reads community-companions.json from main and only ever replaces
+# the copy it read (or the one it reserved), so a re-run of an older run can
+# never roll the lock back; the next run starts from the newer one instead.
+#
 # Run it manually to sync at once; "republish" sends every listed entry again,
 # which seeds a new server (the versions it already has are reported unchanged).
 # Requires the repository secret BANTO_PLUGIN_PUBLISH_TOKEN.
@@ -44,10 +48,12 @@ jobs:
     outputs:
       changed: ${{ steps.plan.outputs.changed }}
       send: ${{ steps.plan.outputs.send }}
+      base: ${{ steps.plan.outputs.base }}
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: main
           persist-credentials: false
 
       - name: Install the converter's dependencies
@@ -63,6 +69,7 @@ jobs:
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/banto-community-companions"
+          echo "base=$(sha256sum community-companions.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           flags=()
           [[ "$REPUBLISH" == true ]] && flags+=(--all)
           node .github/banto-community-companions/convert.mjs plan "$out" "${flags[@]}"
@@ -110,10 +117,12 @@ jobs:
           path: ${{ runner.temp }}/artifact
 
       - name: Commit the pending versions
+        env:
+          BASE: ${{ needs.convert.outputs.base }}
         run: |
           set -euo pipefail
           lock="$RUNNER_TEMP/artifact/banto-community-companions/reserved.json"
-          bash .github/banto-community-companions/commit-lock.sh "$lock" "Reserve community companion versions for $(jq -r '.commit[0:7]' "$lock")"
+          bash .github/banto-community-companions/commit-lock.sh "$lock" "Reserve community companion versions for $(jq -r '.commit[0:7]' "$lock")" "$BASE"
 
   publish:
     name: Publish to Banto
@@ -135,9 +144,22 @@ jobs:
           cd "$RUNNER_TEMP/artifact/banto-community-companions"
           test "$(cat ../banto-community-companions.sha256)" = "$(find . -type f -print0 | sort -z | xargs -0 sha256sum)"
 
+      - name: Check that main still holds these reserved versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          reserved="$(sha256sum "$RUNNER_TEMP/artifact/banto-community-companions/reserved.json" | cut -d' ' -f1)"
+          current="$(gh api -H 'Accept: application/vnd.github.raw' "repos/${GITHUB_REPOSITORY}/contents/community-companions.json?ref=main" | sha256sum | cut -d' ' -f1)"
+          if [[ "$current" != "$reserved" ]]; then
+            echo "::error::community-companions.json on main moved on since this run reserved its versions; the next run sends what is left"
+            exit 1
+          fi
+
       - name: Publish and take off the market
         env:
           BANTO_PLUGIN_PUBLISH_TOKEN: ${{ secrets.BANTO_PLUGIN_PUBLISH_TOKEN }}
+          REPUBLISH: ${{ inputs.republish == true }}
         run: |
           set -euo pipefail
           : "${BANTO_PLUGIN_PUBLISH_TOKEN:?BANTO_PLUGIN_PUBLISH_TOKEN is not configured}"
@@ -166,7 +188,7 @@ jobs:
                 "${server}/api/companion-publish/releases")"
               if [[ "$status" == 200 ]]; then
                 jq -r '"\(.slug) \(.version): \(.status)"' response.json
-              elif [[ "$status" == 409 && "$(jq -r '.error.code' response.json 2>/dev/null)" == COMPANION_VERSION_EXISTS ]]; then
+              elif [[ "$REPUBLISH" == true && "$status" == 409 && "$(jq -r '.error.code' response.json 2>/dev/null)" == COMPANION_VERSION_EXISTS ]]; then
                 echo "::notice::${server}: ${package} is already published at this version with the same content packaged differently"
               else
                 failed "${server}: publishing ${package}" "$status"
@@ -210,7 +232,15 @@ jobs:
           path: ${{ runner.temp }}/artifact
 
       - name: Commit community-companions.json
+        env:
+          RESERVED: ${{ needs.reserve.result }}
+          BASE: ${{ needs.convert.outputs.base }}
         run: |
           set -euo pipefail
-          lock="$RUNNER_TEMP/artifact/banto-community-companions/lock.json"
-          bash .github/banto-community-companions/commit-lock.sh "$lock" "Sync community companions to $(jq -r '.commit[0:7]' "$lock")"
+          artifact="$RUNNER_TEMP/artifact/banto-community-companions"
+          if [[ "$RESERVED" == success ]]; then
+            expected="$(sha256sum "$artifact/reserved.json" | cut -d' ' -f1)"
+          else
+            expected="$BASE"
+          fi
+          bash .github/banto-community-companions/commit-lock.sh "$artifact/lock.json" "Sync community companions to $(jq -r '.commit[0:7]' "$artifact/lock.json")" "$expected"
