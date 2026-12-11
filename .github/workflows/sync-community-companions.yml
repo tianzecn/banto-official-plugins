@@ -1,0 +1,200 @@
+name: Sync Banto Community Companions
+
+# Converts the roles and teams of tianzecn/agency-agents-zh (listed by its
+# .github/banto/ data) into Banto community companions every day
+# (.github/banto-community-companions/convert.mjs), publishes the new and
+# changed ones to banto-server (cn and global), companions before teams, takes
+# the ones that left the fork off the market, and then records the new versions
+# in community-companions.json. Nothing is recorded unless every server took
+# every change, so a failed run is simply retried the next day; the packages of
+# a retry are byte-identical to the first attempt's.
+#
+# Run it manually to sync at once; "republish" sends every listed entry again,
+# which seeds a new server (the versions it already has are reported unchanged).
+# Requires the repository secret BANTO_PLUGIN_PUBLISH_TOKEN.
+
+on:
+  schedule:
+    - cron: '47 2 * * *'
+  workflow_dispatch:
+    inputs:
+      republish:
+        description: Publish every listed entry again
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: banto-community-companions-${{ github.repository }}
+  cancel-in-progress: false
+
+env:
+  BANTO_PLUGIN_SERVERS: https://banto.wangpisi.com https://banto-global.wangpisi.com
+
+jobs:
+  convert:
+    name: Convert the fork
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      changed: ${{ steps.plan.outputs.changed }}
+      send: ${{ steps.plan.outputs.send }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the converter's dependencies
+        run: npm ci --prefix .github/banto-community-companions --ignore-scripts --no-audit --no-fund
+
+      - name: Test the converter
+        run: node --test .github/banto-community-companions/convert.test.mjs .github/banto-companions/companions.test.mjs
+
+      - name: Convert, version and package
+        id: plan
+        env:
+          REPUBLISH: ${{ inputs.republish == true }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/banto-community-companions"
+          flags=()
+          [[ "$REPUBLISH" == true ]] && flags+=(--all)
+          node .github/banto-community-companions/convert.mjs plan "$out" "${flags[@]}"
+          if [[ "$(jq -S .items "$out/lock.json")" != "$(jq -S .items community-companions.json)" ]]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+          if [[ "$(jq '(.publish | length) + (.delist | length)' "$out/plan.json")" != 0 ]]; then
+            echo "send=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "send=false" >> "$GITHUB_OUTPUT"
+          fi
+          (cd "$out" && find . -type f -print0 | sort -z | xargs -0 sha256sum > ../banto-community-companions.sha256)
+
+      - name: Store packages
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: banto-community-companions
+          path: |
+            ${{ runner.temp }}/banto-community-companions
+            ${{ runner.temp }}/banto-community-companions.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  publish:
+    name: Publish to Banto
+    needs: convert
+    if: ${{ needs.convert.outputs.send == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      # No checkout, converter or fork content runs in the job that holds the publish secret.
+      - name: Download packages
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: banto-community-companions
+          path: ${{ runner.temp }}/artifact
+
+      - name: Verify packages
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/artifact/banto-community-companions"
+          test "$(cat ../banto-community-companions.sha256)" = "$(find . -type f -print0 | sort -z | xargs -0 sha256sum)"
+
+      - name: Publish and take off the market
+        env:
+          BANTO_PLUGIN_PUBLISH_TOKEN: ${{ secrets.BANTO_PLUGIN_PUBLISH_TOKEN }}
+        run: |
+          set -euo pipefail
+          : "${BANTO_PLUGIN_PUBLISH_TOKEN:?BANTO_PLUGIN_PUBLISH_TOKEN is not configured}"
+          cd "$RUNNER_TEMP/artifact/banto-community-companions"
+          failures=0
+          send() {
+            rm -f response.json
+            curl --silent --show-error \
+              --retry 3 --retry-connrefused --retry-delay 2 --retry-max-time 180 \
+              --output response.json --write-out '%{http_code}' \
+              --header "Authorization: Bearer ${BANTO_PLUGIN_PUBLISH_TOKEN}" \
+              "$@" || true
+          }
+          failed() {
+            echo "::error::$1 failed with HTTP $2: $(head -c 500 response.json 2>/dev/null || true)"
+            failures=$((failures + 1))
+          }
+          for server in $BANTO_PLUGIN_SERVERS; do
+            echo "::group::${server}"
+            while IFS=$'\t' read -r kind slug; do
+              package="${kind}s/${slug}.zip"
+              status="$(send --request POST \
+                --header 'Content-Type: application/octet-stream' \
+                --header "x-banto-source-commit: ${GITHUB_SHA}" \
+                --data-binary "@${package}" \
+                "${server}/api/companion-publish/releases")"
+              if [[ "$status" == 200 ]]; then
+                jq -r '"\(.slug) \(.version): \(.status)"' response.json
+              else
+                failed "${server}: publishing ${package}" "$status"
+              fi
+            done < <(jq -r '(.publish[] | select(.kind == "companion")), (.publish[] | select(.kind == "team")) | [.kind, .slug] | @tsv' plan.json)
+            while IFS= read -r slug; do
+              status="$(send --request DELETE "${server}/api/companion-publish/items/${slug}")"
+              if [[ "$status" == 200 ]]; then
+                echo "${slug}: taken off the market"
+              elif [[ "$status" == 404 ]]; then
+                echo "::notice::${server}: ${slug} is not on the market"
+              else
+                failed "${server}: taking ${slug} off the market" "$status"
+              fi
+            done < <(jq -r '.delist[]' plan.json)
+            echo "::endgroup::"
+          done
+          exit $(( failures > 0 ? 1 : 0 ))
+
+  record:
+    name: Record the versions
+    needs: [convert, publish]
+    if: ${{ !cancelled() && needs.convert.outputs.changed == 'true' && (needs.publish.result == 'success' || needs.publish.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Download the new lock
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: banto-community-companions
+          path: ${{ runner.temp }}/artifact
+
+      - name: Commit community-companions.json
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          lock="$RUNNER_TEMP/artifact/banto-community-companions/lock.json"
+          commit="$(jq -r .commit "$lock")"
+          for attempt in 1 2 3; do
+            cp "$lock" community-companions.json
+            if git diff --quiet -- community-companions.json; then
+              echo "community-companions.json is already up to date"
+              exit 0
+            fi
+            git commit -q -s -m "Sync community companions to ${commit:0:7}" -- community-companions.json
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            git fetch -q origin main
+            git reset -q --hard origin/main
+          done
+          echo "::error::Could not push community-companions.json"
+          exit 1

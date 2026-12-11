@@ -40,7 +40,7 @@ import {
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { VERSION, fail, git, officialPluginIds, zipFiles } from '../banto-community/community.mjs';
+import { COMMIT, REPOSITORY, VERSION, fail, git, officialPluginIds, zipFiles } from '../banto-community/community.mjs';
 import { frontmatter, packageSkill, readSkills } from '../banto-skills/skills.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -58,6 +58,7 @@ const TEAM_FILE = /^[^/\\\0-\x1f]{1,100}\.(md|txt)$/;
 const CINDY_AVATAR = /^cindy:\/\/avatar\/[a-z0-9](?:[a-z0-9/-]{0,79})$/;
 const EMOJI = /^\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic}|\p{Emoji_Modifier})*$/u;
 const FIXED_TIME = Date.UTC(2026, 0, 1) / 1000;
+const LICENSE = /^[A-Za-z0-9][A-Za-z0-9.+-]{0,63}$/;
 
 // banto-server's limits for a company companion (src/company/companions.ts, companion_files.ts).
 const LIMITS = {
@@ -84,8 +85,9 @@ const LIMITS = {
   changeNote: 2000,
 };
 
-const COMPANION_FIELDS = new Set(['schemaVersion', 'kind', 'slug', 'version', 'categories', 'listing', 'changeNote', 'plugins', 'openSkills', 'template']);
-const TEAM_FIELDS = new Set(['schemaVersion', 'kind', 'slug', 'version', 'categories', 'listing', 'changeNote', 'members', 'group', 'files']);
+const COMPANION_FIELDS = new Set(['schemaVersion', 'kind', 'slug', 'version', 'categories', 'listing', 'changeNote', 'plugins', 'openSkills', 'template', 'source']);
+const TEAM_FIELDS = new Set(['schemaVersion', 'kind', 'slug', 'version', 'categories', 'listing', 'changeNote', 'members', 'group', 'files', 'source']);
+const SOURCE_FIELDS = ['repository', 'path', 'commit', 'license', 'author'];
 const TEMPLATE_FIELDS = new Set(['name', 'description', 'avatar', 'welcome', 'permissions', 'toolsets', 'connectors', 'skills']);
 const COMPANION_FILES = new Set(['companion.json', 'IDENTITY.md', 'RULES.md']);
 
@@ -152,6 +154,12 @@ function commonProblems(where, slug, manifest, kind) {
   }
   problems.push(...listingProblems(where, manifest.listing));
   if (!isText(manifest.changeNote, LIMITS.changeNote)) problems.push(`${where}.changeNote: must say what this version changes`);
+  const source = manifest.source;
+  if (source !== undefined && (!source || typeof source !== 'object' || Object.keys(source).some((key) => !SOURCE_FIELDS.includes(key))
+    || !REPOSITORY.test(source.repository ?? '') || !isText(source.path, 512) || !COMMIT.test(source.commit ?? '')
+    || !LICENSE.test(source.license ?? '') || !isText(source.author, 200))) {
+    problems.push(`${where}.source: a community entry needs its repository, path, commit, license and author`);
+  }
   return problems;
 }
 
@@ -338,6 +346,7 @@ function packagedCompanionManifest(manifest, skills) {
     changeNote: manifest.changeNote,
     plugins: manifest.plugins ?? [],
     credits,
+    ...(manifest.source ? { source: manifest.source } : {}),
     template: manifest.template,
   };
 }

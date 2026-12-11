@@ -202,3 +202,20 @@ test('publishes only what a push changed, and refuses changed content whose vers
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+test('a community entry carries its source into the package, and a malformed source is refused', () => {
+  const root = mkdtempSync(path.join(tmpdir(), 'banto-companions-source-'));
+  try {
+    const source = { repository: 'tianzecn/agency-agents-zh', path: 'marketing/marketing-writer.md', commit: COMMIT, license: 'MIT', author: 'Michael Sitarzewski, jnMetaCode' };
+    companion(root, 'agency-writer', { plugins: [], openSkills: [], source }, { skills: [{ slug: 'quote' }] });
+    companion(root, 'agency-editor', { plugins: [], openSkills: [], source: { ...source, commit: 'main' } }, { skills: [{ slug: 'quote' }] });
+    const problems = allProblems({ root, skills: SKILLS, pluginIds: PLUGINS });
+    assert.deepEqual(problems, ['companions/agency-editor.source: a community entry needs its repository, path, commit, license and author']);
+    const zip = path.join(root, 'writer.zip');
+    packageCompanion('agency-writer', zip, { root, skills: SKILLS, pluginIds: PLUGINS, openSkill });
+    const manifest = JSON.parse(execFileSync('unzip', ['-p', zip, 'companion.json'], { encoding: 'utf8' }));
+    assert.deepEqual(manifest.source, source);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
