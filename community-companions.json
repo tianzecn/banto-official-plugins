@@ -2,7 +2,7 @@
   "repository": "tianzecn/agency-agents-zh",
   "license": "MIT",
   "author": "Michael Sitarzewski, jnMetaCode",
-  "commit": "e130455c8f37f1d9d56c4643cdd1beb8bb79fe70",
+  "commit": "be8e3205a3849d983003ff235be846ea9975c92f",
   "items": {
     "agency-academic-anthropologist": {
       "kind": "companion",
@@ -1410,7 +1410,9 @@
       "version": "1.0.1",
       "digest": "12c9980460065d2dff18a4e1cd0511be8286a12a480027a2a70f82e935833712",
       "changeNote": "同步 tianzecn/agency-agents-zh 的更新：中国电商运营专家：店铺运营覆盖小红书店铺",
-      "commit": "4730c5b83f9941121c9a719a362e1f457f21133d"
+      "commit": "4730c5b83f9941121c9a719a362e1f457f21133d",
+      "delisted": true,
+      "pending": true
     },
     "agency-marketing-china-market-localization-strategist": {
       "kind": "companion",
