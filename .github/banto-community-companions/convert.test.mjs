@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, test } from 'node:test';
@@ -29,6 +29,10 @@ describe('summaryOf', () => {
 
   test('ends with an ellipsis when no sentence fits', () => {
     assert.equal(summaryOf('甲'.repeat(80), 50), `${'甲'.repeat(49)}…`);
+  });
+
+  test('never cuts a character in half', () => {
+    assert.equal(summaryOf('😀'.repeat(30), 50), `${'😀'.repeat(24)}…`);
   });
 });
 
@@ -141,6 +145,33 @@ describe('versionEntries', () => {
     assert.deepEqual(versionEntries(converted(), emptyLock(), HEAD, { origin, reserved: new Set(['agency-marketing-writer']) }).conflicts, ['agency-marketing-writer']);
   });
 
+  test('marks what it sends as pending in the reserved lock only', () => {
+    const first = versionEntries(converted(), emptyLock(), HEAD, { origin });
+    assert.equal(first.reserved.items['agency-marketing-writer'].pending, true);
+    assert.equal(first.lock.items['agency-marketing-writer'].pending, undefined);
+    const quiet = versionEntries(converted(), first.lock, NEXT, { origin });
+    assert.deepEqual(quiet.reserved, quiet.lock);
+  });
+
+  test('sends a pending entry again as it was, and moves a pending entry the fork changed past the reserved version', () => {
+    const first = versionEntries(converted(), emptyLock(), HEAD, { origin });
+    const retried = versionEntries(converted(), first.reserved, NEXT, { origin: () => assert.fail('an unchanged entry needs no commit') });
+    assert.deepEqual(retried.publish, [{ kind: 'companion', slug: 'agency-marketing-writer', version: '1.0.0' }]);
+    assert.deepEqual(retried.lock.items, first.lock.items);
+    const changed = { companions: [companion('marketing/marketing-writer.md', role('写手', '也写口播稿的内容专家。'))], teams: [] };
+    const moved = versionEntries(changed, first.reserved, NEXT, { origin: () => ({ commit: NEXT, subject: '写口播稿' }) });
+    assert.deepEqual(moved.publish, [{ kind: 'companion', slug: 'agency-marketing-writer', version: '1.0.1' }]);
+  });
+
+  test('takes an entry off the market again while its removal is pending', () => {
+    const first = versionEntries(converted(), emptyLock(), HEAD, { origin });
+    const removed = versionEntries({ companions: [], teams: [] }, first.lock, NEXT, { origin });
+    assert.equal(removed.reserved.items['agency-marketing-writer'].pending, true);
+    const retried = versionEntries({ companions: [], teams: [] }, removed.reserved, NEXT, { origin });
+    assert.deepEqual(retried.delist, ['agency-marketing-writer']);
+    assert.deepEqual(retried.lock.items, removed.lock.items);
+  });
+
   test('digests the content without the version, change note or source commit', () => {
     const entry = companion('marketing/marketing-writer.md');
     const versioned = { ...entry, manifest: { ...entry.manifest, version: '9.9.9', changeNote: '改', source: { ...entry.manifest.source, commit: NEXT } } };
@@ -227,5 +258,35 @@ describe('plan', () => {
     assert.deepEqual(third.publish, []);
     assert.deepEqual(third.delist, ['agency-content-team', 'agency-marketing-editor']);
     assert.deepEqual(third.skipped, [{ path: '.github/banto/teams/content-team', reason: '成员没有上架：marketing/marketing-editor.md' }]);
+  });
+
+  test('leaves out a bad role or team and keeps a slug for the entry the lock gives it', () => {
+    const out = path.join(work, 'out');
+    const first = plan(out, { url: `file://${fork}`, lock: emptyLock() });
+    write('sales/marketing-writer.md', role('另一个写手', '同名的另一个角色。'));
+    write('marketing/content-team.md', role('冒名团', '和团同名的角色。'));
+    write('marketing/Bad Name.md', role('坏名字', '文件名不合规的角色。'));
+    write('marketing/marketing-empty.md', '---\nname: 空\ndescription: 没有正文。\n---\n\n');
+    write('.github/banto/catalog.json', json({ schemaVersion: 1, directories: { marketing: ['content'], sales: ['business'] }, files: {}, exclude: {} }));
+    write('.github/banto/teams/odd-team/team.json', json({ name: '怪团', summary: '文件名不对。', categories: ['content'], group: '怪团', members: [], files: ['../escape.md'] }));
+    commit('上游加了几个有问题的角色');
+    const second = plan(path.join(work, 'second'), { url: `file://${fork}`, lock: first.lock });
+    assert.deepEqual(second.publish, []);
+    assert.deepEqual(second.delist, []);
+    assert.deepEqual(second.skipped.map((item) => item.path).sort(), [
+      '.github/banto/teams/odd-team',
+      'marketing/Bad Name.md',
+      'marketing/content-team.md',
+      'marketing/marketing-empty.md',
+      'sales/marketing-writer.md',
+    ]);
+  });
+
+  test('reads no role through a symbolic link', () => {
+    write('outside/secret.md', role('外部', '不该被读到的文件。'));
+    symlinkSync(path.join(fork, 'outside/secret.md'), path.join(fork, 'marketing/marketing-linked.md'));
+    commit('加一个链接');
+    const first = plan(path.join(work, 'out'), { url: `file://${fork}`, lock: emptyLock() });
+    assert.ok(!first.publish.some((item) => item.slug === 'agency-marketing-linked'));
   });
 });

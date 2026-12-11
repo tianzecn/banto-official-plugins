@@ -5,9 +5,11 @@ name: Sync Banto Community Companions
 # (.github/banto-community-companions/convert.mjs), publishes the new and
 # changed ones to banto-server (cn and global), companions before teams, takes
 # the ones that left the fork off the market, and then records the new versions
-# in community-companions.json. Nothing is recorded unless every server took
-# every change, so a failed run is simply retried the next day; the packages of
-# a retry are byte-identical to the first attempt's.
+# in community-companions.json. The versions being sent are recorded as pending
+# first, so a version a server may already hold is never reused for other
+# content; a failed run leaves them pending and the next run sends them again,
+# byte-identical unless the fork changed them meanwhile, which moves them on to
+# the next version.
 #
 # Run it manually to sync at once; "republish" sends every listed entry again,
 # which seeds a new server (the versions it already has are reported unchanged).
@@ -87,10 +89,36 @@ jobs:
           compression-level: 0
           retention-days: 7
 
-  publish:
-    name: Publish to Banto
+  reserve:
+    name: Reserve the versions
     needs: convert
     if: ${{ needs.convert.outputs.send == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Download the lock
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: banto-community-companions
+          path: ${{ runner.temp }}/artifact
+
+      - name: Commit the pending versions
+        run: |
+          set -euo pipefail
+          lock="$RUNNER_TEMP/artifact/banto-community-companions/reserved.json"
+          bash .github/banto-community-companions/commit-lock.sh "$lock" "Reserve community companion versions for $(jq -r '.commit[0:7]' "$lock")"
+
+  publish:
+    name: Publish to Banto
+    needs: [convert, reserve]
+    if: ${{ needs.convert.outputs.send == 'true' && needs.reserve.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -138,6 +166,8 @@ jobs:
                 "${server}/api/companion-publish/releases")"
               if [[ "$status" == 200 ]]; then
                 jq -r '"\(.slug) \(.version): \(.status)"' response.json
+              elif [[ "$status" == 409 && "$(jq -r '.error.code' response.json 2>/dev/null)" == COMPANION_VERSION_EXISTS ]]; then
+                echo "::notice::${server}: ${package} is already published at this version with the same content packaged differently"
               else
                 failed "${server}: publishing ${package}" "$status"
               fi
@@ -158,8 +188,11 @@ jobs:
 
   record:
     name: Record the versions
-    needs: [convert, publish]
-    if: ${{ !cancelled() && needs.convert.outputs.changed == 'true' && (needs.publish.result == 'success' || needs.publish.result == 'skipped') }}
+    needs: [convert, reserve, publish]
+    if: >-
+      ${{ !cancelled() && needs.convert.result == 'success'
+      && (needs.convert.outputs.changed == 'true' || needs.convert.outputs.send == 'true')
+      && (needs.publish.result == 'success' || (needs.publish.result == 'skipped' && needs.convert.outputs.send != 'true')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -179,22 +212,5 @@ jobs:
       - name: Commit community-companions.json
         run: |
           set -euo pipefail
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           lock="$RUNNER_TEMP/artifact/banto-community-companions/lock.json"
-          commit="$(jq -r .commit "$lock")"
-          for attempt in 1 2 3; do
-            cp "$lock" community-companions.json
-            if git diff --quiet -- community-companions.json; then
-              echo "community-companions.json is already up to date"
-              exit 0
-            fi
-            git commit -q -s -m "Sync community companions to ${commit:0:7}" -- community-companions.json
-            if git push origin HEAD:main; then
-              exit 0
-            fi
-            git fetch -q origin main
-            git reset -q --hard origin/main
-          done
-          echo "::error::Could not push community-companions.json"
-          exit 1
+          bash .github/banto-community-companions/commit-lock.sh "$lock" "Sync community companions to $(jq -r '.commit[0:7]' "$lock")"

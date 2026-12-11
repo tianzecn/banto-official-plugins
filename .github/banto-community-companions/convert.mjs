@@ -22,7 +22,7 @@
 //     <out>/companions/<slug>.zip and <out>/teams/<slug>.zip, the packages to publish
 //   --all publishes every listed entry, for seeding a new server.
 import { createHash } from 'node:crypto';
-import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -39,6 +39,9 @@ const LIMITS = { identity: 12000, name: 64, description: 2000, summary: 200, sub
 const EMOJI = /^\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic}|\p{Emoji_Modifier})*$/u;
 const AVATARS = { business: '💼', content: '✍️', development: '💻', finance: '💰', operations: '⚙️', lifestyle: '🌱' };
 const NO_SKILLS = { skills: {} };
+const SLUG = /^[a-z0-9][a-z0-9-]{0,63}$/;
+const TEAM_FILE = /^[^/\\\0-\x1f]{1,100}\.(md|txt)$/;
+const PROBLEM_ENTRY = /^(companions|companion-teams)\/([a-z0-9][a-z0-9-]*)/;
 
 const toTaiwan = OpenCC.Converter({ from: 'cn', to: 'twp' });
 
@@ -46,14 +49,24 @@ export function readLock(file = LOCK_FILE) {
   return JSON.parse(readFileSync(file, 'utf8'));
 }
 
+/** The longest start of `text` within `limit` UTF-16 units that does not split a character. */
+function clip(text, limit) {
+  let out = '';
+  for (const character of text) {
+    if (out.length + character.length > limit) break;
+    out += character;
+  }
+  return out;
+}
+
 /** At most `limit` characters, cut after the last full sentence that fits, or with an ellipsis. */
 export function summaryOf(text, limit = LIMITS.summary) {
   const flat = text.replace(/\s+/g, ' ').trim();
   if (flat.length <= limit) return flat;
-  const cut = flat.slice(0, limit);
+  const cut = clip(flat, limit);
   const end = Math.max(...[...'。！？；!?'].map((mark) => cut.lastIndexOf(mark)));
   if (end >= limit / 3) return cut.slice(0, end + 1);
-  return `${cut.slice(0, limit - 1).trimEnd()}…`;
+  return `${clip(flat, limit - 1).trimEnd()}…`;
 }
 
 const SPLIT_POINTS = [(line) => /^## /.test(line), (line) => /^### /.test(line), (line) => line.trim() === ''];
@@ -98,8 +111,9 @@ function markdownFiles(fork, directory) {
   for (const name of readdirSync(path.join(fork, directory)).sort()) {
     if (name.startsWith('.')) continue;
     const relative = `${directory}/${name}`;
-    if (statSync(path.join(fork, relative)).isDirectory()) files.push(...markdownFiles(fork, relative));
-    else if (name.endsWith('.md')) files.push(relative);
+    const stat = lstatSync(path.join(fork, relative));
+    if (stat.isDirectory()) files.push(...markdownFiles(fork, relative));
+    else if (stat.isFile() && name.endsWith('.md')) files.push(relative);
   }
   return files;
 }
@@ -114,7 +128,9 @@ export function convertRole(file, text, { categories, english, credit }) {
   const description = fields.description?.trim() ?? '';
   if (!name || name.length > LIMITS.name) return { skip: `名称为空或超过 ${LIMITS.name} 字` };
   if (!description || description.length > LIMITS.description) return { skip: `简介为空或超过 ${LIMITS.description} 字` };
+  if (!SLUG.test(roleSlug(file))) return { skip: '文件名只能用小写字母、数字和连字符' };
   const body = bodyOf(text);
+  if (!body.trim()) return { skip: '正文为空' };
   const parts = splitBody(body);
   if (!parts) return { skip: `正文 ${body.length} 字，按标题或空行拆成两段后仍超过 ${LIMITS.identity} 字` };
   const files = { 'IDENTITY.md': parts[0] };
@@ -169,16 +185,62 @@ function nextPatch(version) {
   return `${major}.${minor}.${patch + 1}`;
 }
 
+function readTeam(teamsDirectory, directory) {
+  const where = path.join(teamsDirectory, directory);
+  let team;
+  try {
+    team = JSON.parse(readFileSync(path.join(where, 'team.json'), 'utf8'));
+  } catch {
+    return { skip: 'team.json 读不出来' };
+  }
+  if (!team || !Array.isArray(team.members) || !team.members.every((file) => typeof file === 'string')
+    || !Array.isArray(team.files ?? []) || !(team.files ?? []).every((name) => typeof name === 'string' && TEAM_FILE.test(name))) {
+    return { skip: 'team.json 的成员或分工说明文件名不对' };
+  }
+  const notes = {};
+  for (const name of team.files ?? []) {
+    const file = path.join(where, 'files', name);
+    if (!existsSync(file) || !lstatSync(file).isFile()) return { skip: `分工说明 ${name} 不是普通文件` };
+    notes[name] = readFileSync(file, 'utf8');
+  }
+  return { team, notes };
+}
+
+/**
+ * Keeps one entry per market slug: the one the lock already gives it (same kind and path), else the first. An entry
+ * of another kind than the lock's never takes a slug, as the market keeps a slug a companion or a team for good.
+ */
+function claim(entries, lock) {
+  const bySlug = new Map();
+  for (const entry of entries) {
+    const list = bySlug.get(entry.manifest.slug) ?? [];
+    list.push(entry);
+    bySlug.set(entry.manifest.slug, list);
+  }
+  const kept = new Set();
+  const lost = [];
+  for (const [slug, list] of bySlug) {
+    const held = lock.items?.[slug];
+    const eligible = held ? list.filter((entry) => entry.manifest.kind === held.kind) : list;
+    const owner = eligible.find((entry) => entry.manifest.source.path === held?.path) ?? eligible[0];
+    if (owner) kept.add(owner);
+    for (const entry of list) {
+      if (entry !== owner) lost.push({ path: entry.manifest.source.path, reason: `市场代号 ${slug} 已归 ${owner?.manifest.source.path ?? held.path}` });
+    }
+  }
+  return { kept, lost };
+}
+
 /** Every role and team of the fork checkout at `fork`, converted; `skipped` and `warnings` say what was left out. */
-export function convertFork(fork, { repository, license, author }) {
+export function convertFork(fork, lock) {
+  const { repository, license, author } = lock;
   const catalog = JSON.parse(readFileSync(path.join(fork, DATA, 'catalog.json'), 'utf8'));
   const english = JSON.parse(readFileSync(path.join(fork, DATA, 'listings.json'), 'utf8'));
   const excluded = new Set(Object.keys(catalog.exclude ?? {}));
   const credit = { repository, license, author };
-  const companions = [];
+  const roles = [];
   const skipped = [];
   const warnings = [];
-  const members = new Map();
   for (const [directory, categories] of Object.entries(catalog.directories)) {
     if (!existsSync(path.join(fork, directory))) continue;
     for (const file of markdownFiles(fork, directory)) {
@@ -191,22 +253,27 @@ export function convertFork(fork, { repository, license, author }) {
         continue;
       }
       if (!english[file]) warnings.push(`${file}: no English listing in ${DATA}/listings.json; the Chinese one stands in`);
-      if (members.has(file) || companions.some((other) => other.manifest.slug === entry.manifest.slug)) {
-        skipped.push({ path: file, reason: `另一个角色已使用 ${entry.manifest.slug}` });
-        continue;
-      }
-      members.set(file, entry.manifest.slug);
-      companions.push(entry);
+      roles.push(entry);
     }
   }
-  const teams = [];
   const teamsDirectory = path.join(fork, DATA, 'teams');
-  for (const directory of existsSync(teamsDirectory) ? readdirSync(teamsDirectory).filter((name) => !name.startsWith('.')).sort() : []) {
-    const team = JSON.parse(readFileSync(path.join(teamsDirectory, directory, 'team.json'), 'utf8'));
-    const notes = Object.fromEntries((team.files ?? []).map((name) => [name, readFileSync(path.join(teamsDirectory, directory, 'files', name), 'utf8')]));
-    const entry = convertTeam(directory, team, notes, { members, credit });
+  const teamDirectories = existsSync(teamsDirectory)
+    ? readdirSync(teamsDirectory).filter((name) => !name.startsWith('.') && lstatSync(path.join(teamsDirectory, name)).isDirectory()).sort()
+    : [];
+  const placeholders = teamDirectories.filter((directory) => SLUG.test(teamSlug(directory)))
+    .map((directory) => ({ manifest: { kind: 'team', slug: teamSlug(directory), source: { path: `${DATA}/teams/${directory}` } }, directory }));
+  for (const directory of teamDirectories.filter((name) => !SLUG.test(teamSlug(name)))) {
+    skipped.push({ path: `${DATA}/teams/${directory}`, reason: '目录名只能用小写字母、数字和连字符' });
+  }
+  const { kept, lost } = claim([...roles, ...placeholders], lock);
+  skipped.push(...lost);
+  const companions = roles.filter((entry) => kept.has(entry));
+  const members = new Map(companions.map((entry) => [entry.manifest.source.path, entry.manifest.slug]));
+  const teams = [];
+  for (const { directory } of placeholders.filter((entry) => kept.has(entry))) {
+    const read = readTeam(teamsDirectory, directory);
+    const entry = read.skip ? read : convertTeam(directory, read.team, read.notes, { members, credit });
     if (entry.skip) skipped.push({ path: `${DATA}/teams/${directory}`, reason: entry.skip });
-    else if (companions.some((companion) => companion.manifest.slug === entry.manifest.slug)) skipped.push({ path: `${DATA}/teams/${directory}`, reason: `伙伴已使用 ${entry.manifest.slug}` });
     else teams.push(entry);
   }
   return { companions, teams, skipped, warnings };
@@ -215,7 +282,8 @@ export function convertFork(fork, { repository, license, author }) {
 /**
  * Versions the converted entries against `lock`. `origin(path)` is the last fork commit that changed `path`, as
  * `{ commit, subject }`; it is the entry's source commit, so a retried or repeated sync packages the same bytes.
- * Returns the new lock and what to publish and take off the market.
+ * Returns the new lock, the same lock with what is being sent marked `pending` (recorded before sending, so a
+ * version some server may hold is never reused for other content), and what to publish and take off the market.
  */
 export function versionEntries({ companions, teams }, lock, head, { origin, all = false, reserved = new Set() }) {
   const items = {};
@@ -243,16 +311,24 @@ export function versionEntries({ companions, teams }, lock, head, { origin, all 
     }
     items[slug] = item;
     entry.manifest = { ...entry.manifest, version: item.version, changeNote: item.changeNote, source: { ...entry.manifest.source, commit: item.commit } };
-    if (all || item.version !== previous?.version || previous?.delisted) publish.push({ kind, slug, version: item.version });
+    if (all || item.version !== previous?.version || previous?.delisted || previous?.pending) publish.push({ kind, slug, version: item.version });
   }
   const delist = [];
   for (const [slug, previous] of Object.entries(lock.items)) {
     if (items[slug]) continue;
-    if (!previous.delisted) delist.push(slug);
-    items[slug] = { ...previous, delisted: true };
+    const { pending, ...kept } = previous;
+    if (!previous.delisted || pending) delist.push(slug);
+    items[slug] = { ...kept, delisted: true };
   }
-  const sorted = Object.fromEntries(Object.keys(items).sort().map((slug) => [slug, items[slug]]));
-  return { lock: { ...lock, commit: head, items: sorted }, publish, delist, conflicts };
+  const sending = new Set([...publish.map(({ slug }) => slug), ...delist]);
+  const slugs = Object.keys(items).sort();
+  return {
+    lock: { ...lock, commit: head, items: Object.fromEntries(slugs.map((slug) => [slug, items[slug]])) },
+    reserved: { ...lock, commit: head, items: Object.fromEntries(slugs.map((slug) => [slug, sending.has(slug) ? { ...items[slug], pending: true } : items[slug]])) },
+    publish,
+    delist,
+    conflicts,
+  };
 }
 
 /** Writes the converted entries as companions/<slug>/ and companion-teams/<slug>/ under `root`. */
@@ -291,12 +367,30 @@ export function plan(out, { url, lock = readLock(), all = false, root = ROOT } =
     const head = checkout(url ?? `https://github.com/${lock.repository}.git`, fork);
     const converted = convertFork(fork, lock);
     const reserved = new Set([...companionSlugs(root), ...teamSlugs(root)]);
-    const result = versionEntries(converted, lock, head, { origin: originIn(fork), all, reserved });
-    if (result.conflicts.length > 0) fail(`community entries use the slugs of official ones: ${result.conflicts.join(', ')}`);
     const stage = path.join(work, 'stage');
-    writeEntries(stage, converted);
-    const problems = allProblems({ root: stage, skills: NO_SKILLS, pluginIds: new Set() });
-    if (problems.length > 0) fail(problems.join('\n'));
+    let result;
+    for (;;) {
+      result = versionEntries(converted, lock, head, { origin: originIn(fork), all, reserved });
+      if (result.conflicts.length > 0) fail(`community entries use the slugs of official ones: ${result.conflicts.join(', ')}`);
+      rmSync(stage, { recursive: true, force: true });
+      writeEntries(stage, converted);
+      const problems = allProblems({ root: stage, skills: NO_SKILLS, pluginIds: new Set() });
+      if (problems.length === 0) break;
+      const bad = new Map();
+      for (const problem of problems) {
+        const slug = PROBLEM_ENTRY.exec(problem)?.[2];
+        if (!slug) fail(problems.join('\n'));
+        bad.set(slug, [...(bad.get(slug) ?? []), problem]);
+      }
+      const drop = (entries) => entries.filter((entry) => {
+        const reasons = bad.get(entry.manifest.slug) ?? (entry.manifest.kind === 'team' && entry.manifest.members.some((slug) => bad.has(slug))
+          ? ['成员没有通过检查'] : null);
+        if (reasons) converted.skipped.push({ path: entry.manifest.source.path, reason: reasons.join('; ') });
+        return !reasons;
+      });
+      converted.companions = drop(converted.companions);
+      converted.teams = drop(converted.teams);
+    }
     mkdirSync(path.join(out, 'companions'), { recursive: true });
     mkdirSync(path.join(out, 'teams'), { recursive: true });
     const noOpenSkills = () => fail('community companions carry no open-source skills');
@@ -307,6 +401,7 @@ export function plan(out, { url, lock = readLock(), all = false, root = ROOT } =
     const summary = { commit: head, publish: result.publish, delist: result.delist, skipped: converted.skipped, warnings: converted.warnings };
     writeFileSync(path.join(out, 'plan.json'), `${JSON.stringify(summary, null, 2)}\n`);
     writeFileSync(path.join(out, 'lock.json'), `${JSON.stringify(result.lock, null, 2)}\n`);
+    writeFileSync(path.join(out, 'reserved.json'), `${JSON.stringify(result.reserved, null, 2)}\n`);
     return { ...summary, lock: result.lock, companions: converted.companions.length, teams: converted.teams.length };
   } finally {
     rmSync(work, { recursive: true, force: true });
