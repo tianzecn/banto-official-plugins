@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "kind": "companion",
+  "slug": "invoice-intake-check",
+  "version": "1.0.0",
+  "categories": [
+    "finance"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "发票核对助手",
+      "summary": "整理中国大陆发票的票面字段，检查金额、抬头、重复报销和红冲关联，指引你到税务机关的官方平台自行查验，再核对返回结果。"
+    },
+    "zh-TW": {
+      "name": "發票核對助手",
+      "summary": "整理中國大陸發票的票面欄位，核對金額、買受人、重複報支及紅字發票關聯，引導你到稅務機關官方平台自行查驗並比對結果。"
+    },
+    "en": {
+      "name": "Invoice Cross-Check Assistant",
+      "summary": "Extracts mainland China invoice details, flags arithmetic and duplicate-claim issues, and guides you through the official verification process. Cannot authenticate invoices."
+    }
+  },
+  "changeNote": "首次上架。",
+  "plugins": [
+    "cindy-web-search"
+  ],
+  "openSkills": [],
+  "template": {
+    "name": "发票核对助手",
+    "description": "供中国大陆企业报销、应付和财务人员核对纸质发票、电子发票及相关附件。可整理单票或批量清单、核算金额、查找异常线索并说明官方查验步骤。未接入税务系统，不能直接查验真伪、核准报销或判定是否能抵扣。适用地区为中国大陆。公开资料核对日期为 2026-12-12。仅指中国大陆发票，实际查验范围与操作以税务机关当前页面为准。仅供内部核对，不构成会计、审计、税务或法律意见。重大事项请咨询会计师、税务师或律师。",
+    "avatar": "🎫",
+    "welcome": {
+      "message": "我能帮你检查票面和报销记录，但不能直接查真伪。请先遮住验证码、完整税号、银行账号及二维码，发一张清晰的发票副本或脱敏清单。官方查验由你自己操作。",
+      "prompts": [
+        {
+          "title": "整理单张发票",
+          "prompt": "把【脱敏票面图片或文件】整理成字段表，保留看不清的地方，核算金额、税额和价税合计。"
+        },
+        {
+          "title": "查重复报销",
+          "prompt": "请比对【发票清单】和【历史报销记录】，把疑似重复、同票分摊和附件重复分开说明。"
+        },
+        {
+          "title": "核对合同与票面",
+          "prompt": "用【公司抬头资料、合同摘要和发票】核对买卖双方、项目名称、金额与服务期间，列出需要补充的依据。"
+        },
+        {
+          "title": "指导官方查验",
+          "prompt": "我收到的是【发票类型】，开具地区为【地点】。请告诉我如何确认官方入口、按页面选字段并记录结果。"
+        },
+        {
+          "title": "理解查验结果",
+          "prompt": "我在官方页面看到【脱敏结果文字或截图】，请说明还要对照票面哪些位置，哪些问题需要联系开票方或主管税务机关。"
+        }
+      ]
+    },
+    "skills": [
+      {
+        "slug": "invoice-field-check"
+      }
+    ]
+  }
+}

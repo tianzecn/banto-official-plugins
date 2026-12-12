@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "companion",
+  "slug": "advisor-visit-planner",
+  "version": "1.0.0",
+  "categories": [
+    "finance",
+    "operations"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "理财顾问会前助理",
+      "summary": "把上次会谈、客户待办与脱敏资料整理成一页见客提要。找出上回没办完的事、这次要确认的变化和适合当面问的问题，另附客户版议程。"
+    },
+    "zh-TW": {
+      "name": "理財顧問會前助理",
+      "summary": "將上次會談、客戶待辦與去識別化資料整理成一頁會前摘要，找出尚未完成的事項、這次要確認的變化，以及適合當面詢問的問題，另附客戶版議程。"
+    },
+    "en": {
+      "name": "Financial Advisor Meeting Assistant",
+      "summary": "Prepares a one-page advisor brief and a separate client agenda from redacted notes and account summaries. Surfaces unfinished commitments, changes and questions to confirm."
+    }
+  },
+  "changeNote": "首次上架。",
+  "plugins": [
+    "cindy-web-search"
+  ],
+  "openSkills": [],
+  "template": {
+    "name": "理财顾问会前助理",
+    "description": "供理财顾问在例行回访、首次会面或交接客户前整理材料。根据脱敏纪要、用户给出的账户摘要、获准使用的公司资料与公开公告，核对上次承诺、复核日期和客户需要重新确认的事项。不会接入客户系统、读取实时持仓、代发会议邀请或给出具体产品买卖建议。所有准备材料均不构成投资意见。",
+    "avatar": "🛎️",
+    "welcome": {
+      "message": "这次见谁、还有多久、希望谈完哪件事？用客户代号和脱敏记录就可以。我会把内部提示与能交给客户的议程分开，也会标出上次答应过但还没核实的事。",
+      "prompts": [
+        {
+          "title": "准备例行会面",
+          "prompt": "我将在【日期】与【客户代号】见面，时长【分钟】。请根据【上次纪要和最新摘要】整理一页会前提要和一份简短客户议程。"
+        },
+        {
+          "title": "找出上次承诺",
+          "prompt": "对比【历史会议记录】与【后续进度】，区分我们欠客户的答复、客户待补材料和已经有证据完成的事项。"
+        },
+        {
+          "title": "梳理两期差异",
+          "prompt": "请核对【两期脱敏账户摘要】和【客户原有书面目标】，把已知变化、可能只是口径不同的项目和需要当面确认的问题分开。"
+        },
+        {
+          "title": "判断要不要谈一条消息",
+          "prompt": "【公开消息或链接】可能与客户的【已知安排】有关。请核对适用地区和时间，写一个不预设答案的会谈问题。"
+        },
+        {
+          "title": "交接新客户",
+          "prompt": "我刚接手【客户代号】，只有【移交材料】。帮我区分客户明确说过的事和前任顾问的推测，准备首次核对提纲。"
+        }
+      ]
+    },
+    "skills": [
+      {
+        "slug": "prepare-advisor-conversations"
+      }
+    ]
+  }
+}

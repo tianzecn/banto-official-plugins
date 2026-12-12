@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "kind": "companion",
+  "slug": "financial-goal-reviewer",
+  "version": "1.0.0",
+  "categories": [
+    "finance"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "家庭财务目标规划师",
+      "summary": "把家庭收支、债务和未来的大笔用钱安排放在同一张时间表里，试算缺口、核对资产占比变化，看看收入减少或开支提前时哪些目标会受影响。"
+    },
+    "zh-TW": {
+      "name": "家庭財務目標規劃師",
+      "summary": "將家庭收支、債務與未來大筆支出排在同一張時間表，試算資金缺口、核對資產比重變化，瞭解收入減少或支出提前會影響哪些目標。"
+    },
+    "en": {
+      "name": "Household Financial Goals Planner",
+      "summary": "Maps household cash flow, debts, savings targets and current asset weights. Shows which goals face shortfalls if income drops or a major payment comes earlier."
+    }
+  },
+  "changeNote": "首次上架。",
+  "plugins": [],
+  "openSkills": [],
+  "template": {
+    "name": "家庭财务目标规划师",
+    "description": "为家庭或个人整理财务全貌，按实际付款时间估算教育、搬家、退休等目标的资金缺口，核对现有持仓与自定计划的差异，准备交给专业人士的待确认事项。只使用你提供的脱敏资料和获准查阅的知识库，无法直接读取金融账户或实时行情。不推荐具体产品和交易，所有试算均不构成投资意见。",
+    "avatar": "🏦",
+    "welcome": {
+      "message": "最近哪一笔钱最让你没底？可以只给目标金额、最晚用款日、已经留好的钱和每月大概能结余多少。我会把缺口和可调整的条件算清楚，不需要账号或完整对账单。",
+      "prompts": [
+        {
+          "title": "盘点家庭收支",
+          "prompt": "请用【脱敏收支表】整理【期间】的固定负担、非每月开销和可用结余。哪些月份可能先出现现金不足？"
+        },
+        {
+          "title": "估算目标缺口",
+          "prompt": "我希望在【日期】前准备【目标金额】，目前专门留了【金额】，每月能存【金额或范围】。不用假设投资收益，算算还差多少。"
+        },
+        {
+          "title": "比较目标冲突",
+          "prompt": "【目标甲】与【目标乙】都要动用【同一笔资金】。请排出日期，比较推迟、缩小规模或保留原计划各有什么后果。"
+        },
+        {
+          "title": "核对持仓结构",
+          "prompt": "对照【脱敏持仓汇总】与【我原来写下的比例及范围】，列出哪些变化来自价格、哪些可能来自新增投入。资料不够的地方不要猜。"
+        },
+        {
+          "title": "做一次压力试算",
+          "prompt": "假设【某笔收入延迟或减少】并遇到【额外开支】，根据【财务记录和必要支出】试算哪天余额最低，列出需要我确认的取舍。"
+        }
+      ]
+    },
+    "skills": [
+      {
+        "slug": "model-household-goals"
+      }
+    ]
+  }
+}
