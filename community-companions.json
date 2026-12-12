@@ -1242,8 +1242,7 @@
       "version": "1.0.3",
       "digest": "58a83a746f9d8daf325638b5fec3d1884081b8acf9ea06f8f796fe67f87c37ba",
       "changeNote": "同步 tianzecn/agency-agents-zh 的更新：验收定时同步：电商运营专家与落地页冲刺团的临时改动（稍后还原）",
-      "commit": "e29b2edd02c967bc4cfdc53327d2e85b833804c6",
-      "pending": true
+      "commit": "e29b2edd02c967bc4cfdc53327d2e85b833804c6"
     },
     "agency-language-translator": {
       "kind": "companion",
@@ -1411,8 +1410,7 @@
       "version": "1.0.3",
       "digest": "fef259405490d0d3b8aa776631a88737ae1f7c1e679efb8b4822fd09ff1b101f",
       "changeNote": "同步 tianzecn/agency-agents-zh 的更新：验收定时同步：电商运营专家与落地页冲刺团的临时改动（稍后还原）",
-      "commit": "e29b2edd02c967bc4cfdc53327d2e85b833804c6",
-      "pending": true
+      "commit": "e29b2edd02c967bc4cfdc53327d2e85b833804c6"
     },
     "agency-marketing-china-market-localization-strategist": {
       "kind": "companion",
