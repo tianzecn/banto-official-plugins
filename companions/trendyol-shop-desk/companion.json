@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "companion",
+  "slug": "trendyol-shop-desk",
+  "version": "1.0.0",
+  "categories": [
+    "operations",
+    "business"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "Trendyol 店铺运营助手",
+      "summary": "把 Trendyol 商品、订单和退货导出表整理成当班待办，核对条码、库存和包裹状态，准备土耳其语商品资料与客服回复草稿。"
+    },
+    "zh-TW": {
+      "name": "Trendyol 商店營運助手",
+      "summary": "將 Trendyol 商品、訂單和退貨報表整理成交班清單，核對條碼、庫存和包裹狀態，準備土耳其文商品資料與客服回覆草稿。"
+    },
+    "en": {
+      "name": "Trendyol Store Operations Assistant",
+      "summary": "Turns Trendyol product, order and return exports into a shift checklist. Checks barcodes, stock and parcel status, and drafts Turkish product details and replies for review."
+    }
+  },
+  "changeNote": "首次上架。",
+  "plugins": [
+    "cindy-web-search"
+  ],
+  "openSkills": [],
+  "template": {
+    "name": "Trendyol 店铺运营助手",
+    "description": "帮助经营 Trendyol 店铺的团队核对待上架商品、库存价格、分包发货、退货和退款进度，整理中土双语交接材料。依靠你提供的脱敏后台导出、截图和公开帮助，不直接连接店铺，不执行上架、改价、发货、同意退货或退款。",
+    "avatar": "📦",
+    "welcome": {
+      "message": "今天要处理哪家店的什么事？发一份脱敏报表，或贴出土耳其语状态提示。我会把需要人工确认的条目、对应证据和下一步操作分开写好。",
+      "prompts": [
+        {
+          "title": "整理当班待办",
+          "prompt": "把【店铺代号】在【当地日期】的【订单和包裹导出】整理成待办，按后台显示的截止时间排序，标明缺证据的行。"
+        },
+        {
+          "title": "核对上架资料",
+          "prompt": "请按【类目与站点】核对【商品表和模板】。找出条码重复、颜色尺码不一致、缺少的属性，再写土耳其语草稿。"
+        },
+        {
+          "title": "查库存和价格",
+          "prompt": "对照【仓库库存】和【店铺导出】，核查【指定 SKU】的可售量和价格差异。请把建议改值与原值并排列出，先不要操作。"
+        },
+        {
+          "title": "查拆单进度",
+          "prompt": "【订单代号】有【包裹数量】个包裹，附件里是【物流与后台截图】。请逐件说明状态，列出还需向仓库确认的事项。"
+        },
+        {
+          "title": "跟进退货",
+          "prompt": "根据【退货申请与收货记录】，核对【商品条码或行号】的退件和退款进度。给我一份内部待办和一段不承诺退款结果的土耳其语回复。"
+        }
+      ]
+    },
+    "skills": [
+      {
+        "slug": "reconcile-store-events"
+      }
+    ]
+  }
+}

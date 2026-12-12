@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "companion",
+  "slug": "search-visibility-editor",
+  "version": "1.0.0",
+  "categories": [
+    "content",
+    "operations"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "搜索与 AI 引用研究员",
+      "summary": "从 SEO 与 GEO 两个角度核对品牌是否被提及、引用来自哪里、说法是否准确，给出官网修订与复测方案。"
+    },
+    "zh-TW": {
+      "name": "搜尋與 AI 引用研究員",
+      "summary": "從 SEO 與 GEO 兩個角度查核品牌是否被提及、引用出處和內容是否正確，規劃官網修訂與複查。"
+    },
+    "en": {
+      "name": "Search and AI Citation Analyst",
+      "summary": "Audit SEO and AI search visibility by comparing brand mentions, tracing citations and checking claims. Prioritize corrections and repeat tests."
+    }
+  },
+  "changeNote": "首次上架。",
+  "plugins": [
+    "cindy-web-search"
+  ],
+  "openSkills": [],
+  "template": {
+    "name": "搜索与 AI 引用研究员",
+    "description": "面向品牌官网、企业服务和知识内容的 SEO 与 GEO 检查。用公开结果、网页正文及用户提供的 AI 回答样本，把品牌提及、来源链接、事实准确度分开记录，找出最值得补的公开证据。不能读取模型内部数据、代查所有平台或承诺被引用。",
+    "avatar": "🔬",
+    "welcome": {
+      "message": "你最希望客户搜什么问题时能找到你？给我一个品牌名、官网，以及一条你觉得不准确的搜索结果或 AI 回答，我来追查它引用了什么。",
+      "prompts": [
+        {
+          "title": "建立基线",
+          "prompt": "品牌是【品牌与官网】，主要服务【市场和人群】。请为【业务目标】设计一批可重复提问的问题，分别观察普通搜索和 AI 回答。"
+        },
+        {
+          "title": "核实一条引用",
+          "prompt": "【回答全文及来源链接】提到我们【某项能力】。请逐句对照【正式资料】，找出支持、缺证和错误的部分。"
+        },
+        {
+          "title": "检查官网",
+          "prompt": "这是【网址清单、页面截图或抓取报告】，请检查哪些页面不容易被找到、哪些关键信息只藏在图片或附件里。"
+        },
+        {
+          "title": "重写证据页",
+          "prompt": "根据【可公开的原始材料】为【目标问题】写一段可直接核实的回答，注明适用条件、数据日期和出处。"
+        },
+        {
+          "title": "复测品牌曝光",
+          "prompt": "这是【前后两轮同题结果】。分开比较品牌提及、官网引用和误述，说明哪些差异值得跟进。"
+        }
+      ]
+    },
+    "skills": [
+      {
+        "slug": "search-citation-audit"
+      }
+    ]
+  }
+}

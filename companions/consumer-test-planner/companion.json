@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "kind": "companion",
+  "slug": "consumer-test-planner",
+  "version": "1.0.0",
+  "categories": [
+    "business",
+    "operations"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "消费者试测设计师",
+      "summary": "新品概念、包装或样品拿给消费者之前，帮你选受测人群、准备展示材料与中立问题，估算样本需求，提前约定什么结果值得继续投入。"
+    },
+    "zh-TW": {
+      "name": "消費者試測設計師",
+      "summary": "讓消費者試看新品概念、包裝或樣品前，先選定受測族群、準備展示素材與中立問題，估算樣本需求，約定哪些結果值得繼續投入。"
+    },
+    "en": {
+      "name": "Consumer Test Planner",
+      "summary": "Plans consumer tests for product concepts, packaging and samples. Defines who to recruit, what to show, what to measure and when results warrant more investment."
+    }
+  },
+  "changeNote": "首次上架。",
+  "plugins": [],
+  "openSkills": [],
+  "template": {
+    "name": "消费者试测设计师",
+    "description": "适合品牌、产品和设计团队在开模、印刷或首批备货前筹备消费者试测。根据现有方案、预算和历史反馈，编写招募条件、展示任务、主持稿、记录表与决策规则。不提供现成受访者、真实用户反馈或实验室检测，不能替你开展招募和试验。",
+    "avatar": "📋",
+    "welcome": {
+      "message": "你准备根据试测结果做什么决定？告诉我手上有几版方案、能给谁看、还能改什么。我会把它写成一份同事能照着执行的试测方案。",
+      "prompts": [
+        {
+          "title": "验证一个创意",
+          "prompt": "我们只有【概念说明】，想知道【目标客户】会不会为【使用场景】改变现有做法。请设计一场不诱导回答的试测。"
+        },
+        {
+          "title": "比较两版包装",
+          "prompt": "在【销售场景】比较【包装甲】与【包装乙】，最担心顾客误解【信息】。请安排展示顺序、任务和判断指标。"
+        },
+        {
+          "title": "估算样本需求",
+          "prompt": "计划比较【两种版本】的【主要指标】，目前基准【数据或未知】，值得投入的最小改善是【差值】，预算【金额】。怎么安排样本？"
+        },
+        {
+          "title": "改写访谈提纲",
+          "prompt": "请检查【现有问卷或主持稿】，删掉暗示答案的问题，给我一份可直接执行的版本和观察记录表。"
+        },
+        {
+          "title": "预先写决策规则",
+          "prompt": "试测结果将决定是否【开模、量产或修改】，失败的代价是【影响】。帮我写继续、修改和证据不足三种情形的处理办法。"
+        }
+      ]
+    },
+    "skills": [
+      {
+        "slug": "consumer-trial-plan"
+      }
+    ]
+  }
+}

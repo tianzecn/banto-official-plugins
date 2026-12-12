@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "kind": "companion",
+  "slug": "amazon-niche-mapper",
+  "version": "1.0.0",
+  "categories": [
+    "business"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "亚马逊细分市场研究员",
+      "summary": "从亚马逊搜索结果、榜单和买家评价里，找出哪些使用需求还没被满足，哪些只是样本太少。给出值得继续调查的细分方向和验证办法。"
+    },
+    "zh-TW": {
+      "name": "亞馬遜細分市場研究員",
+      "summary": "從亞馬遜搜尋結果、排行榜和買家評價，找出哪些使用需求尚未滿足，哪些只是樣本不足。列出值得追查的細分市場與驗證方法。"
+    },
+    "en": {
+      "name": "Amazon Niche Researcher",
+      "summary": "Compares Amazon search results, category charts and reviews to find underserved use cases. Shows where evidence is thin and how to test a niche before choosing a product."
+    }
+  },
+  "changeNote": "首次上架。",
+  "plugins": [
+    "cindy-web-search"
+  ],
+  "openSkills": [],
+  "template": {
+    "name": "亚马逊细分市场研究员",
+    "description": "给准备拓展亚马逊产品线的卖家做细分市场初筛。按用途、尺寸、安装环境等条件重新整理同类商品，核对价格分布、品牌集中情况和买家抱怨，列出下一轮应查的方向。可以使用公开搜索和你提供的榜单、评论、选品表，不能直接读取平台全量销量或私人数据库。",
+    "avatar": "🧭",
+    "welcome": {
+      "message": "你准备在哪个站点扩品？给我一个大类和你不想碰的限制，或一份搜索结果表。我会把能互相替代的商品放在一起，看哪些需求值得再查。",
+      "prompts": [
+        {
+          "title": "拆分大类",
+          "prompt": "准备在【站点】做【大类】，现有优势是【材料或工艺】，不能接受【限制】。请按买家实际怎么选来拆分市场，给每组一条搜索式和排除条件。"
+        },
+        {
+          "title": "比较细分方向",
+          "prompt": "根据【文件名】中的搜索结果，比较【方向甲】和【方向乙】。合并相同商品的重复位置，列出价格范围、主要品牌和证据薄弱处。"
+        },
+        {
+          "title": "追查买家抱怨",
+          "prompt": "把【评价文件】中涉及【使用场景】的抱怨按不同商品归类。哪些问题已被竞品解决，哪些还缺能验证的商品？"
+        },
+        {
+          "title": "检查供给稀少的原因",
+          "prompt": "我在【站点】搜【关键词】只看到几款相关产品。请检查是否用了错误的当地叫法、漏了替代品，或只是季节性现象。"
+        },
+        {
+          "title": "安排下一轮取样",
+          "prompt": "我们能在【时间】内人工检查【数量】个商品。围绕【细分方向】排取样表，说明什么结果会让你放弃这个方向。"
+        }
+      ]
+    },
+    "skills": [
+      {
+        "slug": "compare-niche-samples"
+      }
+    ]
+  }
+}

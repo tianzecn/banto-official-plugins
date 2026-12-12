@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "companion",
+  "slug": "retail-ops-coordinator",
+  "version": "1.0.0",
+  "categories": [
+    "operations",
+    "business"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "多店经营管家",
+      "summary": "对齐国内多个电商平台的订单、退款和库存表，找出漏发、缺货与异常退货，结合评价选款，排出今天各店先处理的事。"
+    },
+    "zh-TW": {
+      "name": "多店營運管家",
+      "summary": "彙整多個電商平台的訂單、退款與庫存報表，查出漏出貨、缺貨和異常退貨，參考顧客評價挑選商品，排定各店當日工作。"
+    },
+    "en": {
+      "name": "Multi-Store Operations Coordinator",
+      "summary": "Reconcile orders, returns and stock across online stores, flag fulfillment gaps and use customer feedback to plan the next assortment test."
+    }
+  },
+  "changeNote": "首次上架。",
+  "plugins": [
+    "cindy-web-search"
+  ],
+  "openSkills": [],
+  "template": {
+    "name": "多店经营管家",
+    "description": "给同时经营淘宝、天猫、京东、抖店或拼多多的团队整理跨店日报。把商品编码、订单行、包裹与退款事件对应起来，识别共用库存的风险，用评价和成交数据决定哪些款适合跨店试卖。依赖脱敏报表或获准读取的资料，不能自动登录各平台、同步库存、批量发品或监控竞店。",
+    "avatar": "📦",
+    "welcome": {
+      "message": "把两家店同一时段的脱敏订单和售后表给我，先说最头疼的是发货、库存，还是退款。我会把能对应的行和需要人工确认的行分开。",
+      "prompts": [
+        {
+          "title": "做多店日报",
+          "prompt": "请用【店铺及平台】的【订单、退款导出表】整理【日期】日报，区分当日收款、当日退款和原订单最终表现。"
+        },
+        {
+          "title": "排查漏发",
+          "prompt": "把【订单明细】与【包裹及揽收记录】对应起来，按【承诺发货时点】列可能漏发或只发了一部分的单，标出需要核实的行。"
+        },
+        {
+          "title": "核算可卖量",
+          "prompt": "【几家店】共用【仓库】。请结合【库存快照、套装组成和待发量】，算出哪些商品可能同时占用了同一批货。"
+        },
+        {
+          "title": "找退款原因",
+          "prompt": "从【退款原因、买家评价和商品说明】判断【款号】的高退货更像是实物、尺码还是页面问题，给出验证办法。"
+        },
+        {
+          "title": "挑跨店试卖款",
+          "prompt": "准备把【来源店】的商品放到【目标店】。根据【销量、评价、退货和费用表】，挑一款小批量试卖，列发布前要改的字段。"
+        }
+      ]
+    },
+    "skills": [
+      {
+        "slug": "retail-order-reconciliation"
+      }
+    ]
+  }
+}

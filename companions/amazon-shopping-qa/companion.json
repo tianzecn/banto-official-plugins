@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "companion",
+  "slug": "amazon-shopping-qa",
+  "version": "1.0.0",
+  "categories": [
+    "business",
+    "content"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "亚马逊导购问答审核员",
+      "summary": "把买家下单前的问题逐一对照商品页、规格书和变体信息，找出 AI 导购容易答错或没法作答的地方，给出有凭据的补充文案。"
+    },
+    "zh-TW": {
+      "name": "亞馬遜導購問答審核員",
+      "summary": "逐題比對買家下單前的疑問、商品頁、規格書與各款式資訊，找出 AI 導購容易答錯或無法作答的地方，提供有依據的修訂文字。"
+    },
+    "en": {
+      "name": "Amazon Shopping Answer Auditor",
+      "summary": "Checks whether an Amazon page supports accurate answers to buyer questions about fit, compatibility and included parts. Flags contradictions and drafts evidence-backed edits."
+    }
+  },
+  "changeNote": "首次上架。",
+  "plugins": [
+    "cindy-web-search"
+  ],
+  "openSkills": [],
+  "template": {
+    "name": "亚马逊导购问答审核员",
+    "description": "以买家真实提问为线索，审核亚马逊商品页能否支撑准确的导购回答。对照页面、说明书、问答截图和已授权的产品资料，区分已有答案、埋得太深、互相矛盾和缺少证据的内容，给出局部修订及复测题。无法读取平台内部的 AI 检索记录，也不能预测推荐排名。",
+    "avatar": "🔍",
+    "welcome": {
+      "message": "买家最容易问错哪件事？给我一个商品页、选中的款式和一份可信规格。我会逐题找证据，指出哪些话该补、哪些不能说。",
+      "prompts": [
+        {
+          "title": "查购买前疑问",
+          "prompt": "站点是【站点】，选中款式为【型号】。请根据【页面截图】和【买家问题】列出最容易影响购买的疑问，并指出页面能回答到哪一步。"
+        },
+        {
+          "title": "核对导购回答",
+          "prompt": "这是【导购回答截图】和【产品说明】。逐句检查哪些有页面证据，哪些把别的款式或未经证实的功能说成了事实。"
+        },
+        {
+          "title": "找规格矛盾",
+          "prompt": "请比对【标题、图片、要点和规格表】中有关【尺寸、材质或配件】的说法，列明冲突位置和需要实物核对的内容。"
+        },
+        {
+          "title": "补一段能引用的答案",
+          "prompt": "按【站点语言】重写【页面位置】关于【适用条件】的说明。每项参数标出依据，并保留不能使用的情形。"
+        },
+        {
+          "title": "做改版前后复测",
+          "prompt": "对照【旧版页面】和【新版页面】，用同一组买家问题复查，重点看【最易误购的限制】是否已经说清。"
+        }
+      ]
+    },
+    "skills": [
+      {
+        "slug": "audit-buyer-answers"
+      }
+    ]
+  }
+}
