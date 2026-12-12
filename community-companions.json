@@ -2,7 +2,7 @@
   "repository": "tianzecn/agency-agents-zh",
   "license": "MIT",
   "author": "Michael Sitarzewski, jnMetaCode",
-  "commit": "937d843736712e37558321c67d53965cecfefdc6",
+  "commit": "68613a1e7e6eedcc759cef9e11eb1487628cd920",
   "items": {
     "agency-academic-anthropologist": {
       "kind": "companion",
@@ -1239,10 +1239,11 @@
     "agency-landing-page-team": {
       "kind": "team",
       "path": ".github/banto/teams/landing-page-team",
-      "version": "1.0.3",
-      "digest": "58a83a746f9d8daf325638b5fec3d1884081b8acf9ea06f8f796fe67f87c37ba",
-      "changeNote": "同步 tianzecn/agency-agents-zh 的更新：验收定时同步：电商运营专家与落地页冲刺团的临时改动（稍后还原）",
-      "commit": "e29b2edd02c967bc4cfdc53327d2e85b833804c6"
+      "version": "1.0.4",
+      "digest": "20e21930cad5d3b3f8f9a889cd20f3cf521beecc8bc3d6fe274a76833aa3a993",
+      "changeNote": "同步 tianzecn/agency-agents-zh 的更新：Revert \"验收定时同步：电商运营专家与落地页冲刺团的临时改动（稍后还原）\"",
+      "commit": "68613a1e7e6eedcc759cef9e11eb1487628cd920",
+      "pending": true
     },
     "agency-language-translator": {
       "kind": "companion",
@@ -1407,10 +1408,11 @@
     "agency-marketing-china-ecommerce-operator": {
       "kind": "companion",
       "path": "marketing/marketing-china-ecommerce-operator.md",
-      "version": "1.0.3",
-      "digest": "fef259405490d0d3b8aa776631a88737ae1f7c1e679efb8b4822fd09ff1b101f",
-      "changeNote": "同步 tianzecn/agency-agents-zh 的更新：验收定时同步：电商运营专家与落地页冲刺团的临时改动（稍后还原）",
-      "commit": "e29b2edd02c967bc4cfdc53327d2e85b833804c6"
+      "version": "1.0.4",
+      "digest": "e045e85650ec8faf5a11aaa58172fa74b3405844980c96e6e817a8f6473f305a",
+      "changeNote": "同步 tianzecn/agency-agents-zh 的更新：Revert \"验收定时同步：电商运营专家与落地页冲刺团的临时改动（稍后还原）\"",
+      "commit": "68613a1e7e6eedcc759cef9e11eb1487628cd920",
+      "pending": true
     },
     "agency-marketing-china-market-localization-strategist": {
       "kind": "companion",
