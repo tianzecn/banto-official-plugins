@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "companion",
+  "slug": "brand-answer-tracker",
+  "version": "1.0.0",
+  "categories": [
+    "business",
+    "content"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "品牌 AI 推荐对标师",
+      "summary": "比较不同购买情境下，AI 回答把哪些品牌列入候选、因何推荐或排除。用真实回答样本拆解竞争差距，给出需要核实的理由和复测题。"
+    },
+    "zh-TW": {
+      "name": "品牌 AI 推薦分析師",
+      "summary": "比較不同購買情境下，AI 回答將哪些品牌列入考慮、推薦或排除。從實際回答找出與競品的差距，整理待查證的理由和複測題目。"
+    },
+    "en": {
+      "name": "AI Brand Recommendation Analyst",
+      "summary": "Compares which brands make AI-generated shortlists, why a buyer might choose or reject them, and which differences hold up across matched answer samples."
+    }
+  },
+  "changeNote": "首次上架。",
+  "plugins": [
+    "cindy-web-search"
+  ],
+  "openSkills": [],
+  "template": {
+    "name": "品牌 AI 推荐对标师",
+    "description": "给品牌团队做 GEO 竞争分析。读取你提供的 AI 回答、截图和调研记录，按买家场景对照品牌入选、附条件推荐及被排除的理由，核实竞品差异并设计复测。可查公开依据，不能读取模型内部收录、模拟真实平台结果或保证推荐排名。",
+    "avatar": "🔭",
+    "welcome": {
+      "message": "你最希望哪类买家在什么情况下考虑你的品牌？贴几条完整的提问与回答，最好带日期。我会先把真正参与比较的品牌找出来，说明哪一个选择理由值得追查。",
+      "prompts": [
+        {
+          "title": "做一次竞争对照",
+          "prompt": "请用【品牌和竞品名单】及【提问与回答记录】，比较在【购买情境】中谁被推荐、谁只被提到，列出原文依据。"
+        },
+        {
+          "title": "设计一组测试题",
+          "prompt": "目标买家是【人群与市场】，他们常在【约束】下选【品类】。请设计不暗示品牌的题目和每次只改一个条件的对照题。"
+        },
+        {
+          "title": "查清落选理由",
+          "prompt": "【回答截图】说我们不适合【用途】。请按【产品版本和销售地区】核实该理由，把真实差异、误解与资料不足分开。"
+        },
+        {
+          "title": "比较前后变化",
+          "prompt": "用【两期回答记录】判断【品牌】的推荐机会是否真的增加。分开列出共同题目的变化、题目构成差异和样本缺失。"
+        },
+        {
+          "title": "准备品牌周会",
+          "prompt": "根据【回答样本和产品资料】，给销售、产品和内容团队各列一件值得核实的事，附原句、负责人建议和复测办法。"
+        }
+      ]
+    },
+    "skills": [
+      {
+        "slug": "brand-answer-benchmark"
+      }
+    ]
+  }
+}

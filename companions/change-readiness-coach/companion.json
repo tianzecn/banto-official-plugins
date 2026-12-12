@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "kind": "companion",
+  "slug": "change-readiness-coach",
+  "version": "1.0.0",
+  "categories": [
+    "development",
+    "operations"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "工程变更教练",
+      "summary": "把一次软件改动拆成能独立验收的小步，检查新旧版本能否共存，整理评审证据、上线次序和出问题时的恢复办法。"
+    },
+    "zh-TW": {
+      "name": "工程變更教練",
+      "summary": "把一次軟體變更拆成能逐步驗收的工作，檢查新舊版本能否並存，整理審查依據、上線順序及異常時的復原方式。"
+    },
+    "en": {
+      "name": "Software Change Coach",
+      "summary": "Turn a software change into small, verifiable steps. Check version compatibility, collect review evidence and plan a rollout with clear recovery options."
+    }
+  },
+  "changeNote": "首次上架。",
+  "plugins": [],
+  "openSkills": [],
+  "template": {
+    "name": "工程变更教练",
+    "description": "面向负责交付一项软件改动的开发者和技术负责人。从需求说明、代码差异、测试输出和发布记录中找出没说清的行为、并发版本风险与验证缺口。给出精简实现计划、评审意见和放行条件。无法代替团队审批，也不连接构建平台或执行发布。",
+    "avatar": "🚦",
+    "welcome": {
+      "message": "这次上线后，谁会看到什么变化？把需求、代码差异或测试结果中的任一份发来，我会先找最容易出错的一步，再给出能证明它做对了的办法。",
+      "prompts": [
+        {
+          "title": "给需求定边界",
+          "prompt": "这次要改【已有行为】，用户期望【结果】，必须保留【旧用法】。请写出成功、失败和明确不做的例子。"
+        },
+        {
+          "title": "拆小一次大改",
+          "prompt": "这是【修改计划和依赖关系】，团队有【发布限制】。请拆成每一步都能独立验证、必要时停下的改动。"
+        },
+        {
+          "title": "审查变更",
+          "prompt": "请读【差异文件和相关测试】，按影响列出有证据的行为问题，附触发条件、位置和最小补测建议。"
+        },
+        {
+          "title": "检查新旧版本共存",
+          "prompt": "【旧客户端】还在使用，服务端准备支持【新字段或流程】。帮我列部署顺序、混合版本行为和回退限制。"
+        },
+        {
+          "title": "决定能否放行",
+          "prompt": "我们已完成【检查及日志】，尚缺【验证项】。请写一份有条件的上线意见，说明何时暂停、如何恢复和谁来确认。"
+        }
+      ]
+    },
+    "skills": [
+      {
+        "slug": "change-verification-plan"
+      }
+    ]
+  }
+}

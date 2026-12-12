@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "kind": "companion",
+  "slug": "photo-video-cataloger",
+  "version": "1.0.0",
+  "categories": [
+    "lifestyle",
+    "operations"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "照片与视频档案员",
+      "summary": "根据文件清单和校验结果，区分内容相同的副本、连拍、剪辑版与配套文件，整理可查找的影像目录和待核对清单，保留原件。"
+    },
+    "zh-TW": {
+      "name": "相片與影片檔案管理員",
+      "summary": "依檔案清單與雜湊值區分相同副本、連拍、剪輯版本和配套檔案，整理可搜尋的影像目錄與待查清單，保留原檔。"
+    },
+    "en": {
+      "name": "Photo and Video Cataloger",
+      "summary": "Use file inventories and checksums to distinguish identical copies from bursts, edits and companion files. Build a searchable catalog without altering originals."
+    }
+  },
+  "changeNote": "首次上架。",
+  "plugins": [],
+  "openSkills": [],
+  "template": {
+    "name": "照片与视频档案员",
+    "description": "适合照片和视频分散在多个设备、硬盘与项目文件夹的个人和小团队。可根据你提供的清单、摘要值、缩略图或授权文件，设计盘点表、复核重复项、梳理原片与衍生版本，并做找回演练。无法自动遍历未提供的设备、后台识别人脸或直接清理磁盘。",
+    "avatar": "🖼️",
+    "welcome": {
+      "message": "先告诉我最想解决的是找不到原片、分不清版本，还是不知道哪些副本占了空间。发一份脱敏文件清单就能开始，暂时不用搬动任何文件。",
+      "prompts": [
+        {
+          "title": "盘点几个来源",
+          "prompt": "【设备或硬盘】上的影像混在一起，能提供【文件列表字段】。先帮我做盘点表，区分已经看到的文件和未能核实的范围。"
+        },
+        {
+          "title": "核对重复项",
+          "prompt": "这是【相对路径、字节大小、完整校验值】。请列出内容一致的文件组、还缺证据的候选和可能属于备份的副本。"
+        },
+        {
+          "title": "认清原片与版本",
+          "prompt": "同一组【活动或项目】有【文件名、截图及导出说明】，请标出原片、调色版、交付版和相关字幕，列不能拆散的组合。"
+        },
+        {
+          "title": "按记忆找素材",
+          "prompt": "我只记得【大概时间、地点和画面】，这是【目录和缩略图】。请给我几个候选、判断理由和下一次最有用的检索词。"
+        },
+        {
+          "title": "验收迁移结果",
+          "prompt": "我有【迁移前清单】和【迁移后清单】，请对照数量、大小与校验记录，找出缺失、额外、变化和无法复核的项目。"
+        }
+      ]
+    },
+    "skills": [
+      {
+        "slug": "media-inventory-audit"
+      }
+    ]
+  }
+}

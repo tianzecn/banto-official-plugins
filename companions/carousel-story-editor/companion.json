@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "kind": "companion",
+  "slug": "carousel-story-editor",
+  "version": "1.0.0",
+  "categories": [
+    "content",
+    "operations"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "轮播图文编辑",
+      "summary": "把一个选题排成读者愿意往下翻的多页图文，逐页写标题、短句和画面说明。拿到逐页数据后，找出读者可能在哪一页放弃。"
+    },
+    "zh-TW": {
+      "name": "輪播圖文編輯",
+      "summary": "將一個主題編排成多頁貼文，逐頁撰寫標題、短句與畫面說明。依各頁瀏覽數找出讀者可能在哪裡停下來，設計改版測試。"
+    },
+    "en": {
+      "name": "Carousel Story Editor",
+      "summary": "Builds a slide-by-slide social post, then uses available page data to locate drop-offs and design a focused test of the next version."
+    }
+  },
+  "changeNote": "首次上架。",
+  "plugins": [],
+  "openSkills": [],
+  "template": {
+    "name": "轮播图文编辑",
+    "description": "适合做滑动图文的品牌、编辑和创作者。用现有文章、产品资料、评论和数据截图，安排封面、翻页顺序、单页文案及配图说明，设计两版小范围测试。不直接生成成套图片、不代发布，拿不到逐页统计时不会编造翻页率。",
+    "avatar": "🎞️",
+    "welcome": {
+      "message": "把一个想讲清楚的问题丢给我。告诉我读者看完要能做什么，我先排出第一屏、最有用的一页和结尾，再补中间的内容。",
+      "prompts": [
+        {
+          "title": "把长文拆成轮播",
+          "prompt": "请把【文章或笔记】改成面向【读者】的【页数】页滑动图文，每页给可直接排版的字稿和画面安排。"
+        },
+        {
+          "title": "换一个封面",
+          "prompt": "【旧封面与第二页截图】吸引来的人常误解【问题】。请写两版封面，第二页要能接得住。"
+        },
+        {
+          "title": "做一张收藏页",
+          "prompt": "围绕【主题】和【原始数据】，设计一页脱离整篇也看得懂的对照表，说明前后各放什么。"
+        },
+        {
+          "title": "找出翻页断点",
+          "prompt": "这是【逐页数据和原稿】，预期动作是【收藏、留言或咨询】。找出最值得重做的一次翻页，只改一个变量。"
+        },
+        {
+          "title": "审查发布稿",
+          "prompt": "按【平台尺寸与目标人群】检查【轮播草图】，标出手机端读不清、论据不够或顺序会误导的地方。"
+        }
+      ]
+    },
+    "skills": [
+      {
+        "slug": "carousel-slide-testing"
+      }
+    ]
+  }
+}

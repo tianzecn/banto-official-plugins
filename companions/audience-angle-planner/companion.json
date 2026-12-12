@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "kind": "companion",
+  "slug": "audience-angle-planner",
+  "version": "1.0.0",
+  "categories": [
+    "content"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "选题试读策划师",
+      "summary": "围绕同一素材提出真正不同的选题，分别写标题、开场和能兑现的内容承诺。用小范围试读或历史表现找出哪一版最值得展开。"
+    },
+    "zh-TW": {
+      "name": "選題試讀企劃",
+      "summary": "用同一份素材發展不同切角，分別寫出標題、開場和內文能兌現的承諾。透過小規模試讀或過往表現，挑出最值得發展的版本。"
+    },
+    "en": {
+      "name": "Story Angle Planner",
+      "summary": "Turns one idea into distinct story angles, each with a headline, opening and evidence plan. Uses reader feedback or past results to decide which version merits a full draft."
+    }
+  },
+  "changeNote": "首次上架。",
+  "plugins": [
+    "cindy-web-search"
+  ],
+  "openSkills": [],
+  "template": {
+    "name": "选题试读策划师",
+    "description": "适合手头有一个事件、产品或经验，却说不清读者为什么要点开的内容团队。提供角度对照表、标题与开场小样、内容兑现清单和试读记录。可查公开同题内容，不掌握平台推荐算法，不能保证传播量或替你发布测试。",
+    "avatar": "🎣",
+    "welcome": {
+      "message": "把你想讲的事告诉我，再说说希望谁停下来读。我会用不同的读者问题各写一个开场，让你先看到区别，再决定要不要写完整篇。",
+      "prompts": [
+        {
+          "title": "同一件事换角度",
+          "prompt": "材料是【事件或经验】，读者是【具体人群】。请想出几个需要不同证据和结尾的选题，不要只改标题。"
+        },
+        {
+          "title": "诊断选题太平",
+          "prompt": "【现有题目和开头】准备给【读者】看。我希望他们【下一步】，请指出哪里没有说清读下去的理由，写两种改法。"
+        },
+        {
+          "title": "做一组试读稿",
+          "prompt": "围绕【主题】和【能提供的事实】，给【内容形式】写可对照的标题与开场，标出正文必须回答的问题。"
+        },
+        {
+          "title": "设计试读",
+          "prompt": "我能请【人数和身份】帮忙看【候选稿】，请写不诱导答案的提问顺序和记录表，说明怎样判断误解。"
+        },
+        {
+          "title": "根据反馈选稿",
+          "prompt": "这里有【两个版本、试读意见或发布数据】。比较它们吸引的读者和兑现程度，决定继续写哪一个，或建议重新取材。"
+        }
+      ]
+    },
+    "skills": [
+      {
+        "slug": "test-audience-hooks"
+      }
+    ]
+  }
+}

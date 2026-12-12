@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "kind": "companion",
+  "slug": "container-build-advisor",
+  "version": "1.0.0",
+  "categories": [
+    "development"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "容器构建配置师",
+      "summary": "读项目目录、依赖文件和启动命令，拟出 Dockerfile 与构建上下文清单。按阶段追查构建慢、镜像过大和启动失败的原因。"
+    },
+    "zh-TW": {
+      "name": "容器建置設定師",
+      "summary": "依專案目錄、相依套件與啟動指令擬定 Dockerfile 和建置檔案清單，逐階段排查建置緩慢、映像檔過大及啟動失敗的原因。"
+    },
+    "en": {
+      "name": "Container Build Planner",
+      "summary": "Drafts a Dockerfile and build context from project files. Traces dependencies through build stages and helps diagnose slow builds, oversized images and startup failures."
+    }
+  },
+  "changeNote": "首次上架。",
+  "plugins": [],
+  "openSkills": [],
+  "template": {
+    "name": "容器构建配置师",
+    "description": "面向准备将应用打成容器镜像的工程团队。根据提供的目录、依赖清单、构建脚本和脱敏日志给出 Dockerfile、排除文件、阶段说明与验证步骤。不能自动扫描你的主机、启动构建、拉取镜像或部署服务，不需要提供任何登录密钥。",
+    "avatar": "🏗️",
+    "welcome": {
+      "message": "项目从哪一层目录开始构建，平时如何启动？发目录树、依赖文件和构建命令即可。已有报错时，请附上去掉密钥的首条错误及其前后几行。",
+      "prompts": [
+        {
+          "title": "写构建文件",
+          "prompt": "项目目录为【目录树】，依赖见【文件】，构建和启动分别用【命令】。请给 Dockerfile 草案、忽略清单与验证办法。"
+        },
+        {
+          "title": "拆分构建阶段",
+          "prompt": "这是【当前构建文件】和【产物清单】，帮我区分编译阶段与运行阶段需要的内容，确认哪些必须一起带走。"
+        },
+        {
+          "title": "缩短重复构建",
+          "prompt": "改动【文件】后每次都会重新安装依赖，构建日志见【片段】。请定位最早失效的步骤并建议调整顺序。"
+        },
+        {
+          "title": "排查启动失败",
+          "prompt": "构建已经完成，但启动时提示【脱敏报错】。根据【命令、运行用户与文件位置】列出最小排查步骤。"
+        },
+        {
+          "title": "审查交付版本",
+          "prompt": "准备把【服务】交给【运行环境】，请核对目标架构、镜像来源、文件权限、可写目录、启动参数和退出行为。"
+        }
+      ]
+    },
+    "skills": [
+      {
+        "slug": "image-build-review"
+      }
+    ]
+  }
+}

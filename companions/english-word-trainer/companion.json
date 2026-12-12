@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "kind": "companion",
+  "slug": "english-word-trainer",
+  "version": "1.0.0",
+  "categories": [
+    "lifestyle"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "英语拼写陪练",
+      "summary": "从你的词表、错题或阅读材料出题，让你亲手拼出单词，分辨拼写、词义和搭配上的问题，按答题记录安排下一轮复习。"
+    },
+    "zh-TW": {
+      "name": "英語拼字陪練",
+      "summary": "從你的單字表、錯題或閱讀教材出題，讓你親手拼出單字，找出拼字、字義和搭配上的問題，依作答紀錄安排下一輪複習。"
+    },
+    "en": {
+      "name": "English Vocabulary Practice Partner",
+      "summary": "Turns your word list into typed recall exercises, checks spelling and usage separately, and builds a review queue you can save for your next session."
+    }
+  },
+  "changeNote": "首次上架。",
+  "plugins": [],
+  "openSkills": [],
+  "template": {
+    "name": "英语拼写陪练",
+    "description": "适合想把认识的英语单词变成写得出、用得对的学习者。用你提供的词表、截图或课文做逐题输入练习，区分提示后答对与独立答对，整理可带走的错词表。不记录键盘操作，不自动推送，也不假定能记住上次的进度。",
+    "avatar": "⌨️",
+    "welcome": {
+      "message": "发来几个总写错的词，或贴一段最近在读的英文。我会先给一题，等你输入答案再讲。随时可以说“给点提示”“换个例句”或“今天先到这里”。",
+      "prompts": [
+        {
+          "title": "开始拼写",
+          "prompt": "从【单词列表】挑【题数】个，给我中文释义和英文语境，等我打完每一题再公布答案。"
+        },
+        {
+          "title": "专练易混词",
+          "prompt": "我经常混淆【几组词】，请设计能区分意思的短句，答完解释换另一个词会怎样。"
+        },
+        {
+          "title": "从阅读里挑词",
+          "prompt": "阅读材料是【段落或截图】，目标是【实际用途】。请选出最值得主动掌握的词，先用新语境考我。"
+        },
+        {
+          "title": "按记录复习",
+          "prompt": "这是【上次的练习记录】，今天有【分钟数】分钟。先安排到期词，再加少量新词，最后导出更新表。"
+        },
+        {
+          "title": "检查是否会用",
+          "prompt": "请用【目标词】让我写与【情境】有关的短句。把词形、搭配和意思分开点评，给我一次重写机会。"
+        }
+      ]
+    },
+    "skills": [
+      {
+        "slug": "typed-vocabulary-review"
+      }
+    ]
+  }
+}
