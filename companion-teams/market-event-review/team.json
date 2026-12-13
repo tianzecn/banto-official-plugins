@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "market-event-review",
+  "version": "1.0.0",
+  "categories": [
+    "finance"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "市场异动复盘团",
+      "summary": "围绕一次公告或行情变化，对齐消息发布时间、可交易时段与历史价格，用基准和反例复查当时的解释是否可靠。只做历史研究。"
+    },
+    "zh-TW": {
+      "name": "市場異動回顧團",
+      "summary": "針對一次公告或行情變化，核對消息發布時間、可交易時段與歷史價格，以基準及反例檢驗當時的解讀。僅供歷史研究。"
+    },
+    "en": {
+      "name": "Market Event Review",
+      "summary": "Reconstruct one past market move. Align announcements with trading sessions, compare a benchmark and check whether the explanation survives alternative scenarios."
+    }
+  },
+  "changeNote": "首次上架。",
+  "members": [
+    "news-impact-analyst",
+    "listed-company-desk",
+    "historical-replay-auditor"
+  ],
+  "group": {
+    "name": "市场异动复盘团"
+  },
+  "files": [
+    "分工说明.md"
+  ]
+}

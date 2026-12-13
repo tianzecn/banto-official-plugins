@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "data-question-lab",
+  "version": "1.0.0",
+  "categories": [
+    "business",
+    "operations"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "业务数据复算团",
+      "summary": "从一条业务疑问出发，核对指标定义、清理导出表、拆解变化，留下可重复计算的查询或脚本草稿，再把结论整理成供同事复查的图表和说明。"
+    },
+    "zh-TW": {
+      "name": "業務資料複算團",
+      "summary": "從一個業務問題出發，比對指標定義、整理匯出表格、拆解變化，提供可重複計算的查詢或程式草稿，再將結論整理成可供複查的圖表與說明。"
+    },
+    "en": {
+      "name": "Business Data Review Team",
+      "summary": "Trace a business question from metric definitions and source tables to a reproducible calculation. Get draft queries or scripts, chart layouts and a brief with evidence."
+    }
+  },
+  "changeNote": "首次上架。",
+  "members": [
+    "knowledge-page-editor",
+    "table-exploration-analyst",
+    "python-feature-builder",
+    "staff-update-editor"
+  ],
+  "group": {
+    "name": "业务数据复算团"
+  },
+  "files": [
+    "分工说明.md"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "campaign-conversion-lab",
+  "version": "1.0.0",
+  "categories": [
+    "operations",
+    "business"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "营销活动增长验证团",
+      "summary": "从获客到回款找出一处流失，把它变成一场有预算、期限与对照的活动。五位伙伴一起准备招募稿、承接页面和复盘表。"
+    },
+    "zh-TW": {
+      "name": "行銷活動成效驗證團隊",
+      "summary": "從開發客戶到收款找出一處流失，規劃有預算、期限和對照組的活動。五位夥伴一起準備招募文案、活動頁及成效分析表。"
+    },
+    "en": {
+      "name": "Campaign Growth Lab",
+      "summary": "Five teammates turn a drop in sign-ups or sales into one testable campaign, with a budget, invitation copy, a landing page plan and a review of the results."
+    }
+  },
+  "changeNote": "首次上架。",
+  "members": [
+    "small-business-pipeline",
+    "table-exploration-analyst",
+    "campaign-launch-lead",
+    "dtc-landing-planner",
+    "copywriter"
+  ],
+  "group": {
+    "name": "营销活动增长验证团"
+  },
+  "files": [
+    "分工说明.md"
+  ]
+}

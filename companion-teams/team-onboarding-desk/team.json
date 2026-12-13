@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "team-onboarding-desk",
+  "version": "1.0.0",
+  "categories": [
+    "operations",
+    "business"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "岗位补位与入职团",
+      "summary": "小团队忙不过来时，先查是缺人还是缺交接。三位伙伴一起核对工作量、写岗位说明、排到岗练习，再给带教人和新人各一份能照着做的安排。"
+    },
+    "zh-TW": {
+      "name": "職務支援與到職團",
+      "summary": "小團隊忙不過來時，先釐清是人力不足還是交接有缺漏。三位夥伴協助估算工作量、撰寫職務說明、安排到職演練，再分別整理給指導同事和新人的工作指引。"
+    },
+    "en": {
+      "name": "Staffing and Onboarding Team",
+      "summary": "Check whether a workload gap calls for another hire or a better handover. Define the role, plan a supervised first assignment and prepare separate instructions for the new hire and mentor."
+    }
+  },
+  "changeNote": "首次上架。",
+  "members": [
+    "small-team-coordinator",
+    "business-process",
+    "staff-update-editor"
+  ],
+  "group": {
+    "name": "岗位补位与入职团"
+  },
+  "files": [
+    "分工说明.md"
+  ]
+}

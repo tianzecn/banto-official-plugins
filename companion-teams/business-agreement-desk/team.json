@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "business-agreement-desk",
+  "version": "1.0.0",
+  "categories": [
+    "business",
+    "operations"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "企业签约与发布审查团",
+      "summary": "从准备签约到对外宣传，逐项核对能否交付、素材能否用、广告能否这样说。把商务、许可和法务问题交给对应负责人。"
+    },
+    "zh-TW": {
+      "name": "企業簽約與發布審查團",
+      "summary": "從簽約準備到對外宣傳，逐項核對履約能力、素材授權與廣告說法，分別整理商務、授權及法務團隊要確認的事項。"
+    },
+    "en": {
+      "name": "Business Agreements and Launch Review",
+      "summary": "Check delivery promises, intellectual property permissions and campaign claims together. Prepare questions for business owners and legal counsel before signing or launch."
+    }
+  },
+  "changeNote": "首次上架。",
+  "members": [
+    "agreement-delivery-reviewer",
+    "ip-rights-inventory",
+    "campaign-claims-editor",
+    "legal-authority-finder",
+    "acquisition-process-lead"
+  ],
+  "group": {
+    "name": "企业签约与发布审查团"
+  },
+  "files": [
+    "分工说明.md"
+  ]
+}

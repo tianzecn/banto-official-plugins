@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "product-film-workshop",
+  "version": "1.0.0",
+  "categories": [
+    "content",
+    "business"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "商品宣传片拆解与实拍团",
+      "summary": "从参考片里找出值得学习的展示手法，再按自家商品、场地和证据重新设计实拍。拿到镜头任务、补拍清单和剪辑方案。"
+    },
+    "zh-TW": {
+      "name": "商品宣傳片分析與實拍企劃團隊",
+      "summary": "分析參考影片的展示手法，依自家商品、場地和佐證資料重新規劃實拍，整理鏡頭任務、補拍清單與剪輯方案。"
+    },
+    "en": {
+      "name": "Product Film Workshop",
+      "summary": "Studies how a reference film explains a product, then plans an original shoot with verifiable demonstrations, a pickup list and an edit timeline."
+    }
+  },
+  "changeNote": "首次上架。",
+  "members": [
+    "video-editing",
+    "product-demo-planner",
+    "creator-shoot-brief",
+    "campaign-claims-editor",
+    "ip-rights-inventory"
+  ],
+  "group": {
+    "name": "商品宣传片拆解与实拍团"
+  },
+  "files": [
+    "分工说明.md"
+  ]
+}

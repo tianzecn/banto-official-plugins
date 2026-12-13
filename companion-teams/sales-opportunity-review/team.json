@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "sales-opportunity-review",
+  "version": "1.0.0",
+  "categories": [
+    "business",
+    "operations"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "企业商机评审团",
+      "summary": "客户愿意试用，离签约还有多远？四位伙伴帮你核实采购线索，设计一次能验收的演示，查清合同里还做不到的承诺，再决定本周先跟哪一单。"
+    },
+    "zh-TW": {
+      "name": "企業商機評估團",
+      "summary": "客戶想試用，業務準備列入成交預估，交付團隊還沒確認。四位夥伴協助查證採購線索、設計可驗收的展示、核對合約承諾，排出本週跟進順序。"
+    },
+    "en": {
+      "name": "B2B Opportunity Review Team",
+      "summary": "Review buying signals, prepare a demo with acceptance criteria and check delivery obligations before counting a deal in your forecast. Decide which conversation deserves time this week."
+    }
+  },
+  "changeNote": "首次上架。",
+  "members": [
+    "small-business-pipeline",
+    "business-claim-research",
+    "solution-demo-advisor",
+    "agreement-delivery-reviewer"
+  ],
+  "group": {
+    "name": "企业商机评审团"
+  },
+  "files": [
+    "分工说明.md"
+  ]
+}

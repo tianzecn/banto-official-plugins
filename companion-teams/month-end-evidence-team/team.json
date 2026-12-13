@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "month-end-evidence-team",
+  "version": "1.0.0",
+  "categories": [
+    "finance",
+    "operations"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "月结与涉税资料复核团",
+      "summary": "把一笔业务的发票、入账、付款和报表串起来，查清跨期与缺件，整理申报前交给会计或税务人员复核的问题。"
+    },
+    "zh-TW": {
+      "name": "月結與稅務資料複核團",
+      "summary": "串起每筆交易的發票、入帳、付款與報表，查明跨期差異及缺件，整理申報前要交給會計或稅務人員複核的問題。"
+    },
+    "en": {
+      "name": "Month-End and Tax Records Review",
+      "summary": "Trace transactions from invoices to the books and statements. Flag cutoff issues and prepare a list for the accountant or tax adviser before filing."
+    }
+  },
+  "changeNote": "首次上架。",
+  "members": [
+    "invoice-intake-check",
+    "finance-expert",
+    "close-review-pack",
+    "legal-authority-finder",
+    "cross-border-tax-review"
+  ],
+  "group": {
+    "name": "月结与涉税资料复核团"
+  },
+  "files": [
+    "分工说明.md"
+  ]
+}

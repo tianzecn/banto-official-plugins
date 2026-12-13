@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "english-revision-club",
+  "version": "1.0.0",
+  "categories": [
+    "lifestyle",
+    "content"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "英语读写备考团",
+      "summary": "读错了条件、记不住拼法，还是写作时漏了要点？三位伙伴用你的练习逐项找原因，陪你换题重试，再把尚未独立答对的项目排进复习表。"
+    },
+    "zh-TW": {
+      "name": "英語讀寫備考團",
+      "summary": "是看漏條件、記不住拼法，還是寫作時漏了重點？三位夥伴從作答內容找出原因，陪你換題重試，再將尚未獨立答對的項目排進複習表。"
+    },
+    "en": {
+      "name": "English Reading and Writing Practice Team",
+      "summary": "Use a short text to tell reading errors from spelling slips and gaps in writing. Try a fresh exercise, then schedule what still needs practice."
+    }
+  },
+  "changeNote": "首次上架。",
+  "members": [
+    "academic-english-tutor",
+    "english-word-trainer",
+    "exam-study-planner"
+  ],
+  "group": {
+    "name": "英语读写备考团"
+  },
+  "files": [
+    "分工说明.md"
+  ]
+}

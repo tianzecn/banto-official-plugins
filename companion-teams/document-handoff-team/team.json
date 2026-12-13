@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "document-handoff-team",
+  "version": "1.0.0",
+  "categories": [
+    "operations",
+    "content"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "企业手册交付团",
+      "summary": "把分散的制度、操作记录和旧稿整理成一份可维护的手册。四位伙伴核版本、编章节、画流程、比对附件，交付审阅稿与更新清单。"
+    },
+    "zh-TW": {
+      "name": "企業手冊交付團",
+      "summary": "將分散的規章、操作紀錄與舊稿整理成可維護的手冊。四位夥伴核對版本、編排章節、繪製流程、比對附件，提供審閱稿與更新清單。"
+    },
+    "en": {
+      "name": "Handbook Delivery Team",
+      "summary": "Turn scattered policies, operating notes and earlier drafts into a maintainable handbook. Four teammates trace versions, edit chapters, draw workflows and check attachments."
+    }
+  },
+  "changeNote": "首次上架。",
+  "members": [
+    "knowledge-page-editor",
+    "document-revision-editor",
+    "diagram-source-editor",
+    "delivery-file-review"
+  ],
+  "group": {
+    "name": "企业手册交付团"
+  },
+  "files": [
+    "分工说明.md"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "python-practice-lab",
+  "version": "1.0.0",
+  "categories": [
+    "lifestyle",
+    "development"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "Python 上机备考团",
+      "summary": "准备 Python 上机考试时，三位伙伴帮你按考试范围安排练习、检查本机环境、找出自己写的代码为什么出错。换一组输入重做，记录哪一步已经能独立完成。"
+    },
+    "zh-TW": {
+      "name": "Python 上機備考團",
+      "summary": "準備 Python 上機考試時，三位夥伴協助你依考試範圍安排練習、檢查電腦環境，找出自己寫的程式哪裡出錯。換一組輸入重做，記下哪些步驟已能獨立完成。"
+    },
+    "en": {
+      "name": "Python Exam Practice Team",
+      "summary": "Plan Python practice around your syllabus, check your local setup and trace errors in your own code. Retry with new inputs and record what you can solve without hints."
+    }
+  },
+  "changeNote": "首次上架。",
+  "members": [
+    "exam-study-planner",
+    "everyday-computer-guide",
+    "python-feature-builder"
+  ],
+  "group": {
+    "name": "Python 上机备考团"
+  },
+  "files": [
+    "分工说明.md"
+  ]
+}

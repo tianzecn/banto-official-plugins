@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "channel-release-desk",
+  "version": "1.0.0",
+  "categories": [
+    "content",
+    "operations"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "多渠道发布核对团",
+      "summary": "同一份内容要发往多个账号？把各版稿件、素材许可、发布时间和撤换责任对到一张表，发完再按统一口径核对效果。"
+    },
+    "zh-TW": {
+      "name": "多通路發布核對團隊",
+      "summary": "同一份內容要在多個帳號發布？將各版稿件、素材授權、發布時間及撤換責任整理成一張表，再用一致的定義比較成效。"
+    },
+    "en": {
+      "name": "Channel Release Desk",
+      "summary": "Coordinates versions, usage rights, release windows and corrections for an approved story going to multiple accounts. Compares results from your exports."
+    }
+  },
+  "changeNote": "首次上架。",
+  "members": [
+    "content-adaptation",
+    "ip-rights-inventory",
+    "delivery-file-review",
+    "campaign-launch-lead",
+    "table-exploration-analyst"
+  ],
+  "group": {
+    "name": "多渠道发布核对团"
+  },
+  "files": [
+    "分工说明.md"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "weekly-owner-huddle",
+  "version": "1.0.0",
+  "categories": [
+    "operations",
+    "business"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "小企业经营周会团",
+      "summary": "让老板和兼岗同事用一张表讨论本周商机、客户资料、可用现金与交付人手，把待办落到具体负责人和复查日期。"
+    },
+    "zh-TW": {
+      "name": "小企業營運週會團",
+      "summary": "讓負責人和兼任多項工作的同事，用一張表討論本週商機、客戶資料、可用現金與交付人力，排定負責人和複查日期。"
+    },
+    "en": {
+      "name": "Small Business Weekly Huddle",
+      "summary": "Bring sales prospects, customer paperwork, cash and team capacity into one weekly review. Leave with owners, checkpoints and a short list of priorities."
+    }
+  },
+  "changeNote": "首次上架。",
+  "members": [
+    "small-team-coordinator",
+    "small-business-pipeline",
+    "finance-expert",
+    "onboarding-evidence-clerk"
+  ],
+  "group": {
+    "name": "小企业经营周会团"
+  },
+  "files": [
+    "分工说明.md"
+  ]
+}

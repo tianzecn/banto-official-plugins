@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "interface-walkthrough",
+  "version": "1.0.0",
+  "categories": [
+    "development",
+    "content"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "界面原型走查团",
+      "summary": "用同一项任务比较两种操作路径，把选中的方案细化成可演示原型、界面规范和关键组件代码，再检查键盘操作、长文字与失败恢复。"
+    },
+    "zh-TW": {
+      "name": "介面原型走查團",
+      "summary": "以同一項任務比較兩種操作流程，將選定方案細化成可展示的原型、介面規範和關鍵元件程式碼，再檢查鍵盤操作、長文字與失敗復原。"
+    },
+    "en": {
+      "name": "Interface Walkthrough Team",
+      "summary": "Compare two ways to complete a task, then turn the preferred flow into an interactive draft, interface rules and component code. Check keyboard use, long text and recovery."
+    }
+  },
+  "changeNote": "首次上架。",
+  "members": [
+    "interaction-prototype-planner",
+    "interface-spec-editor",
+    "screen-implementation",
+    "accessibility-auditor"
+  ],
+  "group": {
+    "name": "界面原型走查团"
+  },
+  "files": [
+    "分工说明.md"
+  ]
+}

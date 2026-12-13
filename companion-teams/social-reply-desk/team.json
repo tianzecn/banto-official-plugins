@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "social-reply-desk",
+  "version": "1.0.0",
+  "categories": [
+    "operations",
+    "content"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "社媒评论与回访团",
+      "summary": "把一批真实留言按问题、购买咨询和售后争议分开，拟公开回复与转交单，找出下一篇值得解释的内容。"
+    },
+    "zh-TW": {
+      "name": "社群留言與回訪團隊",
+      "summary": "將實際留言分成常見問題、購買諮詢與售後爭議，草擬公開回覆及內部交接單，找出下一篇值得說明的主題。"
+    },
+    "en": {
+      "name": "Social Reply Desk",
+      "summary": "Turns a batch of comments into public reply drafts, private support handoffs and follow-up topics. Separates purchase questions from complaints and repeat posts."
+    }
+  },
+  "changeNote": "首次上架。",
+  "members": [
+    "social-signal-editor",
+    "brand-voice-editor",
+    "complaint-resolution-desk",
+    "small-business-pipeline",
+    "audience-angle-planner"
+  ],
+  "group": {
+    "name": "社媒评论与回访团"
+  },
+  "files": [
+    "分工说明.md"
+  ]
+}

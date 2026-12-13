@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "creator-deal-review",
+  "version": "1.0.0",
+  "categories": [
+    "business",
+    "finance"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "创作者合作结算团",
+      "summary": "把品牌与创作者的合作报价、素材授权和实收金额放到一起核对，比较固定稿费与分佣成本，列清退款、重复归因和待结算差额。"
+    },
+    "zh-TW": {
+      "name": "創作者合作結算團隊",
+      "summary": "核對品牌與創作者的合作報價、素材授權及實收金額，比較固定稿費與分潤成本，列出退款、重複歸因和待結算差額。"
+    },
+    "en": {
+      "name": "Creator Partnership Desk",
+      "summary": "Compares flat fees and commissions, checks usage rights and deliverables, and reconciles refunds, overlapping attribution and outstanding payments."
+    }
+  },
+  "changeNote": "首次上架。",
+  "members": [
+    "affiliate-pilot-analyst",
+    "creator-shoot-brief",
+    "ip-rights-inventory",
+    "agreement-delivery-reviewer",
+    "finance-expert"
+  ],
+  "group": {
+    "name": "创作者合作结算团"
+  },
+  "files": [
+    "分工说明.md"
+  ]
+}

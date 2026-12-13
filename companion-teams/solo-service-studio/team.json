@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "solo-service-studio",
+  "version": "1.0.0",
+  "categories": [
+    "business",
+    "operations"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "一人接单经营团",
+      "summary": "从一个人能做完的服务开始，算清报价和可接单量，挑出值得跟进的询问。把首单做法整理成下次能复用的步骤，交付前核对文件，收尾后再算实际赚了多少。"
+    },
+    "zh-TW": {
+      "name": "一人接案經營團",
+      "summary": "從一個人能完成的服務開始，估算報價與可接案量，挑出值得跟進的詢問。把首案經驗整理成下次能沿用的步驟，交付前核對檔案，結案後再試算實際收益。"
+    },
+    "en": {
+      "name": "Solo Service Business Team",
+      "summary": "Price a service you can deliver alone. Choose which inquiries to pursue, turn the first job into a repeatable process, check client files and compare actual earnings with your estimate."
+    }
+  },
+  "changeNote": "首次上架。",
+  "members": [
+    "solo-business-coach",
+    "small-business-pipeline",
+    "business-process",
+    "delivery-file-review"
+  ],
+  "group": {
+    "name": "一人接单经营团"
+  },
+  "files": [
+    "分工说明.md"
+  ]
+}

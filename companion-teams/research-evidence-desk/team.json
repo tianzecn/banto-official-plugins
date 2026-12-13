@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "research-evidence-desk",
+  "version": "1.0.0",
+  "categories": [
+    "business",
+    "content"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "商业专题调查团",
+      "summary": "从一项可能影响经营安排的公开说法出发，追查事件时间线、原始依据和例外条件，说明哪些业务决定需要跟着改，交付可更新的专题报告。"
+    },
+    "zh-TW": {
+      "name": "商業專題調查團",
+      "summary": "從一項可能影響營運安排的公開說法出發，查證事件時間軸、原始依據與例外條件，釐清哪些業務決定需要調整，提供可更新的專題報告。"
+    },
+    "en": {
+      "name": "Business Inquiry Team",
+      "summary": "Investigate a public claim that could affect business plans. Trace the original evidence, check dates and exceptions, and prepare a report on which decisions may need to change."
+    }
+  },
+  "changeNote": "首次上架。",
+  "members": [
+    "topic-change-researcher",
+    "business-claim-research",
+    "news-impact-analyst",
+    "document-revision-editor"
+  ],
+  "group": {
+    "name": "商业专题调查团"
+  },
+  "files": [
+    "分工说明.md"
+  ]
+}

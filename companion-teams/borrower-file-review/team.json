@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "borrower-file-review",
+  "version": "1.0.0",
+  "categories": [
+    "finance",
+    "business"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "企业授信资料复核团",
+      "summary": "把借款企业的主体、业务、报表和还款来源放在一起核对，演算回款延迟时的资金缺口，整理交给授信人员的补件与访谈清单。"
+    },
+    "zh-TW": {
+      "name": "企業授信資料複核團",
+      "summary": "交叉核對借款企業的主體、營運、財報與還款來源，試算收款延遲時的資金缺口，整理授信人員需要的補件與訪談清單。"
+    },
+    "en": {
+      "name": "Borrower File Review",
+      "summary": "Cross-check a business borrower’s records, operations and repayment sources. Model collection delays and prepare open questions for the credit team."
+    }
+  },
+  "changeNote": "首次上架。",
+  "members": [
+    "onboarding-evidence-clerk",
+    "business-claim-research",
+    "finance-expert",
+    "sector-comparison-desk",
+    "linked-forecast-modeler"
+  ],
+  "group": {
+    "name": "企业授信资料复核团"
+  },
+  "files": [
+    "分工说明.md"
+  ]
+}

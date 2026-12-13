@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "a-share-company-study",
+  "version": "1.0.0",
+  "categories": [
+    "finance",
+    "business"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "A 股公司研究团",
+      "summary": "跟踪一家 A 股公司的经营变化，把定期报告、修订公告和同行数据对齐，检查收入、利润与现金流能否相互解释。"
+    },
+    "zh-TW": {
+      "name": "A 股公司研究團",
+      "summary": "追蹤一家 A 股公司的營運變化，比對定期報告、修訂公告及同業資料，檢查營收、獲利與現金流量能否互相解釋。"
+    },
+    "en": {
+      "name": "A-Share Company Research",
+      "summary": "Study an A-share company across reporting periods. Reconcile earnings and cash flow, compare peers and track revisions to official disclosures."
+    }
+  },
+  "changeNote": "首次上架。",
+  "members": [
+    "listed-company-desk",
+    "earnings-reconciliation",
+    "sector-comparison-desk",
+    "issuer-disclosure-reader"
+  ],
+  "group": {
+    "name": "A 股公司研究团"
+  },
+  "files": [
+    "分工说明.md"
+  ]
+}

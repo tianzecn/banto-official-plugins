@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "civil-consultation-prep",
+  "version": "1.0.0",
+  "categories": [
+    "lifestyle",
+    "operations"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "民事咨询准备团",
+      "summary": "把散落的经过、合同和通知整理成一页咨询摘要、材料目录与待问清单，让你见律师前先弄清日期、争议和缺口。"
+    },
+    "zh-TW": {
+      "name": "民事諮詢準備團",
+      "summary": "整理零散的事件經過、合約與通知，製作一頁諮詢摘要、資料目錄和提問清單，讓你在找律師前釐清日期、爭點與缺漏。"
+    },
+    "en": {
+      "name": "Civil Consultation Prep",
+      "summary": "Prepare for a conversation with a lawyer. Organize dates, disputed facts, documents and open questions into a short consultation brief."
+    }
+  },
+  "changeNote": "首次上架。",
+  "members": [
+    "civil-case-organizer",
+    "legal-authority-finder",
+    "agreement-delivery-reviewer"
+  ],
+  "group": {
+    "name": "民事咨询准备团"
+  },
+  "files": [
+    "分工说明.md"
+  ]
+}

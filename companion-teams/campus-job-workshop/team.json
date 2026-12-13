@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "campus-job-workshop",
+  "version": "1.0.0",
+  "categories": [
+    "lifestyle",
+    "business"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "校园求职准备团",
+      "summary": "还没选定方向时，用小任务试出自己想做什么。找到实习或校招岗位后，拿真实经历改简历、练面试，投递前再逐件核对作品和附件。"
+    },
+    "zh-TW": {
+      "name": "校園求職準備團",
+      "summary": "還沒選定方向時，先用小任務體驗不同工作。找到實習或校園徵才職缺後，用真實經驗修改履歷、練習面試，投遞前再逐一核對作品和附件。"
+    },
+    "en": {
+      "name": "Campus Job Search Team",
+      "summary": "Try out career paths, tailor your resume to an internship or graduate role and rehearse interviews using real experiences. Check the portfolio and attachments before applying."
+    }
+  },
+  "changeNote": "首次上架。",
+  "members": [
+    "campus-path-explorer",
+    "graduate-application-coach",
+    "delivery-file-review"
+  ],
+  "group": {
+    "name": "校园求职准备团"
+  },
+  "files": [
+    "分工说明.md"
+  ]
+}

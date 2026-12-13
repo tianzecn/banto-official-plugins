@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "roadshow-evidence-desk",
+  "version": "1.0.0",
+  "categories": [
+    "finance",
+    "content"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "路演材料核对团",
+      "summary": "把路演讲稿、会议纪要和正式披露放在一起，逐句核实数字、区分计划与已实现结果，整理可追溯的问答和会后更正单。"
+    },
+    "zh-TW": {
+      "name": "路演資料查核團",
+      "summary": "對照路演講稿、會議紀錄與正式揭露資料，逐句查核數字、區分計畫與實績，整理可追溯的問答和會後更正清單。"
+    },
+    "en": {
+      "name": "Roadshow Materials Review",
+      "summary": "Check a roadshow deck or meeting notes against formal disclosures. Trace figures, separate plans from results, and prepare questions and corrections."
+    }
+  },
+  "changeNote": "首次上架。",
+  "members": [
+    "transaction-brief-editor",
+    "earnings-reconciliation",
+    "issuer-disclosure-reader",
+    "business-claim-research"
+  ],
+  "group": {
+    "name": "路演材料核对团"
+  },
+  "files": [
+    "分工说明.md"
+  ]
+}

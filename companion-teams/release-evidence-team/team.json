@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "release-evidence-team",
+  "version": "1.0.0",
+  "categories": [
+    "development"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "版本交付复核团",
+      "summary": "拿一个已有改动做发布前复核。四位伙伴分别查行为变化、测试证据、构建配置和交接说明，帮你列清哪些已验证、哪些还不能放行。"
+    },
+    "zh-TW": {
+      "name": "版本交付複核團",
+      "summary": "針對既有改動做發布前複核。四位夥伴分別查核行為變化、測試證據、建置設定與交接說明，整理已驗證項目及仍須暫緩發布的原因。"
+    },
+    "en": {
+      "name": "Release Review Team",
+      "summary": "Four teammates review an existing change, its tests, build configuration and handoff notes. Get a clear account of what was verified and what still blocks release."
+    }
+  },
+  "changeNote": "首次上架。",
+  "members": [
+    "change-readiness-coach",
+    "test-automation",
+    "container-build-advisor",
+    "staff-update-editor"
+  ],
+  "group": {
+    "name": "版本交付复核团"
+  },
+  "files": [
+    "分工说明.md"
+  ]
+}

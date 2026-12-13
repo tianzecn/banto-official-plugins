@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "research-evidence-workshop",
+  "version": "1.0.0",
+  "categories": [
+    "content",
+    "development"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "实证研究核对团",
+      "summary": "从自己写下的一条结论出发，沿着文献、样本、计算表和图注逐层回查。四位伙伴帮你识别哪些说法有根据、哪些解释仍要检验，并列出修改后受影响的文件。"
+    },
+    "zh-TW": {
+      "name": "實證研究核對團",
+      "summary": "從自己寫下的一項結論出發，沿著文獻、樣本、計算表和圖說逐一回查。四位夥伴協助辨識哪些說法有根據、哪些解釋仍待檢驗，並列出修改後受影響的檔案。"
+    },
+    "en": {
+      "name": "Empirical Research Review Team",
+      "summary": "Trace a claim through its sources, sample, calculations and figures. Identify alternative explanations, flag unsupported conclusions and list files to recheck after a revision."
+    }
+  },
+  "changeNote": "首次上架。",
+  "members": [
+    "research-draft-tutor",
+    "topic-change-researcher",
+    "table-exploration-analyst",
+    "delivery-file-review"
+  ],
+  "group": {
+    "name": "实证研究核对团"
+  },
+  "files": [
+    "分工说明.md"
+  ]
+}

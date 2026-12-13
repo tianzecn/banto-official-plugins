@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "tech-briefing-video",
+  "version": "1.0.0",
+  "categories": [
+    "content",
+    "development"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "科技短片事实核验团",
+      "summary": "把新品消息或技术更新做成一条讲得清、查得到的短片方案。先核对版本和实测依据，再分配录屏、合成示意与旁白，留下更新时要改的镜头。"
+    },
+    "zh-TW": {
+      "name": "科技短片事實查核團隊",
+      "summary": "把新品消息或技術更新做成可查證的短片企劃。先核對版本與實測依據，再安排螢幕錄影、合成示意及旁白，標出更新時要替換的鏡頭。"
+    },
+    "en": {
+      "name": "Tech Briefing Video Team",
+      "summary": "Turns a product update into a fact-checked video plan. Assigns screen recordings, illustrative AI shots and narration, with a record of what to revise when facts change."
+    }
+  },
+  "changeNote": "首次上架。",
+  "members": [
+    "news-impact-analyst",
+    "tech-pitch-reviewer",
+    "copywriter",
+    "video-generation",
+    "video-editing",
+    "campaign-claims-editor"
+  ],
+  "group": {
+    "name": "科技短片事实核验团"
+  },
+  "files": [
+    "分工说明.md"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "product-scope-board",
+  "version": "1.0.0",
+  "categories": [
+    "business",
+    "development"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "产品方向评审团",
+      "summary": "把用户反馈、使用数据和市场变化放在一起，比较维持现状、改旧功能与做新功能的代价，再写出下一阶段的范围、验证指标和排期条件。"
+    },
+    "zh-TW": {
+      "name": "產品方向評審團",
+      "summary": "整合使用者回饋、使用數據與市場變化，比較維持現狀、改善既有功能或新增功能的代價，再整理下一階段範圍、驗證指標與排程條件。"
+    },
+    "en": {
+      "name": "Product Direction Panel",
+      "summary": "Compare competing product ideas against feedback, usage data, market changes and delivery limits. Get an explicit choice, a measure of success and conditions for scheduling."
+    }
+  },
+  "changeNote": "首次上架。",
+  "members": [
+    "product-brief-editor",
+    "table-exploration-analyst",
+    "topic-change-researcher",
+    "strategy-options-desk",
+    "iteration-capacity-planner"
+  ],
+  "group": {
+    "name": "产品方向评审团"
+  },
+  "files": [
+    "分工说明.md"
+  ]
+}

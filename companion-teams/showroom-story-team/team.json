@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "showroom-story-team",
+  "version": "1.0.0",
+  "categories": [
+    "content",
+    "business"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "汽车门店选车图文团",
+      "summary": "把顾客的选车疑问做成一组能核对版本和价格条件的滑动图文，配上展车拍摄清单、到店验证问题和发布前检查。"
+    },
+    "zh-TW": {
+      "name": "汽車展間選車圖文團隊",
+      "summary": "把顧客的選車疑問編成可核對年式、配備和價格條件的輪播貼文，附展車拍攝清單、賞車提問和發布前檢查。"
+    },
+    "en": {
+      "name": "Showroom Story Team",
+      "summary": "Turns a buyer’s question into a carousel with trim-specific facts, a showroom photo list, questions to check on site and a review of offer terms."
+    }
+  },
+  "changeNote": "首次上架。",
+  "members": [
+    "showroom-marketing-advisor",
+    "audience-angle-planner",
+    "carousel-story-editor",
+    "image-content",
+    "campaign-claims-editor"
+  ],
+  "group": {
+    "name": "汽车门店选车图文团"
+  },
+  "files": [
+    "分工说明.md"
+  ]
+}

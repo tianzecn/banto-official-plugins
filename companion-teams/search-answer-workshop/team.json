@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "search-answer-workshop",
+  "version": "1.0.0",
+  "categories": [
+    "content",
+    "business"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "搜索问答选题与修订团",
+      "summary": "从买家真正会搜的问题出发，核实公开证据，写出能独立引用的解答。用搜索结果和实际 AI 回答复查哪些问题仍被误解。"
+    },
+    "zh-TW": {
+      "name": "搜尋問答企劃與修訂團隊",
+      "summary": "從買家實際搜尋的問題出發，查核公開佐證，撰寫能獨立引用的解答，再從搜尋結果和實際 AI 回答找出仍有誤解的地方。"
+    },
+    "en": {
+      "name": "Search Answer Workshop",
+      "summary": "Groups real search questions, checks evidence and drafts reference pages. Uses search results and supplied AI answers to check what readers still misunderstand."
+    }
+  },
+  "changeNote": "首次上架。",
+  "members": [
+    "search-visibility-editor",
+    "brand-answer-tracker",
+    "business-claim-research",
+    "document-revision-editor"
+  ],
+  "group": {
+    "name": "搜索问答选题与修订团"
+  },
+  "files": [
+    "分工说明.md"
+  ]
+}

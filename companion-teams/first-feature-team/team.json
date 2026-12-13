@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "kind": "team",
+  "slug": "first-feature-team",
+  "version": "1.0.0",
+  "categories": [
+    "development"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "首版功能开发团",
+      "summary": "挑一件用户能从头做到尾的事，五位伙伴接力写功能说明、交互分镜、页面代码、Python 服务草稿和验收用例，帮小团队先做出能试的版本。"
+    },
+    "zh-TW": {
+      "name": "首版功能開發團",
+      "summary": "挑一項使用者能從頭做到尾的任務，五位夥伴接力整理功能規格、互動分鏡、頁面程式碼、Python 服務草稿與驗收案例，協助小團隊做出可試用的版本。"
+    },
+    "en": {
+      "name": "First Feature Team",
+      "summary": "Five teammates scope one complete user task, sketch the interaction, draft front-end and Python service code, and prepare acceptance tests for a first working version."
+    }
+  },
+  "changeNote": "首次上架。",
+  "members": [
+    "product-brief-editor",
+    "interaction-prototype-planner",
+    "python-feature-builder",
+    "screen-implementation",
+    "test-automation"
+  ],
+  "group": {
+    "name": "首版功能开发团"
+  },
+  "files": [
+    "分工说明.md"
+  ]
+}
