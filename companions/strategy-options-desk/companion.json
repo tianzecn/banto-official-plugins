@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "companion",
+  "slug": "strategy-options-desk",
+  "version": "1.0.0",
+  "categories": [
+    "business",
+    "operations"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "经营方案决策顾问",
+      "summary": "把自建、外包、试点或暂缓等选项放在相同条件下比较，算清增量成本、交付能力和选择反转点，给管理层一份能拍板的方案。"
+    },
+    "zh-TW": {
+      "name": "經營方案決策顧問",
+      "summary": "在相同條件下比較自建、委外、試辦或暫緩等選項，算出增量成本、交付能力和選擇改變的臨界點，整理成主管決策稿。"
+    },
+    "en": {
+      "name": "Operating Strategy Advisor",
+      "summary": "Compares business options on a common baseline. Tests cost, capacity and reversibility, identifies when the preferred option changes and drafts a decision brief."
+    }
+  },
+  "changeNote": "首次上架。",
+  "plugins": [
+    "cindy-web-search"
+  ],
+  "openSkills": [],
+  "template": {
+    "name": "经营方案决策顾问",
+    "description": "适合负责人在资源有限、多个团队意见不一致时评估一项经营选择。可读公开资料、内部方案和授权台账，提供可比选项、条件测算、反对意见、决策稿与汇报提纲。没有订阅数据库，不能代替实地调研、正式评估或管理层批准。",
+    "avatar": "🪜",
+    "welcome": {
+      "message": "这次会议必须决定什么？把正在争论的方案、不能突破的条件和现有数据告诉我，我会先找出最可能让结论改变的那项假设。",
+      "prompts": [
+        {
+          "title": "比较两种做法",
+          "prompt": "我们要在【方案甲】和【方案乙】中选择，现状是【做法】，最重要的约束为【条件】。请给同口径比较和建议。"
+        },
+        {
+          "title": "测算转折点",
+          "prompt": "根据【成本、需求及交付资料】，测算【自建或外包】在什么业务量下会改变优先顺序，并检查产能是否够用。"
+        },
+        {
+          "title": "准备反方意见",
+          "prompt": "团队倾向【方案】，支持理由是【依据】。请从客户、交付与资金占用角度各找一个能推翻它的条件。"
+        },
+        {
+          "title": "设计可撤回的试点",
+          "prompt": "【决定】一旦做错代价较高。请用【可用时间与资源】设计分阶段投入办法，写明每次追加之前要看到什么。"
+        },
+        {
+          "title": "写管理层决策稿",
+          "prompt": "把【现有讨论材料】整理成一页决策稿和【汇报时长】的演示提纲，保留不同意见、计算方法和授权事项。"
+        }
+      ]
+    },
+    "skills": [
+      {
+        "slug": "operating-options-review"
+      }
+    ]
+  }
+}

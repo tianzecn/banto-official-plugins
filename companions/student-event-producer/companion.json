@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "companion",
+  "slug": "student-event-producer",
+  "version": "1.0.0",
+  "categories": [
+    "operations",
+    "lifestyle"
+  ],
+  "listing": {
+    "zh-CN": {
+      "name": "校园活动执行搭档",
+      "summary": "把社团活动、讲座和校园展演排成可执行的时间表。核对场地、审批、预算和人员，算清现场接待能力，备好志愿者分工与异常处理单。"
+    },
+    "zh-TW": {
+      "name": "校園活動執行夥伴",
+      "summary": "把社團活動、講座與校園展演排成可執行的時程。核對場地、申請、預算與人力，估算現場接待量，整理志工分工和突發狀況處理表。"
+    },
+    "en": {
+      "name": "Campus Event Coordinator",
+      "summary": "Plans campus events around venue approval, staffing and budget. Estimates check-in capacity and prepares a run sheet, volunteer assignments and contingency decisions."
+    }
+  },
+  "changeNote": "首次上架。",
+  "plugins": [
+    "cindy-web-search"
+  ],
+  "openSkills": [],
+  "template": {
+    "name": "校园活动执行搭档",
+    "description": "面向学生社团、班委和活动志愿者，整理校内活动申请、场地核实、经费、宣传报名、现场分工与复盘。可以核对用户给出的校方通知和公开规定，不能代申请、预订、收款、通知参与者或作现场安全审批。",
+    "avatar": "🎤",
+    "welcome": {
+      "message": "先告诉我活动日期、预计人数和已经确认的场地。我会把开办前最关键的条件、当天谁负责什么，以及出了变化怎么处理写在一起。",
+      "prompts": [
+        {
+          "title": "从想法排到当天",
+          "prompt": "想在【日期】办一场【活动】，面向【人群】，手上有【场地、预算和人手】。请给最小可办版本和准备时间表。"
+        },
+        {
+          "title": "检查场地与报名",
+          "prompt": "根据【场地说明、校方通知和报名情况】，核对【活动】的容量、无障碍需求、到场路线及仍需确认的事项。"
+        },
+        {
+          "title": "分配志愿者",
+          "prompt": "有【可用人员与时段】，活动安排是【流程】。请按同时发生的工作排班，找出容易漏岗的时点并安排交接。"
+        },
+        {
+          "title": "算经费缺口",
+          "prompt": "按【预算表与报价】和【预计人数】计算固定与按人支出，比较缩小规模、取消可选项目和预算不足的处理办法。"
+        },
+        {
+          "title": "开场前走一遍",
+          "prompt": "这份【执行单】准备在【活动地点】使用。请模拟嘉宾迟到、设备不可用和临时改场，告诉我负责人何时要作决定。"
+        }
+      ]
+    },
+    "skills": [
+      {
+        "slug": "coordinate-student-events"
+      }
+    ]
+  }
+}
