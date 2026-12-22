@@ -1,9 +1,9 @@
 'use strict';
 
 /**
- * Antigravity sign-in for Cindy's engine accounts, over ACP (the protocol Cindy uses for tasks).
+ * Antigravity sign-in for Cindy's engine accounts.
  *
- * Sign-in stays with agy: `authenticate` with agy's Google method makes agy open the browser and
+ * Sign-in stays with agy: `agy login` (ACP authenticate on older versions) opens the browser to
  * keep the token in its own store. Over ACP the plugin learns whether agy is signed in and the
  * subscription tier name agy reports (`_meta.antigravity.tier`). agy 1.5.18 reports no account
  * identity there; it writes the signed-in email to its own log, so the sign-in check has agy write
@@ -20,7 +20,8 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { killTree } = require('./resolve-agy.js');
+const { createIsolatedCwd, killTree, spawnAgy } = require('./resolve-agy.js');
+const { versionAtLeast } = require('./agy-mcp.js');
 const {
   accountDirProblem,
   clearIsolationUnverified,
@@ -33,6 +34,7 @@ const {
 } = require('./agy-account-dir.js');
 const { isSignInRequired, openAgy, tierFromMeta } = require('./agy-client.js');
 const { probeFolder } = require('./agy-models.js');
+const { gatewayDiagnostics, openStatusLog } = require('./agy-probe-log.js');
 
 /** agy's "Log in with Google" method. */
 const GOOGLE_METHOD = 'oauth-personal';
@@ -66,8 +68,6 @@ function stopAgy(child) {
 }
 
 const MAX_EMAIL = 254;
-/** Enough for the start of a run; the sign-in line comes with the first request that uses it. */
-const MAX_STATUS_LOG_BYTES = 1024 * 1024;
 const EMAIL_SHAPE = /^[^\s@<>"',;:]+@[^\s@<>"',;:]+\.[^\s@<>"',;:]+$/;
 const LOG_EMAIL_PATTERNS = [
   /OAuth: authenticated successfully as (\S+)/g,
@@ -93,45 +93,30 @@ function fingerprintOf(email) {
   return crypto.createHash('sha256').update(`antigravity-google:${email.toLowerCase()}`).digest('hex').slice(0, 32);
 }
 
-/**
- * A private temporary file for the log of one sign-in check: { file, readEmail(), remove() }, or
- * null when it cannot be created (the check then runs without it and reports no identity).
- */
-function openStatusLog() {
-  let dir;
-  try {
-    dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cindy-agy-status-'));
-  } catch {
-    return null;
+const GATEWAY_PLAN = 'Enterprise Gateway';
+
+function statusIdentityFromLog(text) {
+  const { authenticated, target } = gatewayDiagnostics(text);
+  if (!authenticated) {
+    const email = emailFromAgyLog(text);
+    return email ? { email } : undefined;
   }
-  const file = path.join(dir, 'agy.log');
-  return {
-    file,
-    readEmail() {
-      let handle;
-      try {
-        handle = fs.openSync(file, 'r');
-        const buffer = Buffer.alloc(Math.min(fs.fstatSync(handle).size, MAX_STATUS_LOG_BYTES));
-        fs.readSync(handle, buffer, 0, buffer.length, 0);
-        return emailFromAgyLog(buffer.toString('utf8'));
-      } catch {
-        return undefined;
-      } finally {
-        if (handle !== undefined) fs.closeSync(handle);
+  if (target) {
+    try {
+      const url = new URL(target);
+      if (!url.username && !url.password && url.hostname.length <= 253 && /^[a-z0-9.:[\]-]+$/i.test(url.host)) {
+        return { gateway: url.host };
       }
-    },
-    remove() {
-      // agy may still hold the file for a moment after it was asked to stop (Windows refuses to delete it then).
-      fs.rm(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 }, () => {});
-    },
-  };
+    } catch {}
+  }
+  return { gateway: true };
 }
 
 /** The log is written by agy, not by the reply: give the line a moment to reach the file. */
-async function readStatusEmail(log) {
+async function readStatusIdentity(log) {
   for (let attempt = 0; attempt < 4; attempt += 1) {
-    const email = log.readEmail();
-    if (email) return email;
+    const identity = statusIdentityFromLog(log.readText() || '');
+    if (identity) return identity;
     await new Promise((resolve) => setTimeout(resolve, 100));
   }
   return undefined;
@@ -179,8 +164,8 @@ async function status(params, options) {
       } catch { /* ignore */ }
       return { ...base, signedIn: false };
     }
-    const email = log ? await readStatusEmail(log) : undefined;
-    return { ...base, signedIn: true, ...(tier ? { tier } : {}), ...(email ? { email } : {}) };
+    const identity = log ? await readStatusIdentity(log) : undefined;
+    return { ...base, signedIn: true, ...(tier ? { tier } : {}), ...identity };
   };
   try {
     if (sessionId && sessionCaps.resume) {
@@ -226,6 +211,10 @@ async function accountStatus(params, options) {
   const current = await status(params, options);
   if (!current.supported) return null;
   if (!current.signedIn) return { state: 'signed-out' };
+  if (current.gateway) {
+    const name = current.gateway === true ? GATEWAY_PLAN : ('Gateway · ' + current.gateway).slice(0, 80);
+    return { state: 'signed-in', identity: { name }, plan: GATEWAY_PLAN };
+  }
   const rawPlan = (current.tier && current.tier.name)
     || (params && typeof params.fallbackPlan === 'string' ? params.fallbackPlan : undefined);
   const plan = typeof rawPlan === 'string' && !/[\u0000-\u001f\u007f-\u009f]/.test(rawPlan)
@@ -333,6 +322,44 @@ function isolationGuard(accountDir, options) {
   };
 }
 
+// agy 1.6.0's ACP onboarding page answers the WebSocket upgrade with HTTP 200.
+// The CLI login uses Google's browser flow directly and handles the callback itself.
+// Never forward its output (including the authorization URL) to the worker.
+async function browserLogin(agyPath, options, state, timeoutMs) {
+  const cwd = createIsolatedCwd('cindy-agy-login-');
+  if (!cwd) throw new Error('Could not prepare a sign-in directory');
+  // The worker exits as soon as Cindy closes its input; stop the sign-in process and drop the directory then.
+  let onExit = null;
+  try {
+    const child = spawnAgy(agyPath, ['login'], {
+      ...options, accountHome: true, cwd: cwd.dir, stdio: 'ignore',
+    });
+    state.child = child;
+    onExit = () => { killTree(child, 'SIGKILL'); cwd.dispose(); };
+    process.once('exit', onExit);
+    return await new Promise((resolve, reject) => {
+      let expired = false;
+      const timer = setTimeout(() => {
+        expired = true;
+        stopAgy(child);
+      }, timeoutMs);
+      child.once('error', () => {
+        clearTimeout(timer);
+        reject(new Error('Could not start Antigravity sign-in'));
+      });
+      child.once('close', (code) => {
+        clearTimeout(timer);
+        if (expired) reject(Object.assign(new Error('Sign-in timed out'), { code: 'TIMEOUT' }));
+        else if (code !== 0) reject(new Error('Antigravity sign-in failed'));
+        else resolve({});
+      });
+    });
+  } finally {
+    if (onExit) process.removeListener('exit', onExit);
+    cwd.dispose();
+  }
+}
+
 /**
  * agy's Google sign-in: agy opens the browser and this resolves when the user finished there,
  * cancelled (cancelLogin) or timed out. `onProgress` runs every 10 s while waiting.
@@ -412,7 +439,15 @@ async function login(options, onProgress) {
       const marked = isolation.begin(beforeAuthStore);
       if (!marked.ok) return marked;
     }
-    const result = await state.agy.call('authenticate', { methodId: GOOGLE_METHOD }, timeoutMs);
+    let result;
+    if (versionAtLeast(state.agy.init.agentInfo?.version, [1, 6, 0])) {
+      const { agyPath } = state.agy;
+      state.agy.close();
+      state.agy = null;
+      result = await browserLogin(agyPath, options, state, timeoutMs);
+    } else {
+      result = await state.agy.call('authenticate', { methodId: GOOGLE_METHOD }, timeoutMs);
+    }
     if (isolation) isolation.finished();
     if (state.cancelled) return { ok: false, error: 'cancelled' };
     if (accountDir) {
@@ -424,7 +459,7 @@ async function login(options, onProgress) {
           detail: 'Antigravity did not store the sign-in inside the isolated account directory.',
         };
       }
-      state.agy.close();
+      state.agy?.close();
       state.agy = null;
       const postProbe = await probeEmptyDirIsolation(options, state);
       if (!postProbe.ok) return postProbe;
@@ -470,4 +505,4 @@ function cancelLogin(options) {
   return { ok: true, cancelled: true };
 }
 
-module.exports = { GOOGLE_METHOD, accountStatus, cancelLogin, emailFromAgyLog, login, status };
+module.exports = { GATEWAY_PLAN, statusIdentityFromLog, GOOGLE_METHOD, accountStatus, cancelLogin, emailFromAgyLog, login, status };

@@ -34,6 +34,13 @@
   var PATH_METHODS = { set: 'setKiroPath', clear: 'clearKiroPath' };
   var PATH_ERRORS = ['invalid-path', 'not-found', 'not-kiro', 'not-executable', 'not-runnable', 'store-failed'];
 
+  var ACCOUNT_METHOD_ID = 'kiro-cli';
+  var ACCOUNT_METHOD_LABELS = {
+    'zh-CN': 'Kiro CLI 登录',
+    en: 'Kiro CLI sign-in',
+    ja: 'Kiro CLI サインイン',
+    ko: 'Kiro CLI 로그인',
+  };
   var SIGN_IN_MESSAGES = {
     'zh-CN': 'kiro-cli 尚未登录。请先在终端运行 `kiro-cli login`（或 `kiro-cli login --use-device-flow`）完成登录后重新检测。',
     en: 'kiro-cli is not signed in. Run `kiro-cli login` (or `kiro-cli login --use-device-flow`) in a terminal, then check again.',
@@ -46,6 +53,9 @@
   var lastPublish = null;
   var lastError = null;
   var lastCheckedAt = 0;
+  var lastUsageDetail = null;
+  var usageGeneration = 0;
+  var usageRequestSeq = 0;
   var inflight = null;
   var seenRequests = [];
 
@@ -169,8 +179,12 @@
 
   /** Only safe metadata leaves the plugin via PUT /harnesses: never paths or credentials. */
   function harnessEntry(result) {
-    var entry = { id: HARNESS_ID, available: result.available === true };
-    if (!entry.available) {
+    // Keep the engine and its account pool available whenever kiro-cli is installed and runnable,
+    // even if the default login is signed out, so isolated accounts remain usable and can be added.
+    var defaultSignedOut = result.available !== true && result.installed === true && result.reason === 'not-signed-in';
+    var engineAvailable = result.available === true || defaultSignedOut;
+    var entry = { id: HARNESS_ID, available: engineAvailable };
+    if (!engineAvailable) {
       entry.reason = REASONS.indexOf(result.reason) !== -1 ? result.reason : 'not-installed';
       var messages = result.messages || {};
       var message = shortString(messages[locale], 200) || shortString(messages.en, 200) || shortString(result.message, 200);
@@ -178,8 +192,19 @@
     }
     var version = shortString(result.version, 64);
     if (version) entry.version = version;
-    if (entry.available && models && models.length) entry.models = models;
-    if (entry.available && modes && modes.length) {
+    if (engineAvailable) {
+      entry.reportsUsage = true;
+      entry.remoteWorkspace = true;
+      entry.accounts = {
+        methods: [{
+          id: ACCOUNT_METHOD_ID,
+          label: ACCOUNT_METHOD_LABELS[locale] || ACCOUNT_METHOD_LABELS.en,
+          kind: 'browser',
+        }],
+      };
+    }
+    if (result.available === true && models && models.length) entry.models = models;
+    if (result.available === true && modes && modes.length) {
       entry.modes = modes;
       if (defaultMode) entry.defaultMode = defaultMode;
     }
@@ -206,7 +231,7 @@
     if (!raw || typeof raw !== 'object') return undefined;
     var state = raw.state === 'signed-in' || raw.state === 'signed-out' ? raw.state : 'unknown';
     var out = { state: state };
-    if (raw.method === 'cli' || raw.method === 'api-key') out.method = raw.method;
+    if (raw.method === 'cli') out.method = raw.method;
     var identity = shortString(raw.identity, 120);
     if (identity) out.identity = identity;
     var detail = shortString(raw.detail, 200);
@@ -249,6 +274,7 @@
       publish: lastPublish,
       error: lastError,
       checkedAt: lastCheckedAt,
+      usageDetail: lastUsageDetail,
     };
   }
 
@@ -298,6 +324,7 @@
         }
         var res = response.result;
         if (res.supported === false && res.reason === 'not-signed-in') {
+          forgetUsage();
           setModelsState('not-signed-in');
           if (lastResult && lastResult.installed) {
             lastResult = Object.assign({}, lastResult, {
@@ -347,6 +374,19 @@
     return modelsInflight;
   }
 
+  function forgetUsage() {
+    usageGeneration += 1;
+    lastUsageDetail = null;
+  }
+
+  function usageScopeChanged(previous, next) {
+    if (!previous || !previous.available || !next.available || previous.path !== next.path) return true;
+    var before = previous.auth;
+    var after = next.auth;
+    return !before || !after || before.state !== 'signed-in' || after.state !== 'signed-in'
+      || !before.identity || before.identity !== after.identity;
+  }
+
   function detect(options) {
     var forceModels = Boolean(options && options.refreshModels);
     if (inflight) return inflight;
@@ -366,7 +406,9 @@
         lastError = null;
         var previousPath = lastResult && lastResult.path;
         var previousVersion = lastResult && lastResult.version;
+        var previous = lastResult;
         lastResult = sanitizeResult(response.result);
+        if (usageScopeChanged(previous, lastResult)) forgetUsage();
         if (lastResult.path !== previousPath || lastResult.version !== previousVersion) {
           if (previousPath || previousVersion) forgetModels();
         }
@@ -431,6 +473,38 @@
       });
   }
 
+  function runUsageDetailRequest(force) {
+    var generation = usageGeneration;
+    var seq = ++usageRequestSeq;
+    return Promise.resolve()
+      .then(function () {
+        return cindy.node.request({
+          method: 'usageDetail',
+          params: { force: force === true },
+          timeoutMs: 30000,
+        });
+      })
+      .catch(function (error) {
+        return { ok: false, error: 'rpc-error', message: String((error && error.message) || error) };
+      })
+      .then(function (response) {
+        if (generation !== usageGeneration || seq !== usageRequestSeq) {
+          return lastUsageDetail || { ok: false, error: 'account-changed', usage: null, detail: null };
+        }
+        if (!response || response.ok !== true || !response.result || typeof response.result !== 'object') {
+          var rpcFail = {
+            ok: false,
+            error: 'rpc-error',
+            message: response && (response.message || response.errorCode) ? String(response.message || response.errorCode) : undefined,
+          };
+          lastUsageDetail = rpcFail;
+          return rpcFail;
+        }
+        lastUsageDetail = response.result;
+        return response.result;
+      });
+  }
+
   if (channel) {
     channel.onmessage = function (event) {
       var data = event && event.data;
@@ -452,11 +526,26 @@
         runPathRequest(data.op, targetPath).then(function (result) {
           if (result && result.ok) {
             forgetModels();
+            forgetUsage();
             return detectFresh({ refreshModels: true }).then(function (snap) {
               channel.postMessage({ type: 'path-result', reqId: data.reqId, result: result, snapshot: snap });
             });
           }
           channel.postMessage({ type: 'path-result', reqId: data.reqId, result: result });
+        });
+        return;
+      }
+
+      if (data.type === 'usage-request') {
+        channel.postMessage({ type: 'usage-ack', reqId: data.reqId });
+        if (!remember(data.reqId)) return;
+        runUsageDetailRequest(data.force === true).then(function (usageDetail) {
+          channel.postMessage({
+            type: 'usage-result',
+            reqId: data.reqId,
+            usageDetail: usageDetail,
+            snapshot: snapshot(),
+          });
         });
       }
     };

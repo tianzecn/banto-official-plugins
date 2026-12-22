@@ -17,6 +17,7 @@
  */
 
 const fs = require('node:fs');
+const { gatewayLogReader } = require('./agy-probe-log.js');
 const { isIP } = require('node:net');
 const { isObject, isSessionOpen } = require('./agy-mcp.js');
 const { hasIsolatedStoreFile, isIsolationUnverified } = require('./agy-account-dir.js');
@@ -453,6 +454,13 @@ function accountErrorRelay(nowFn = Date.now, options) {
   const accountDir = options && typeof options.accountDir === 'string' && options.accountDir ? options.accountDir : null;
   const onIsolationViolation = options && typeof options.onIsolationViolation === 'function' ? options.onIsolationViolation : null;
   const taskLog = options && typeof options.taskLog === 'string' && options.taskLog ? options.taskLog : null;
+  const hostRouted = Boolean(options && options.hostRouted);
+  const readGateway = options?.readGateway || gatewayLogReader(taskLog);
+  const filterHostRoutedInfo = (info) => (
+    hostRouted && info && (info.kind === 'auth-required' || info.kind === 'usage-limit')
+      ? null
+      : info
+  );
   const pending = new Map();
   /** Task-log offset after the most recent valid model catalog was observed on the wire. */
   let catalogBaselineOffset = 0;
@@ -505,14 +513,19 @@ function accountErrorRelay(nowFn = Date.now, options) {
     return taskLog !== null && readTaskLogSize(taskLog) > 0;
   }
 
+  function steeringDispatched(sessionId) {
+    const prompt = sessionId && activePrompt(sessionId);
+    // Steering opens a new user turn inside the active prompt; a warning afterwards starts fresh.
+    if (prompt && !prompt.warning) prompt.stepHadText = false;
+  }
+
   return {
+    steeringDispatched,
+
     request(message) {
       if (!isObject(message) || message.id === undefined) return;
       if (message.method === '_session/steering') {
-        const sessionId = typeof message.params?.sessionId === 'string' ? message.params.sessionId : undefined;
-        const prompt = sessionId && activePrompt(sessionId);
-        // Steering opens a new user turn inside the active prompt; a warning afterwards starts fresh.
-        if (prompt && !prompt.warning) prompt.stepHadText = false;
+        steeringDispatched(message.params?.sessionId);
         return;
       }
       const sessionOpen = isSessionOpen(message.method);
@@ -583,7 +596,7 @@ function accountErrorRelay(nowFn = Date.now, options) {
             const errorText = match[1];
             const trimmedError = errorText.trim();
             if (trimmedError) {
-              const info = classifyAccountErrorInfo({ text: errorText, now: nowFn() });
+              const info = filterHostRoutedInfo(classifyAccountErrorInfo({ text: errorText, now: nowFn() }));
               const canHoldUnclassified = !info && hasActiveTaskLog() && !VERIFICATION_REQUIRED_TEXT.test(trimmedError);
               if (info || canHoldUnclassified) {
                 prompt.warning = { rawMessage: message, errorText, info, hadPriorText: prompt.stepHadText };
@@ -627,6 +640,16 @@ function accountErrorRelay(nowFn = Date.now, options) {
       }
 
       if (tracked.sessionOpen && message.error === undefined && isObject(message.result)) {
+        if (readGateway().blocked) {
+          return {
+            jsonrpc: '2.0', id: message.id,
+            error: {
+              code: -32603,
+              message: 'Enterprise Gateway model discovery failed. No prompt was sent. Check the connection and retry.',
+              data: { _meta: { cindy: { kind: 'network-error' } } },
+            },
+          };
+        }
         if (hasModelCatalog(message.result.configOptions)) {
           markCatalogReady();
         } else if (tracked.method === 'session/new') {
@@ -656,8 +679,26 @@ function accountErrorRelay(nowFn = Date.now, options) {
       }
 
       if (isObject(message.error)) {
-        const classified = classifyAccountErrorResponse(message, nowFn());
-        if (classified !== message || !held) {
+        const normalizeHostRoutedError = (msg) => {
+          if (!hostRouted || !isObject(msg?.error)) return msg;
+          if (msg.error.code !== -32000) return msg;
+          return {
+            ...msg,
+            error: {
+              ...msg.error,
+              code: -32603,
+            },
+          };
+        };
+        const rawClassified = classifyAccountErrorResponse(message, nowFn());
+        const classified = hostRouted && rawClassified !== message
+          && (rawClassified.error?.data?._meta?.cindy?.kind === 'auth-required'
+            || rawClassified.error?.data?._meta?.cindy?.kind === 'usage-limit')
+          ? normalizeHostRoutedError(message)
+          : normalizeHostRoutedError(rawClassified);
+        const sameAsOriginal = classified === message
+          || (hostRouted && classified.error?.message === message.error.message && classified.error?.data === message.error.data);
+        if (!sameAsOriginal || !held) {
           if (held) {
             if (held.info) {
               if (held.hadPriorText) flush?.(held.rawMessage);
@@ -665,7 +706,7 @@ function accountErrorRelay(nowFn = Date.now, options) {
               flush?.(held.rawMessage);
             }
           }
-          if (classified === message) {
+          if (sameAsOriginal) {
             const rewritten = rewriteModelCatalogFailure(message.id, message.error.message, message.error.data, tracked.logOffset);
             if (rewritten) return rewritten;
           }
@@ -677,27 +718,27 @@ function accountErrorRelay(nowFn = Date.now, options) {
           }
           const rewritten = rewriteModelCatalogFailure(message.id, message.error.message, message.error.data, tracked.logOffset);
           if (rewritten) return rewritten;
-          return message;
+          return normalizeHostRoutedError(message);
         }
         if (message.error.data !== undefined && !isObject(message.error.data)) {
           if (held.hadPriorText) flush?.(held.rawMessage);
-          return message;
+          return normalizeHostRoutedError(message);
         }
         if (isObject(message.error.data) && message.error.data._meta !== undefined && !isObject(message.error.data._meta)) {
           if (held.hadPriorText) flush?.(held.rawMessage);
-          return message;
+          return normalizeHostRoutedError(message);
         }
         if (isObject(message.error.data?._meta) && message.error.data._meta.cindy !== undefined) {
           if (held.hadPriorText) flush?.(held.rawMessage);
-          return message;
+          return normalizeHostRoutedError(message);
         }
         const logVerdict = confirmWarningInTaskLog(taskLog, tracked.logOffset, held.errorText, held.info.kind, nowFn());
         if (logVerdict === 'confirmed' || (logVerdict === 'unavailable' && !held.hadPriorText)) {
           const proxyFailure = held.info.kind === 'network-error' ? parseProxyDialFailure(held.errorText) : null;
-          return attachCindyMeta(message, held.info, proxyFailure ? formatProxyFailureMessage(proxyFailure) : undefined);
+          return attachCindyMeta(normalizeHostRoutedError(message), held.info, proxyFailure ? formatProxyFailureMessage(proxyFailure) : undefined);
         }
         flush?.(held.rawMessage);
-        return message;
+        return normalizeHostRoutedError(message);
       }
 
       if (held && message.result?.stopReason === 'end_turn') {

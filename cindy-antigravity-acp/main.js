@@ -14,6 +14,9 @@
  *   page -> { type: 'custom-path-request', reqId, path }   (resent until acknowledged)
  *   main -> { type: 'custom-path-ack', reqId }
  *   main -> { type: 'custom-path-result', reqId, ok, snapshot?, error?, detail? }
+ *   page -> { type: 'env-request', reqId, op: 'get' | 'set', text? }   (resent until acknowledged)
+ *   main -> { type: 'env-ack', reqId }
+ *   main -> { type: 'env-result', reqId, ok, text?, invalid?, error?, line? }
  *   main -> { type: 'locale-changed' }
  *
  * Accounts are managed in Cindy's Model Providers: the engine publishes agy's Google sign-in as its
@@ -189,6 +192,7 @@
     var entry = { id: HARNESS_ID, available: result.available === true };
     if (entry.available) {
       entry.reportsUsage = true;
+      entry.hostModelRouting = { protocols: ['google-generative-ai'] };
       // Cindy may manage the original agy login and add more isolated Google accounts in the pool.
       // Keeping the engine available even while the default login is signed out lets users sign in
       // or add accounts directly in Cindy's Model Providers view and keeps other accounts usable.
@@ -245,6 +249,8 @@
   function sanitizeResult(raw) {
     var result = {
       available: raw.available === true,
+      gatewayMode: raw.gatewayMode,
+      systemSettings: raw.systemSettings === true,
       path: shortString(raw.path, 1024),
       customPath: shortString(raw.customPath, 1024),
       customPathConfigured: raw.customPathConfigured === true,
@@ -390,9 +396,10 @@
 
   /**
    * Reads agy's models and modes (agy-models.js) and republishes the engine status when they or the
-   * sign-in state changed. mode: 'force' (settings "Check again" after a sign-in hint), 'if-stale'
-   * (Cindy's picker refresh; at most once a minute here, Cindy itself waits 10 minutes per plugin),
-   * 'if-missing' (start-up: only when no list was saved). Only while agy is detected as available.
+   * sign-in state changed. mode: 'force' (settings "Check again" after a sign-in hint, or an account
+   * just signed in), 'if-stale' (Cindy's picker refresh; at most once a minute here, Cindy itself waits
+   * 10 minutes per plugin), 'if-missing' (start-up: only when no list was saved). Only while agy is
+   * detected as available.
    */
   function refreshModels(mode) {
     if (!lastResult || !lastResult.available) return Promise.resolve();
@@ -457,6 +464,34 @@
     seenRequests.push(reqId);
     if (seenRequests.length > MAX_REMEMBERED_REQUESTS) seenRequests.shift();
     return true;
+  }
+
+  var ENV_ERRORS = ['invalid', 'missing-equals', 'invalid-name', 'unsupported-name', 'credentials-in-url', 'invalid-value', 'too-large', 'write-failed'];
+  var MAX_ENV_TEXT = 64 * 1024;
+
+  /**
+   * Reads or saves the extra environment variables for agy through the worker. A save also runs
+   * detection again and, while agy is available, lists its models: a proxy that was missing may
+   * have kept both from working.
+   */
+  function handleEnvRequest(data) {
+    var op = data.op === 'set' ? 'set' : 'get';
+    if (op === 'set' && (typeof data.text !== 'string' || data.text.length > MAX_ENV_TEXT)) {
+      return Promise.resolve({ ok: false, error: 'invalid' });
+    }
+    var request = op === 'set' ? { params: { text: data.text }, timeoutMs: 10000 } : { timeoutMs: 10000 };
+    return nodeCall(op === 'set' ? 'setEnv' : 'getEnv', request).then(function (result) {
+      if (!result) return { ok: false, error: 'failed' };
+      if (op === 'get') return { ok: true, text: shortString(result.text, MAX_ENV_TEXT) || '', invalid: result.invalid === true };
+      if (result.ok !== true) {
+        var line = typeof result.line === 'number' && result.line > 0 ? result.line : undefined;
+        return { ok: false, error: ENV_ERRORS.indexOf(result.error) !== -1 ? result.error : 'failed', line: line };
+      }
+      detect().then(function () {
+        if (lastResult && lastResult.available) return refreshModels('force');
+      });
+      return { ok: true, text: shortString(result.text, MAX_ENV_TEXT) || '' };
+    });
   }
 
   // CLI install / update. The worker reports steps, byte counts and cleaned installer output as
@@ -603,6 +638,15 @@
       if (handleCliMaintenance(data)) return;
       if (!data || typeof data !== 'object') return;
       if (typeof data.reqId !== 'string' || data.reqId.length > 64) return;
+      if (data.type === 'gateway-mode-request') {
+        channel.postMessage({ type: 'gateway-mode-ack', reqId: data.reqId });
+        if (!remember(data.reqId)) return;
+        nodeCall('saveGatewayMode', { params: { mode: data.mode } }).then(function (saved) {
+          if (saved && saved.ok && lastResult) lastResult.gatewayMode = saved.mode;
+          channel.postMessage({ type: 'gateway-mode-result', reqId: data.reqId, ok: Boolean(saved && saved.ok), mode: saved && saved.mode });
+        });
+        return;
+      }
       if (data.type === 'detect-request') {
         channel.postMessage({ type: 'detect-ack', reqId: data.reqId });
         if (!remember(data.reqId)) return;
@@ -616,6 +660,14 @@
               channel.postMessage({ type: 'detect-result', reqId: data.reqId, snapshot: snapshot() });
             }
           });
+        });
+        return;
+      }
+      if (data.type === 'env-request') {
+        channel.postMessage({ type: 'env-ack', reqId: data.reqId });
+        if (!remember(data.reqId)) return;
+        handleEnvRequest(data).then(function (outcome) {
+          channel.postMessage(Object.assign({ type: 'env-result', reqId: data.reqId }, outcome));
         });
         return;
       }
@@ -646,9 +698,10 @@
     if (handleCliProgress(message)) return;
     if (message && message.type === 'event' && message.name === 'node-notification' && message.method === 'account-ready') {
       // An account just signed in. A listing still running may have started before that sign-in and
-      // answer "not signed in", so list again once it has ended instead of joining it.
+      // answer "not signed in", and a saved list may predate the account's models, so wait for the
+      // in-flight listing and then list again instead of joining it.
       stateLoaded.then(function () { return modelsInflight; }).then(function () {
-        if (lastResult && lastResult.available && (signInRequired || !models || !models.length)) return refreshModels('force');
+        if (lastResult && lastResult.available) return refreshModels('force');
       });
       return;
     }

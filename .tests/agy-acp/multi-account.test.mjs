@@ -51,6 +51,10 @@ const appDataName = appDataIdx !== -1 ? args[appDataIdx + 1] : 'antigravity-cli'
 const logIdx = args.indexOf('--log-file');
 const logFile = logIdx !== -1 ? args[logIdx + 1] : null;
 function logSignedIn(tok) {
+  if (logFile && process.env.FAKE_GATEWAY) {
+    fs.appendFileSync(logFile, process.env.FAKE_GATEWAY);
+    return;
+  }
   if (!logFile || !tok || !tok.id_token_email) return;
   fs.appendFileSync(logFile, 'I1127 15:13:05.876398      68 server_oauth.go:221] applyAuthResult: email=' + tok.id_token_email + ', authMethod=consumer, quotaProject=\\n'
     + 'I1127 15:13:05.876413      68 server_oauth.go:226] OAuth: authenticated successfully as ' + tok.id_token_email + '\\n');
@@ -148,6 +152,41 @@ if (process.env.FAKE_LAUNCH_LOG) {
 }
 if (process.env.FAKE_PIDFILE) fs.writeFileSync(process.env.FAKE_PIDFILE, String(process.pid));
 
+function saveSignIn() {
+  const spec = process.env.FAKE_NEXT_LOGIN_FILE && fs.existsSync(process.env.FAKE_NEXT_LOGIN_FILE)
+    ? JSON.parse(fs.readFileSync(process.env.FAKE_NEXT_LOGIN_FILE, 'utf8'))
+    : { email: 'added@example.test', tier: 'Google AI Pro', remaining: 0.6 };
+  const file = tokenPath();
+  fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
+  fs.writeFileSync(file, JSON.stringify({
+    access_token: 'secret-access-should-never-leak',
+    refresh_token: 'secret-refresh-should-never-leak',
+    id_token_email: spec.email,
+    tier_display_name: spec.tier,
+    fake_remaining: spec.remaining,
+  }), { mode: 0o600 });
+  if (process.env.FAKE_WRITE_DECOY_ON_AUTH === '1' && geminiDir) {
+    const decoyDir = path.join(geminiDir, appDataName);
+    fs.mkdirSync(decoyDir, { recursive: true, mode: 0o700 });
+    fs.writeFileSync(path.join(decoyDir, 'decoy-state'), 'non-empty', { mode: 0o600 });
+  }
+  return spec;
+}
+
+if (args.length === 1 && args[0] === 'login') {
+  if (process.env.FAKE_LOGIN_HANG === '1') {
+    setInterval(() => {}, 1000);
+    return;
+  }
+  if (process.env.FAKE_LOGIN_FAIL === '1') {
+    process.stderr.write('private-login-output');
+    process.exit(1);
+  }
+  if (forceFile && process.env.ANTIGRAVITY_HOME) process.exit(2);
+  saveSignIn();
+  process.exit(0);
+}
+
 const send = (msg) => process.stdout.write(JSON.stringify(Object.assign({ jsonrpc: '2.0' }, msg)) + '\\n');
 let lines = '';
 process.stdin.on('data', (chunk) => {
@@ -163,30 +202,14 @@ process.stdin.on('data', (chunk) => {
         id,
         result: {
           protocolVersion: 1,
-          agentInfo: { name: 'Antigravity ACP Server', version: '1.5.18' },
+          agentInfo: { name: 'Antigravity ACP Server', version: agyVersion },
           authMethods: [{ id: 'oauth-personal', name: 'Log in with Google' }],
           agentCapabilities: { auth: { logout: {} }, sessionCapabilities: { list: {}, resume: {}, close: {} } },
         },
       });
     } else if (method === 'authenticate') {
       if (process.env.FAKE_LOGIN_HANG === '1') continue;
-      const spec = process.env.FAKE_NEXT_LOGIN_FILE && fs.existsSync(process.env.FAKE_NEXT_LOGIN_FILE)
-        ? JSON.parse(fs.readFileSync(process.env.FAKE_NEXT_LOGIN_FILE, 'utf8'))
-        : { email: 'added@example.test', tier: 'Google AI Pro', remaining: 0.6 };
-      const file = tokenPath();
-      fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
-      fs.writeFileSync(file, JSON.stringify({
-        access_token: 'secret-access-should-never-leak',
-        refresh_token: 'secret-refresh-should-never-leak',
-        id_token_email: spec.email,
-        tier_display_name: spec.tier,
-        fake_remaining: spec.remaining,
-      }), { mode: 0o600 });
-      if (process.env.FAKE_WRITE_DECOY_ON_AUTH === '1' && geminiDir) {
-        const decoyDir = path.join(geminiDir, appDataName);
-        fs.mkdirSync(decoyDir, { recursive: true, mode: 0o700 });
-        fs.writeFileSync(path.join(decoyDir, 'decoy-state'), 'non-empty', { mode: 0o600 });
-      }
+      const spec = saveSignIn();
       afterGate(process.env.FAKE_AUTH_GATE, () => send({ id, result: { _meta: { antigravity: { tier: { name: spec.tier } } } } }));
     } else if (method === 'logout') {
       const file = tokenPath();
@@ -680,6 +703,37 @@ describe('multi-account worker, ACP entry, remote workspace, and main.js', () =>
     assert.equal((await worker.call('usage', { harnessId: 'agy', accountDir: acct })).result.windows[0].remainingPercent, 60);
   });
 
+  test('managed Gateway reports only its host and never queries Google subscription quota', async (t) => {
+    const fx = makeMultiFixture(t, {
+      FAKE_GATEWAY: 'I1214 12:00:00.000001  12 auth.go:187] ChainedAuth: authenticated via gateway (effective: gateway)\n'
+        + 'I1214 12:00:00.000002  17 model_discovery.go:155] [ModelConfig] Resolving models from Tier 3 (Gateway discovery at https://gw.example.test:8443/api?key=private, wireProtocol: genai)\n',
+    });
+    fs.writeFileSync(fx.defaultTokenFile, JSON.stringify({ id_token_email: 'old@example.test' }));
+    const worker = startWorker(fx.env);
+    t.after(() => worker.close());
+    const params = { harnessId: 'agy' };
+    assert.deepEqual((await worker.call('accountStatus', params)).result, {
+      state: 'signed-in', identity: { name: 'Gateway · gw.example.test:8443' }, plan: 'Enterprise Gateway',
+    });
+    assert.equal((await worker.call('usage', params)).result, null);
+    assert.equal(fs.existsSync(fx.usageLog), false);
+    const accountDir = path.join(fx.dir, 'empty');
+    fs.mkdirSync(accountDir);
+    assert.equal((await worker.call('accountStatus', { ...params, accountDir })).result.state, 'signed-out');
+  });
+
+  test('Gateway identity requires effective auth and excludes endpoint credentials and stale OAuth identities', () => {
+    const { statusIdentityFromLog } = require(path.join(root, 'agy-account.js'));
+    const auth = 'I1214 12:00:00.000001  12 auth.go:187] ChainedAuth: authenticated via gateway (effective: gateway)\n';
+    const discovery = 'I1214 12:00:00.000002  17 model_discovery.go:155] [ModelConfig] Resolving models from Tier 3 (Gateway discovery at ';
+    const email = 'OAuth: authenticated successfully as old@example.test\n';
+    assert.deepEqual(statusIdentityFromLog(email + auth), { gateway: true });
+    assert.deepEqual(statusIdentityFromLog(auth + discovery + 'https://bad:fake@example.test, wireProtocol: genai)'), { gateway: true });
+    assert.deepEqual(statusIdentityFromLog(auth + discovery + 'https://gw.example.test, wireProtocol: genai)'), { gateway: 'gw.example.test' });
+    assert.deepEqual(statusIdentityFromLog(auth + auth.replace('effective: gateway', 'effective: consumer') + email), { email: 'old@example.test' });
+    assert.equal(statusIdentityFromLog(discovery + 'https://gw.example.test)'), undefined);
+  });
+
   test('worker signs in two isolated accounts independently, deduplicates same email via fingerprint, and reads per-account usage', async (t) => {
     const fx = makeMultiFixture(t);
     const acct1 = path.join(fx.dir, 'acct 1');
@@ -768,6 +822,47 @@ describe('multi-account worker, ACP entry, remote workspace, and main.js', () =>
     assert.equal(new Set(statusLogs).size, statusLogs.length);
     assert.ok(statusLogs.every((file) => path.basename(path.dirname(file)).startsWith('cindy-agy-status-')));
     await waitFor(() => statusLogs.every((file) => !fs.existsSync(path.dirname(file))), 8_000, 'status logs removed');
+  });
+
+  test('agy 1.6 opens Google via CLI login with the default or isolated home, then reads each account over ACP', async t => {
+    const fx = makeMultiFixture(t, { FAKE_AGY_VERSION: '1.6.0', ANTIGRAVITY_HOME: 'default-only' });
+    const accountDir = path.join(fx.dir, 'another account');
+    fs.mkdirSync(accountDir);
+    const worker = startWorker(fx.env);
+    t.after(() => worker.close());
+    const params = { harnessId: 'agy', methodId: 'oauth-personal' };
+    for (const dir of [undefined, accountDir]) {
+      const email = dir ? 'second@example.test' : 'first@example.test';
+      fs.writeFileSync(fx.nextLoginFile, JSON.stringify({ email }));
+      assert.deepEqual((await worker.call('accountLogin', { ...params, accountDir: dir })).result, { ok: true });
+      assert.equal((await worker.call('accountStatus', { harnessId: 'agy', accountDir: dir })).result.identity.email, email);
+    }
+    assert.equal((await worker.call('accountStatus', { harnessId: 'agy' })).result.identity.email, 'first@example.test');
+    const launches = fs.readFileSync(fx.launchLog, 'utf8').trim().split('\n').map(line => JSON.parse(line));
+    assert.deepEqual(launches.filter(x => x.args[0] === 'login').map(x => [x.args, x.home, x.forceFile]), [
+      [['login'], fx.homeDir, false], [['login'], accountDir, true],
+    ]);
+  });
+
+  test('agy 1.6 login failures do not echo CLI output or fall back to ACP authenticate', async t => {
+    const fx = makeMultiFixture(t, { FAKE_AGY_VERSION: '1.6.1', FAKE_LOGIN_FAIL: '1' });
+    const worker = startWorker(fx.env);
+    t.after(() => worker.close());
+    const reply = (await worker.call('accountLogin', { harnessId: 'agy', methodId: 'oauth-personal' })).result;
+    assert.equal(reply.error, 'failed');
+    assert.doesNotMatch(JSON.stringify(reply), /private-login-output/);
+    assert.equal(fs.existsSync(fx.defaultTokenFile), false);
+  });
+
+  test('a pending CLI login can be cancelled or time out without changing the default login', async t => {
+    const fx = makeMultiFixture(t, { FAKE_AGY_VERSION: '1.6.0', FAKE_LOGIN_HANG: '1' });
+    const account = require(path.join(root, 'agy-account.js'));
+    const pending = account.login({ env: fx.env, timeoutMs: 5000 });
+    await waitFor(() => fs.existsSync(fx.launchLog) && fs.readFileSync(fx.launchLog, 'utf8').includes('"login"'));
+    assert.equal(account.cancelLogin({ accountDir: null }).cancelled, true);
+    assert.deepEqual(await pending, { ok: false, error: 'cancelled' });
+    assert.deepEqual(await account.login({ env: fx.env, timeoutMs: 100 }), { ok: false, error: 'timeout' });
+    assert.equal(fs.existsSync(fx.defaultTokenFile), false);
   });
 
   test('worker accountLoginCancel cancels a hanging sign-in for the matching account directory', async (t) => {

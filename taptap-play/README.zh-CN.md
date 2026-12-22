@@ -1,0 +1,50 @@
+# TapTap Play 创作工作台
+
+这是官方 `taptap-play` CLI 在 Cindy 里的图形界面。输入 `/play`，或从聊天输入框下方的目录菜单打开「Play Studio」。插件自带 CLI，不用另装或使用 Git。
+
+## 在工作台里做游戏
+
+- **从项目或愿望开始**。打开已有目录，或从愿望板选一条原帖创建项目。项目概览显示账号、改动、愿望编号、上线和评审状态。
+- **边改边玩**。侧栏可并排对比评审尺寸，改完自动刷新。点预览卡上的「试玩」，Cindy 会把游戏传到手机，不要求在同一网络。
+- **看报告和封面**。用本机 Chrome 或 Edge 运行自检，查看证据、截图和前后变化。可用聊天附件、截图或项目图片预览和更换封面。
+- **发布和分享**。在卡片里登录、确认待关联的愿望、查看发布进度、复制社区版链接。登录授权时可选择允许在此工具内确认新版创作者协议。开启后，协议更新时可直接在卡片上阅读并点「同意并发布」。未开启时，用发布账号在[我的社区作品](https://play.taptap.com/works)顶部确认，再回卡片点「继续发布」。版本页能对比改动、试玩和确认回退。
+- **跟进作品**。作品卡显示推荐评审进度，能逐条查看意见，开关自动跟进和本地修改。可按作品名或编号查询有权查看的评论和游玩数据。
+
+只发布社区版时，原申请仍评审旧版。要继续复测，可以直接告诉 Cindy「发布这次修订版，并用它替换原申请的送审版本」。如果修订版已经公开，只需指定用它继续复测，无需重复上传。自动修改的内容在你同意发布前只保留在本地。
+
+[创作与发布指南](https://play.taptap.com/create/)由 CLI 维护。打开工作台「指南」页签可离线搜索。Cindy 通过 `manage_game` 的 `guide` 读取同一份随包指南，和新项目的 `AGENTS.md` 同源。工作台展示 CLI 的检查结果和下一步。
+
+## 从原帖到玩家回复
+
+请 Cindy 从愿望原帖开始创作，或在尚未登记的项目里保存原帖编号。保存来源不会授权公开操作。对于已经上线的作品，可直接让 Cindy 核对原帖、关联的游戏和自己的评论。补绑无需重新发布。以前在原帖分享过这款游戏时，可以复用本人旧评，避免重复发帖。
+
+如果原来只有链接，告诉 Cindy 一项亲自试过的具体玩法。工作台会按玩家的语言起草首版说明，附上正式链接，并邀请玩家到游戏评论区反馈。已有文字回复时可以只补邀请。请在卡片上核对账号、作品、原帖和全文，确认后才会发送。需要改稿就取消再预览。结果不明时先查原帖，不要重发。
+
+[四语操作说明](manual/studio/MANUAL.md)介绍了 `manage_game` 的 `wishes_check`、`wishes_link` 和 `wishes_comment`。这些操作使用随包 CLI，不需要额外服务。旧版不支持时请更新工作台。从仓库根目录运行 `node --test --test-name-pattern="Wish Studio" .tests/taptap-play.test.mjs` 可重放模拟流程。
+
+## 语言
+
+愿望卡、授权卡和创作者协议卡支持简体中文、英文、日文和韩文。工作台预览及其他卡片使用简体中文或英文。评审意见、游戏名等内容按原文显示。Studio 文案用中文写在 `node/studio-html.cjs`，英文对照表在 `node/studio-i18n.cjs`；英文版 Studio 里还留着中文时测试会失败。
+
+## 和平台保持一致
+
+- `node/policy.cjs`（预览规则）、`node/cover.cjs`（封面处理）、`node/taptap-play.mjs`（单文件 taptap-play CLI）、`node/play-host.mjs`（和 `taptap-play dev` 共用的本地平台能力模拟）、`node/game-i18n.js` 和 `node/categories.json` 都从 taptap-play CLI 源码生成，不要手改。要更新时，准备一份 CLI 源码，在本仓库根目录运行：
+
+```sh
+node taptap-play/scripts/sync-cli.mjs --repo <CLI源码目录>
+node taptap-play/scripts/sync-cli.mjs --repo <CLI源码目录> --check
+```
+
+加 `--check` 只对比这六个文件，不写入或下载。创作和发布规则只在 CLI 源码里改。
+
+- 自检和换封面要用的 `playwright-core` 不提交进仓库：`binary-dependencies.json` 锁定了 npm 上的确切版本包，CI 打包时把列出的文件收进 `vendor/playwright-core/`。本地开发运行 `node taptap-play/scripts/sync-cli.mjs --vendor-only` 准备同样的文件。
+- 预览用到的平台常量（安全响应头、首屏压缩口径、运行限制、安全区、评审尺寸、存档上限）由 CLI 的 `preview-policy.mjs` 统一导出。测试指向 CLI 源码时会逐项对比平台源码（浏览器检查还需要本机有 Chrome）：
+
+```sh
+node --test .tests/taptap-play.test.mjs
+TAPTAP_PLAY_REPO=<taptap-play CLI 源码目录> TAPTAP_PLAY_STUDIO_BROWSER=1 node --test .tests/taptap-play.test.mjs
+```
+
+## 仓库管理员值守
+
+向 Cindy 提问「审核双机现在排队吗？」。只读服务启用后，Cindy 通过已连接的 GitHub 插件核对你是否是 `xindong/xd-games` 管理员。GitHub Actions 启动可能需要等一会，结果只回到原对话。其他操作如需确认，请核对编号，只确认本人发起的请求。结果未知时不要重复操作。

@@ -2,6 +2,22 @@
 
 包体写入前先遵守[固定包体类型边界](taptap-suite/references/package-type-boundary.md)。
 
+## 上传命令与绑定槽位
+
+按实际构建产物选择命令。表中上传调用均走下面的 `call_tool` 名称，槽位用于后续绑定。
+
+| 平台或游戏类型 | 包体类型 | 上传命令 | 绑定的槽位 |
+| --- | --- | --- | --- |
+| Android | APK（`.apk`） | `upload-apk` | `main`（`apk`） |
+| Windows 客户端 | 单个 `.exe` 或包含启动程序的 ZIP | `upload-pc-package` | `windows`（`windows`，按分支选择） |
+| Tap 小游戏 | 含 `game.json` 的目录或 ZIP | `upload-mini-app-package` | `main`（`mini_app`），作为 APK 附加玩法时用 `apk_mini_game_play` |
+| H5（含 PC 入口） | 含 `index.html` 的目录或 ZIP | `upload-h5-package` | `main`（`h5`，使用 H5 版本 ID） |
+| TapTap 制造 | 制造地图版本 | 在 TapTap 制造中上传，再用 `app +bind-spark-version` 绑定 | `main`（`spark`） |
+
+- 选了 PC 平台却只有 APK 时，请先确认目标。Android 用 `upload-apk`，Windows 客户端需要 Windows 构建产物。H5 开通 PC 入口仍使用同一个 H5 版本，无需上传 Windows 包。
+- 预览 Windows ZIP 时，`launch_exe` 应填写包内相对路径，例如 `bin/game.exe`。使用 `inherit_launch_configs:true` 时会检查同分支继承的每个启动文件。预览和执行都会拦截错包或缺失的启动文件。
+- Windows 上传只创建包体记录，不自动绑定。交给 app-edit 手册核对并绑定 `windows` 槽。绑定规则见[包体槽位](taptap-suite/references/taptap-app-edit/references/app-edit-fields-and-packages.md)，参数见[上传命令形态](taptap-suite/references/cli-command-patterns.md)。
+
 ### A. 查包体库状态
 
 1. 先调 `package-management get-available-package-types`，拿本次实际返回的 `available_package_types`。
@@ -42,6 +58,8 @@
 6. 小游戏分包测试不在 CLI 进行；CLI 只能查看已提交包体的状态。当前接口不返回页面路径，不要自行补全或拼接页面路径。
 
 ### C. 处理自测意图
+
+0. **自测二维码与玩家测试计划是两件事**:用户说「给 H5 / 关卡开测试」时,说明 H5 与关卡当前都不能建小范围邀请测试(CBT)或公开测试(OBT),只能按实际可用包体类型(如 H5、TapTap 制造 Spark)出所选版本的自测二维码;不要引导去改 `region_flag_*`(那只会让游戏直接以「正式上线」对玩家可见)。
 
 1. 用户只说“我要自测 / 自测一下”时，先调 `package-management get-available-package-types`，不要把“自测”直接等同为“自测二维码”。
 2. 如果用户已明确指定包体类型，就按该类型查列表；如果用户说“当前这个包体”但对话里没有明确类型，仍要让用户在可用类型里选择，不要假设页面上下文。
