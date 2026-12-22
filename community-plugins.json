@@ -53,7 +53,7 @@
     "office-buddies": {
       "repository": "Jratil/cindy-office-buddies",
       "path": "plugin",
-      "commit": "38af22af68e947e4138c75ea460487278af2e056",
+      "commit": "4cdde100623bdfb9578d99379846a39cda2b0902",
       "version": "0.1.4",
       "license": "MIT"
     },
