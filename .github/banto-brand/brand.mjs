@@ -12,9 +12,8 @@
 // - Markdown: prose, outside code blocks and code spans.
 // Third-party, native, build, test and legal files are left as they are.
 //
-// This file is listed in resolve-plugin-version.mjs SHARED_PACKAGE_FILES and in
-// the publish workflow's shared package files: changing it republishes every
-// plugin with a new patch version.
+// .github/banto-official/official.mjs counts a change to this file as a new
+// version of every plugin, so changing it republishes all of them.
 //
 // Usage: brand.mjs <archive.cindy> [--report]
 import { execFileSync } from 'node:child_process';
