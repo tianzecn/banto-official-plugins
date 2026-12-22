@@ -348,7 +348,7 @@
     },
     {
       "name": "record_screen",
-      "description": "Record the phone screen or the background screen to an MP4 without re-encoding. start begins recording, with the phone's sound if it is on in the sidebar. stop saves the file to the desktop and returns its path and length in seconds. Recording also ends and is saved when the screen rotates or the stream stops.",
+      "description": "Record the phone screen or the background screen to an MP4 without re-encoding. start begins recording, with the phone's sound if it is on in the sidebar. stop saves the file to the desktop (the home folder if there is none) and returns its path and length in seconds. Recording also ends and is saved when the screen rotates or the stream stops.",
       "parameters": {
         "type": "object",
         "properties": {

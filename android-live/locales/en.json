@@ -49,7 +49,7 @@
       "description": "Manage wireless connections; the phone and the computer must be on the same Wi-Fi. connect: with no address, prepares a USB phone for Wi-Fi (adb tcpip 5555; the stream stops for a few seconds; Wi-Fi takes over once the cable is unplugged); with address, connects to IP:port; with address and pairing_code, pairs through the phone's “Pair device with pairing code” screen (Android 11 or later). disconnect: drops the Wi-Fi connections of the phone at address. show_pairing: shows a pairing QR code in the sidebar for the user to scan under “Pair device with QR code” (Android 11 or later)."
     },
     "record_screen": {
-      "description": "Record the phone screen or the background screen to an MP4 without re-encoding. start begins recording, with the phone's sound if it is on in the sidebar. stop saves the file to the desktop and returns its path and length in seconds. Recording also ends and is saved when the screen rotates or the stream stops."
+      "description": "Record the phone screen or the background screen to an MP4 without re-encoding. start begins recording, with the phone's sound if it is on in the sidebar. stop saves the file to the desktop (the home folder if there is none) and returns its path and length in seconds. Recording also ends and is saved when the screen rotates or the stream stops."
     },
     "push_file": {
       "description": "Send a file from the computer to the phone. An APK is installed (the user may need to allow it on the phone); any other file goes to the phone's Download folder without overwriting. One call waits at most 2 minutes; for very large files, ask the user to drag them into the sidebar."

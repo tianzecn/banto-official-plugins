@@ -49,7 +49,7 @@
       "description": "管理无线连接，手机和电脑须在同一个 Wi-Fi。connect：不给 address 时，为 USB 连着的手机准备 Wi-Fi（adb tcpip 5555，串流会中断几秒，拔线后自动改走 Wi-Fi）；给 address 时，直接连接 IP:端口；同时给 address 和 pairing_code 时，用手机“使用配对码配对设备”画面上的信息配对后连接（Android 11 以上）。disconnect：断开 address 对应手机的 Wi-Fi 连接。show_pairing：在侧边栏显示配对二维码，让用户用手机“使用二维码配对设备”扫描（Android 11 以上）。"
     },
     "record_screen": {
-      "description": "把手机屏幕或后台画面录成 MP4，不重新压缩。start 开始录屏，如果侧边栏开着手机声音，会一起录进去；stop 结束并把文件存到桌面，返回路径和时长（秒）。画面旋转或串流中断时会自动结束并保存。"
+      "description": "把手机屏幕或后台画面录成 MP4，不重新压缩。start 开始录屏，如果侧边栏开着手机声音，会一起录进去；stop 结束并把文件存到桌面（没有桌面文件夹时存到用户文件夹），返回路径和时长（秒）。画面旋转或串流中断时会自动结束并保存。"
     },
     "push_file": {
       "description": "把电脑上的文件传到手机：APK 会直接安装（手机可能要用户点允许），其他文件放进手机的 Download 文件夹，同名时自动改名不覆盖。单次调用最多等 2 分钟，超大文件建议请用户直接拖进侧边栏。"
