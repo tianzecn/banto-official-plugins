@@ -1,0 +1,200 @@
+name: Sync Official Plugins
+
+# Follows makecindy/cindy-official-plugins every day: merges what is new on its
+# main branch (.github/banto-official/upstream.mjs), checks the result, pushes it
+# to main, and runs publish-banto-plugins.yml, which publishes the official plugins
+# a Banto market lacks (.github/banto-official/official.mjs), also ones an earlier
+# run failed to publish, and uploads the default installs. New plugins are published like updates; plugins that may
+# send credentials to Cindy's servers are held and listed in the report.
+#
+# A conflict with Banto's own changes, or a failing test, fails the run without
+# changing main, and what is on main is still published. Someone then merges
+# upstream by hand (see AGENTS.md).
+#
+# Upstream's tests only run in a job that cannot write to this repository. The
+# reports are kept as artifacts for whoever started the run.
+
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: banto-official-sync-${{ github.repository }}
+  cancel-in-progress: false
+
+env:
+  BANTO_PLUGIN_SERVERS: https://banto.wangpisi.com https://banto-global.wangpisi.com
+
+jobs:
+  check:
+    name: Merge and test
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      repository: ${{ steps.merge.outputs.repository }}
+      commit: ${{ steps.merge.outputs.commit }}
+      changed: ${{ steps.merge.outputs.changed }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Merge upstream
+        id: merge
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          repository="$(jq -r .repository .github/banto-official/upstream.json)"
+          git fetch -q --no-tags "$repository" refs/heads/main
+          commit="$(git rev-parse FETCH_HEAD)"
+          node .github/banto-official/upstream.mjs merge "$commit" "$RUNNER_TEMP/merge.json"
+          {
+            echo "repository=$repository"
+            echo "commit=$commit"
+            echo "changed=$(jq -r .changed "$RUNNER_TEMP/merge.json")"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Store the merge report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: banto-official-merge
+          path: ${{ runner.temp }}/merge.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Test the merged plugins
+        if: ${{ steps.merge.outputs.changed == 'true' }}
+        run: |
+          npm ci --prefix .github/banto-brand --ignore-scripts --no-audit --no-fund
+          node --test \
+            .tests/plugin-contract.test.mjs \
+            .tests/localization.test.mjs \
+            .github/banto-brand/brand.test.mjs \
+            .github/banto-brand/browser/browser.test.mjs \
+            .github/banto-official/official.test.mjs
+
+  push:
+    name: Push to main
+    needs: check
+    if: ${{ needs.check.outputs.changed == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Merge the tested upstream commit and push
+        env:
+          UPSTREAM: ${{ needs.check.outputs.repository }}
+          COMMIT: ${{ needs.check.outputs.commit }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch -q --no-tags "$UPSTREAM" "$COMMIT"
+          for attempt in 1 2 3; do
+            node .github/banto-official/upstream.mjs merge "$COMMIT" "$RUNNER_TEMP/merge.json"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            git fetch -q origin main
+            git reset -q --hard origin/main
+          done
+          echo "::error::Could not push the merge to main"
+          exit 1
+
+  publish:
+    name: Publish what the markets lack
+    needs: [check, push]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Compare with the markets
+        run: node .github/banto-official/official.mjs plan "$RUNNER_TEMP/before.json"
+
+      - name: Publish
+        id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUEST: sync ${{ github.run_id }}.${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          gh workflow run publish-banto-plugins.yml --ref main -f official_only=true -f request="$REQUEST"
+          run=''
+          for _ in $(seq 24); do
+            sleep 5
+            run="$(gh run list --workflow publish-banto-plugins.yml --event workflow_dispatch --limit 20 --json databaseId,displayTitle \
+              | jq -r --arg request "($REQUEST)" '[.[] | select(.displayTitle | contains($request))][0].databaseId // empty')"
+            [[ -z "$run" ]] || break
+          done
+          if [[ -z "$run" ]]; then
+            echo "::error::The publish run did not start"
+            exit 1
+          fi
+          echo "url=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${run}" | tee -a "$GITHUB_OUTPUT"
+          while [[ "$(gh run view "$run" --json status --jq .status)" != completed ]]; do sleep 15; done
+          conclusion="$(gh run view "$run" --json conclusion --jq .conclusion)"
+          if [[ "$conclusion" != success ]]; then
+            echo "::error::Publishing ended with ${conclusion}"
+            exit 1
+          fi
+
+      - name: Report
+        if: ${{ !cancelled() }}
+        env:
+          PUBLISH_RUN: ${{ steps.publish.outputs.url }}
+        run: |
+          set -euo pipefail
+          node .github/banto-official/official.mjs plan "$RUNNER_TEMP/after.json"
+          jq -n --arg run "$PUBLISH_RUN" \
+            --slurpfile before "$RUNNER_TEMP/before.json" --slurpfile after "$RUNNER_TEMP/after.json" '
+            ($after[0].publish | map(.directory)) as $missing
+            | $after[0] + {
+                publish: ($before[0].publish | map(select(.directory | IN($missing[]) | not))),
+                missing: $after[0].publish,
+                run: $run
+              }' > "$RUNNER_TEMP/publish.json"
+          jq . "$RUNNER_TEMP/publish.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [[ "$(jq '.missing | length' "$RUNNER_TEMP/publish.json")" != 0 ]]; then
+            echo "::error::Still missing from a market: $(jq -r '.missing | map(.directory) | join(", ")' "$RUNNER_TEMP/publish.json")"
+            exit 1
+          fi
+          if [[ "$(jq '.unreachable | length' "$RUNNER_TEMP/publish.json")" != 0 ]]; then
+            echo "::error::Could not read a market: $(jq -r '.unreachable | join(", ")' "$RUNNER_TEMP/publish.json")"
+            exit 1
+          fi
+
+      - name: Store the publish report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: banto-official-publish
+          path: ${{ runner.temp }}/publish.json
+          if-no-files-found: ignore
+          retention-days: 30

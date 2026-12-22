@@ -4,6 +4,39 @@ Instructions for any AI agent authoring plugins, reviewing pull requests, or
 acting as an automated reviewer (Codex, Greptile, Claude, etc.).
 本文件面向在本仓工作的一切 AI agent：写插件、审 PR、或作为自动 reviewer。
 
+## Banto market (this fork) / Banto 市场（本 fork）
+
+This fork publishes to the Banto market. Plugin directories are upstream's,
+except Banto's own `android-live`: change upstream's plugins upstream, not here,
+so the daily sync keeps merging cleanly.
+除 Banto 自己的 `android-live` 外，插件目录以上游为准，不在本 fork 修改。
+
+- Official plugins: `sync-official-plugins.yml` merges upstream `main` every day
+  (`.github/banto-official/upstream.mjs`) and publishes whatever a Banto market
+  lacks (`.github/banto-official/official.mjs`). `.github/workflows` is not
+  synced. To resolve a conflict by hand, `git merge --no-commit` upstream `main`,
+  keep our workflows (`git rm -rq --cached .github/workflows && git checkout HEAD -- .github/workflows`,
+  then delete the ones upstream added), and set the merged commit in
+  `.github/banto-official/upstream.json`.
+- `.github/banto-official/policy.json`: plugins Banto never publishes, the Cindy
+  addresses each plugin may use, and the plugins installed by default. A plugin
+  that newly uses a Cindy service is held until someone checks that no
+  credentials reach Cindy's servers and records what they checked under
+  `reviewed`, or blocks the plugin.
+- `community-plugins.json`: open-source community plugins pinned to reviewed
+  commits of their authors' repositories, packaged by
+  `.github/banto-community/community.mjs`. After reviewing an upstream change:
+  `node .github/banto-community/community.mjs pin <id> <commit>`.
+- `skills.json`: open-source agent skills for the Banto skill market (repository,
+  path, commit, version, license, one to three categories, author), packaged by
+  `.github/banto-skills/skills.mjs` and published by `publish-banto-plugins.yml`.
+  Add only skills whose own or repository license is on the allowed list. After
+  reviewing an upstream change: `node .github/banto-skills/skills.mjs pin <slug> <commit>`
+  (bumps the patch version).
+- Tests: `node --test .github/banto-official/official.test.mjs .github/banto-community/community.test.mjs .github/banto-skills/skills.test.mjs`.
+  The weekly `check-banto-community-plugins.yml` fails when a community plugin or
+  a skill has upstream changes to review.
+
 ## Repository nature / 仓库性质
 
 Source of Cindy's official plugins (Ghosts). CN submission remains removed;
@@ -153,19 +186,3 @@ Full definitions live in `.greptile/config.json`:
   ([中文](./docs/taptap-maker-maintenance.zh-CN.md)) before upgrading vendor.
 - `cindy-simulator`: use iPhone as the reference for equivalent Android
   interactions and gestures.
-
-## Banto market (this fork) / Banto 市场（本 fork）
-
-- `community-plugins.json`: open-source community plugins pinned to reviewed
-  commits of their authors' repositories, packaged by
-  `.github/banto-community/community.mjs`. After reviewing an upstream change:
-  `node .github/banto-community/community.mjs pin <id> <commit>`.
-- `skills.json`: open-source agent skills for the Banto skill market (repository,
-  path, commit, version, license, one to three categories, author), packaged by
-  `.github/banto-skills/skills.mjs` and published by `publish-banto-plugins.yml`.
-  Add only skills whose own or repository license is on the allowed list. After
-  reviewing an upstream change: `node .github/banto-skills/skills.mjs pin <slug> <commit>`
-  (bumps the patch version).
-- Tests: `node --test .github/banto-community/community.test.mjs .github/banto-skills/skills.test.mjs`.
-  The weekly `check-banto-community-plugins.yml` fails when either list has
-  upstream changes to review.

@@ -1,0 +1,65 @@
+{
+  "defaultInstalls": [
+    "163-mail",
+    "cindy-art",
+    "cindy-github",
+    "cindy-gitlab",
+    "cindy-mermaid",
+    "cindy-notion",
+    "cindy-web-search",
+    "google-calendar",
+    "google-drive",
+    "google-gmail",
+    "google-sheets",
+    "icloud-mail",
+    "qq-mail"
+  ],
+  "blocked": {
+    "agy-acp": "Withdrawn upstream; its source stays for reference.",
+    "dingtalk": "Sign-in, token refresh and the person's own AppSecret go through Cindy's service (feishu-hook.cindy.app).",
+    "feishu": "Sign-in, token refresh and the person's own App Secret go through Cindy's service (feishu-hook.cindy.app).",
+    "herdr": "Withdrawn upstream; its source stays for reference.",
+    "slack": "Signs in through Cindy's OAuth broker, which holds the client secret and sees the tokens."
+  },
+  "links": [
+    "cindy.app",
+    "cindy.app/",
+    "cindy.app/#download",
+    "cindy.app/download/",
+    "cindy.cn",
+    "cindy.cn/",
+    "cindy.cn/#download",
+    "cindy.cn/download/"
+  ],
+  "reviewed": {
+    "wecom": {
+      "note": "Asks which shared bot an organization has, with the organization's id only; bot credentials go to WeCom directly. It runs in Node and shares the host list between modules, so the shipped code is pinned: check every change to it.",
+      "mentions": {
+        "PLUGIN-NOTICE.txt": [
+          "feishu-hook-dev.cindy.com.cn",
+          "feishu-hook.cindy.app"
+        ],
+        "dist/plugin.js": [
+          "feishu-hook-dev.cindy.com.cn",
+          "feishu-hook.cindy.app",
+          "feishu-hook.cindy.app/wecom/plugin/discover"
+        ],
+        "ghost.json": [
+          "feishu-hook-dev.cindy.com.cn",
+          "feishu-hook.cindy.app",
+          "host feishu-hook-dev.cindy.com.cn",
+          "host feishu-hook.cindy.app"
+        ],
+        "modules/org.js": [
+          "feishu-hook-dev.cindy.com.cn",
+          "feishu-hook.cindy.app",
+          "feishu-hook.cindy.app/wecom/plugin/discover"
+        ]
+      },
+      "unchanged": {
+        "dist/plugin.js": "44c3e87eec6847c8124f1a59cffed79aa90639a5",
+        "modules/org.js": "f7ecb949cfd0cf65206ce89cdd5946cb346659c6"
+      }
+    }
+  }
+}

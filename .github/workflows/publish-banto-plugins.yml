@@ -2,9 +2,11 @@ name: Publish Banto Plugins
 
 # Publishes the official plugins to the Banto plugin market (banto-server, cn and
 # global). Packages are built exactly as the upstream publish workflow builds them
-# (.github/scripts/package-plugin.sh), then .github/banto-brand/brand.mjs turns
-# the user-visible Cindy brand into Banto. provisioning.json is uploaded on every
-# run, so default installs follow main even when no plugin changed.
+# (.github/scripts/package-plugin.sh), given Banto's version, and then
+# .github/banto-brand/brand.mjs turns the user-visible Cindy brand into Banto.
+# .github/banto-official/official.mjs chooses them: every run publishes the
+# versions either market lacks, except plugins policy.json blocks or holds. The
+# list of default installs, also Banto's own, is uploaded on every run.
 #
 # Community plugins listed in community-plugins.json are packaged from their
 # authors' repositories at the pinned commit (.github/banto-community/community.mjs),
@@ -28,14 +30,26 @@ name: Publish Banto Plugins
 # them to /api/companion-publish/releases, companions before teams.
 #
 # Requires the repository secret BANTO_PLUGIN_PUBLISH_TOKEN (the server's
-# BANTO_PLUGIN_PUBLISH_TOKEN). Run it manually to publish every plugin; versions
-# the server already has are reported and skipped.
+# BANTO_PLUGIN_PUBLISH_TOKEN). Run it manually to publish everything; versions
+# the server already has are reported and skipped. sync-official-plugins.yml runs
+# it with official_only after merging upstream.
+
+run-name: ${{ inputs.request && format('Publish Banto Plugins ({0})', inputs.request) || '' }}
 
 on:
   push:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      official_only:
+        description: Leave community plugins, skills and companions out
+        type: boolean
+        default: false
+      request:
+        description: Shown in the run's name, so that whoever started it finds it
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -53,10 +67,10 @@ jobs:
     if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     outputs:
-      plugins: ${{ steps.changes.outputs.result }}
-      community: ${{ steps.community.outputs.result }}
-      skills: ${{ steps.skills.outputs.result }}
-      companions: ${{ steps.companions.outputs.result }}
+      plugins: ${{ steps.official.outputs.plugins }}
+      community: ${{ steps.community.outputs.result || '[]' }}
+      skills: ${{ steps.skills.outputs.result || '[]' }}
+      companions: ${{ steps.companions.outputs.result || '{"companions":[],"teams":[]}' }}
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -76,6 +90,7 @@ jobs:
           node --test .github/banto-brand/brand.test.mjs .github/banto-brand/browser/browser.test.mjs
 
       - name: Validate community plugins
+        if: ${{ !inputs.official_only }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -84,6 +99,7 @@ jobs:
           node .github/banto-community/community.mjs verify-sources
 
       - name: Validate skills
+        if: ${{ !inputs.official_only }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -92,83 +108,19 @@ jobs:
           node .github/banto-skills/skills.mjs verify-sources
 
       - name: Validate companions
+        if: ${{ !inputs.official_only }}
         run: |
           node --test .github/banto-companions/companions.test.mjs
           node .github/banto-companions/companions.mjs validate
 
       - name: Build plugin list
-        id: changes
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          BEFORE_SHA: ${{ github.event.before }}
-          AFTER_SHA: ${{ github.sha }}
-        with:
-          script: |
-            const { execFileSync } = require('node:child_process');
-            const path = require('node:path');
-
-            const git = (args) => execFileSync('git', args, { encoding: 'buffer' });
-            const lines = (value) => value.toString('utf8').split('\0').filter(Boolean);
-
-            const after = process.env.AFTER_SHA ?? '';
-            if (!/^[0-9a-f]{40}$/i.test(after)) throw new Error('GitHub event is missing a valid target SHA');
-
-            const pluginRoots = lines(git(['ls-tree', '-r', '--name-only', '-z', after]))
-              .filter((file) => path.posix.basename(file) === 'ghost.json')
-              .map((file) => path.posix.dirname(file))
-              // Withdrawn plugin ids kept as source only, as upstream.
-              .filter((directory) => directory !== '.' && directory !== 'agy-acp' && directory !== 'herdr')
-              .sort((left, right) => right.length - left.length || left.localeCompare(right));
-
-            const result = (roots, label) => {
-              const plugins = [...roots].sort((left, right) => left.localeCompare(right)).map((directory) => ({ directory }));
-              core.info(plugins.length === 0 ? `No ${label} plugins` : `${label}: ${plugins.map(({ directory }) => directory).join(', ')}`);
-              return plugins;
-            };
-
-            if (process.env.EVENT_NAME === 'workflow_dispatch') return result(pluginRoots, 'Publishing all');
-
-            let before = process.env.BEFORE_SHA ?? '';
-            if (!/^[0-9a-f]{40}$/i.test(before)) throw new Error('GitHub push event is missing a valid before SHA');
-            const emptyTree = () => execFileSync('git', ['hash-object', '-t', 'tree', '/dev/null'], { encoding: 'utf8' }).trim();
-            const hasCommit = (sha) => {
-              try {
-                git(['cat-file', '-e', `${sha}^{commit}`]);
-                return true;
-              } catch {
-                return false;
-              }
-            };
-            if (/^0{40}$/.test(before)) {
-              before = emptyTree();
-            } else if (!hasCommit(before)) {
-              try {
-                git(['fetch', '--no-tags', '--depth=1', 'origin', before]);
-              } catch {
-                core.warning(`Could not fetch before SHA ${before}`);
-              }
-              if (!hasCommit(before)) {
-                core.warning('Before SHA is unavailable; publishing all current plugins');
-                before = emptyTree();
-              }
-            }
-
-            const changedFiles = lines(git(['diff', '--name-only', '--no-renames', '--diff-filter=AMD', '-z', before, after, '--']));
-            const sharedPackageFiles = new Set(['LICENSE', 'NOTICE', 'TRADEMARKS.md', 'TRADEMARKS.zh-CN.md', '.github/banto-brand/brand.mjs']);
-            const changedRoots = new Set();
-            if (changedFiles.some((file) => sharedPackageFiles.has(file))) {
-              for (const root of pluginRoots) changedRoots.add(root);
-            }
-            for (const file of changedFiles) {
-              const root = pluginRoots.find((directory) => file === directory || file.startsWith(`${directory}/`));
-              if (root) changedRoots.add(root);
-              // Banto's own browser extension identity, text and icons.
-              if (file.startsWith('.github/banto-brand/browser/') && pluginRoots.includes('my-browser')) changedRoots.add('my-browser');
-            }
-            return result(changedRoots, 'Changed');
+        id: official
+        run: |
+          node --test .github/banto-official/official.test.mjs
+          node .github/banto-official/official.mjs plan "$RUNNER_TEMP/plan.json"
 
       - name: Build community plugin list
+        if: ${{ !inputs.official_only }}
         id: community
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
@@ -208,6 +160,7 @@ jobs:
             return entries(ids);
 
       - name: Build skill list
+        if: ${{ !inputs.official_only }}
         id: skills
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
@@ -262,6 +215,7 @@ jobs:
             return entries(slugs);
 
       - name: Build companion list
+        if: ${{ !inputs.official_only }}
         id: companions
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -308,6 +262,7 @@ jobs:
           : > "$out/failed.txt"
           while IFS= read -r directory; do
             if .github/scripts/package-plugin.sh "$directory" "$out/packages/$directory.cindy" \
+              && node .github/banto-official/official.mjs stamp "$directory" "$out/packages/$directory.cindy" \
               && node .github/banto-brand/brand.mjs "$out/packages/$directory.cindy"; then
               echo "Packaged $directory"
             else
@@ -316,7 +271,7 @@ jobs:
               echo "::error::Packaging $directory failed"
             fi
           done < <(jq -r '.[].directory' <<<"$PLUGINS")
-          cp provisioning.json "$out/provisioning.json"
+          node .github/banto-official/official.mjs provisioning "$out/provisioning.json"
           printf '%s' "$GITHUB_SHA" > "$out/commit.txt"
           (cd "$out" && find packages provisioning.json -type f -print0 | sort -z | xargs -0 sha256sum > ../banto-plugins.sha256)
 
@@ -555,8 +510,8 @@ jobs:
           }
           for server in $BANTO_PLUGIN_SERVERS; do
             echo "::group::${server}"
-            # provisioning.json goes first: a new plugin it does not list yet would be installed for everyone,
-            # and the desktop does not take default installs back.
+            # provisioning.json goes first, so that no plugin is listed before the market knows who gets it
+            # installed: the desktop does not take default installs back.
             status="$(send --request PUT \
               --header 'Content-Type: application/json' \
               --data-binary @provisioning.json \
