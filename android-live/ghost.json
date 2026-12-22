@@ -1,0 +1,419 @@
+{
+  "schemaVersion": 3,
+  "minCindyVersion": "0.1.116",
+  "id": "android-live",
+  "name": "Android Live",
+  "author": "tianzecn",
+  "version": "2.3.0",
+  "command": "android-live",
+  "icon": "assets/icon.png",
+  "description": "See and control real Android phones in the task sidebar at 60 fps: touch, typing, clipboard, sound, recording, file transfer, several phones at once, USB or Wi-Fi. The agent can also work on a separate background screen. Requires adb (Android Platform-Tools).",
+  "whenToUse": "Show or control a real Android phone in the sidebar; tap, swipe, type, launch apps, read on-screen elements, take screenshots, record the screen, send files or install APKs; work in a phone app on a background screen without disturbing the user; pair or connect a phone over Wi-Fi.",
+  "kind": "chip",
+  "entry": "main.js",
+  "preview": {
+    "hosts": [
+      "127.0.0.1"
+    ]
+  },
+  "taskView": {
+    "title": "Android phone",
+    "html": "task.html"
+  },
+  "tools": [
+    {
+      "name": "open_viewer",
+      "description": "Open the live 60 fps screen of an Android phone in the task sidebar. The user and the agent can both control the same phone there. Text copied on the phone is synced to the computer (macOS); in the sidebar, Cmd+C / Cmd+X copy from the phone and Cmd+V pastes the computer clipboard.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "serial": {
+            "type": "string",
+            "description": "Serial of the target device; omit to use the first connected one."
+          }
+        }
+      }
+    },
+    {
+      "name": "close_viewer",
+      "description": "Stop the live stream of the phone screen and free its resources.",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "list_devices",
+      "description": "List connected Android phones and emulators, one entry per phone: serial is the connection to use (USB while plugged in, otherwise Wi-Fi), connections lists all of them, with name, state and resolution. sims lists each SIM card's slot, carrier, phone number and ICCID; numberSource is sim (read from the card), manual (typed by the user) or empty (not available). Use the number to find the phone to work on.",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "tap",
+      "description": "Tap at pixel coordinates on the phone screen or the background screen; the center values from get_ui_elements can be passed directly. The tap is marked in green in the sidebar.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number",
+            "description": "X coordinate in pixels of that screen."
+          },
+          "y": {
+            "type": "number",
+            "description": "Y coordinate in pixels of that screen."
+          },
+          "serial": {
+            "type": "string",
+            "description": "Serial of the target device; omit to use the first connected one."
+          },
+          "display": {
+            "type": "string",
+            "enum": [
+              "main",
+              "background"
+            ],
+            "description": "Which screen: main = the phone's own screen, background = the agent's background screen. When omitted, the background screen while it is open, otherwise the phone screen."
+          }
+        },
+        "required": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "name": "swipe",
+      "description": "Swipe from (x1, y1) to (x2, y2) in pixel coordinates on the phone screen or the background screen. The path is shown in the sidebar.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "x1": {
+            "type": "number",
+            "description": "Start X in pixels."
+          },
+          "y1": {
+            "type": "number",
+            "description": "Start Y in pixels."
+          },
+          "x2": {
+            "type": "number",
+            "description": "End X in pixels."
+          },
+          "y2": {
+            "type": "number",
+            "description": "End Y in pixels."
+          },
+          "duration_ms": {
+            "type": "number",
+            "description": "Duration in milliseconds, 260 by default (60 to 2000)."
+          },
+          "serial": {
+            "type": "string",
+            "description": "Serial of the target device; omit to use the first connected one."
+          },
+          "display": {
+            "type": "string",
+            "enum": [
+              "main",
+              "background"
+            ],
+            "description": "Which screen: main = the phone's own screen, background = the agent's background screen. When omitted, the background screen while it is open, otherwise the phone screen."
+          }
+        },
+        "required": [
+          "x1",
+          "y1",
+          "x2",
+          "y2"
+        ]
+      }
+    },
+    {
+      "name": "press_key",
+      "description": "Press an Android system key such as Home, Back, recent apps, power, Enter, delete or volume.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "enum": [
+              "HOME",
+              "BACK",
+              "APP_SWITCH",
+              "POWER",
+              "WAKEUP",
+              "SLEEP",
+              "ENTER",
+              "DEL",
+              "VOLUME_UP",
+              "VOLUME_DOWN"
+            ],
+            "description": "The system key to press."
+          },
+          "serial": {
+            "type": "string",
+            "description": "Serial of the target device; omit to use the first connected one."
+          },
+          "display": {
+            "type": "string",
+            "enum": [
+              "main",
+              "background"
+            ],
+            "description": "Which screen: main = the phone's own screen, background = the agent's background screen. When omitted, the background screen while it is open, otherwise the phone screen."
+          }
+        },
+        "required": [
+          "key"
+        ]
+      }
+    },
+    {
+      "name": "input_text",
+      "description": "Type any text, including Chinese, symbols and emoji, into the focused input field on the phone. The text is pasted through the phone's clipboard, and a clipboard text already synced is put back afterwards.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "The text to type."
+          },
+          "serial": {
+            "type": "string",
+            "description": "Serial of the target device; omit to use the first connected one."
+          },
+          "display": {
+            "type": "string",
+            "enum": [
+              "main",
+              "background"
+            ],
+            "description": "Which screen: main = the phone's own screen, background = the agent's background screen. When omitted, the background screen while it is open, otherwise the phone screen."
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "launch_app",
+      "description": "Start an installed app by its package name. While the background screen is used, the app opens there and not on the phone screen.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "package_name": {
+            "type": "string",
+            "description": "Package name of the app, e.g. com.android.settings."
+          },
+          "serial": {
+            "type": "string",
+            "description": "Serial of the target device; omit to use the first connected one."
+          },
+          "display": {
+            "type": "string",
+            "enum": [
+              "main",
+              "background"
+            ],
+            "description": "Which screen: main = the phone's own screen, background = the agent's background screen. When omitted, the background screen while it is open, otherwise the phone screen."
+          }
+        },
+        "required": [
+          "package_name"
+        ]
+      }
+    },
+    {
+      "name": "screenshot",
+      "description": "Take a snapshot of the phone screen or the background screen, with the app in the foreground, for the agent to look at. To find buttons or text, prefer get_ui_elements.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "serial": {
+            "type": "string",
+            "description": "Serial of the target device; omit to use the first connected one."
+          },
+          "display": {
+            "type": "string",
+            "enum": [
+              "main",
+              "background"
+            ],
+            "description": "Which screen: main = the phone's own screen, background = the agent's background screen. When omitted, the background screen while it is open, otherwise the phone screen."
+          }
+        }
+      }
+    },
+    {
+      "name": "get_ui_elements",
+      "description": "Read the buttons, text and input fields visible on the screen (accessibility tree), with their text, description, id, actions, state and coordinates (bounds and center). Pass center directly to tap. More accurate and faster than guessing coordinates from a screenshot. Requires Android 11 or later.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "display": {
+            "type": "string",
+            "enum": [
+              "main",
+              "background"
+            ],
+            "description": "Which screen: main = the phone's own screen, background = the agent's background screen. When omitted, the background screen while it is open, otherwise the phone screen."
+          },
+          "serial": {
+            "type": "string",
+            "description": "Serial of the target device; omit to use the first connected one."
+          }
+        }
+      }
+    },
+    {
+      "name": "open_background",
+      "description": "Open a separate, invisible background screen on the phone for the agent, optionally with an app, so the user can keep using the phone undisturbed. The sidebar switches to it, and taps, swipes, typing, screenshots and element reads use it by default. Some apps, such as banking apps, may refuse to run there. Requires Android 10 or later.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "package_name": {
+            "type": "string",
+            "description": "Package name of an app to open on the background screen (optional)."
+          },
+          "serial": {
+            "type": "string",
+            "description": "Serial of the target device; omit to use the first connected one."
+          }
+        }
+      }
+    },
+    {
+      "name": "close_background",
+      "description": "Close the background screen and the apps on it; later actions go back to the phone screen.",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "set_screen_power",
+      "description": "Turn the phone's physical screen off or on. While it is off, the sidebar still shows and controls the phone, and the phone is not locked. The screen comes back on when the stream ends or the power key is pressed.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean",
+            "description": "true turns the screen on, false turns it off."
+          },
+          "serial": {
+            "type": "string",
+            "description": "Serial of the target device; omit to use the first connected one."
+          }
+        },
+        "required": [
+          "on"
+        ]
+      }
+    },
+    {
+      "name": "wifi",
+      "description": "Manage wireless connections; the phone and the computer must be on the same Wi-Fi. connect: with no address, prepares a USB phone for Wi-Fi (adb tcpip 5555; the stream stops for a few seconds; Wi-Fi takes over once the cable is unplugged); with address, connects to IP:port; with address and pairing_code, pairs through the phone's “Pair device with pairing code” screen (Android 11 or later). disconnect: drops the Wi-Fi connections of the phone at address. show_pairing: shows a pairing QR code in the sidebar for the user to scan under “Pair device with QR code” (Android 11 or later).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "connect",
+              "disconnect",
+              "show_pairing"
+            ],
+            "description": "What to do."
+          },
+          "serial": {
+            "type": "string",
+            "description": "connect: serial of the USB phone to prepare for Wi-Fi (optional)."
+          },
+          "address": {
+            "type": "string",
+            "description": "connect: IP:port of the phone, e.g. 192.168.1.20:5555, or the address on its pairing screen. disconnect: the Wi-Fi serial from list_devices."
+          },
+          "pairing_code": {
+            "type": "string",
+            "description": "connect: the code on the phone's pairing screen; needs address."
+          }
+        },
+        "required": [
+          "action"
+        ]
+      }
+    },
+    {
+      "name": "record_screen",
+      "description": "Record the phone screen or the background screen to an MP4 without re-encoding. start begins recording, with the phone's sound if it is on in the sidebar. stop saves the file to the desktop and returns its path and length in seconds. Recording also ends and is saved when the screen rotates or the stream stops.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "start",
+              "stop"
+            ],
+            "description": "start begins recording; stop finishes it and saves the file."
+          },
+          "serial": {
+            "type": "string",
+            "description": "Serial of the target device; omit to use the first connected one."
+          },
+          "display": {
+            "type": "string",
+            "enum": [
+              "main",
+              "background"
+            ],
+            "description": "Which screen: main = the phone's own screen, background = the agent's background screen. When omitted, the background screen while it is open, otherwise the phone screen."
+          }
+        },
+        "required": [
+          "action"
+        ]
+      }
+    },
+    {
+      "name": "push_file",
+      "description": "Send a file from the computer to the phone. An APK is installed (the user may need to allow it on the phone); any other file goes to the phone's Download folder without overwriting. One call waits at most 2 minutes; for very large files, ask the user to drag them into the sidebar.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Full path of the file on the computer."
+          },
+          "serial": {
+            "type": "string",
+            "description": "Serial of the target device; omit to use the first connected one."
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    }
+  ],
+  "node": {
+    "entry": "node/worker.cjs",
+    "protocol": "json-rpc-stdio",
+    "lifecycle": "on-demand",
+    "idleTimeoutSeconds": 3600
+  },
+  "locales": {
+    "en": "locales/en.json",
+    "zh-CN": "locales/zh-CN.json",
+    "ja": "locales/ja.json",
+    "ko": "locales/ko.json"
+  },
+  "readme": {
+    "en": "README.md",
+    "zh-CN": "README.zh-CN.md"
+  },
+  "releaseNotes": "首次在市场上架：在任务侧边栏以 60fps 实时查看和操作安卓真机，支持触控、打字、剪贴板、声音、录屏、传文件、多台手机同时看，USB 和 Wi-Fi 都能用；Agent 可以在独立的后台画面里操作 App，不打扰你用手机。界面支持简体中文、繁体中文、英文、日文和韩文。"
+}

@@ -1,0 +1,58 @@
+{
+  "name": "Android Live 安卓真机",
+  "description": "在任务侧边栏以 60fps 实时查看和操作安卓真机：触控、打字、剪贴板、声音、录屏、传文件、多台手机同时看，支持 USB 和 Wi-Fi。Agent 也可以在独立的后台画面里操作，不打扰你用手机。需要先安装 adb（Android Platform-Tools）。",
+  "whenToUse": "在侧边栏显示或操作安卓真机；点击、滑动、输入文字、启动 App、读取画面上的按钮和文字、截图、录屏、传文件或安装 APK；在不打扰用户的后台画面里操作手机 App；用 Wi-Fi 配对或连接安卓手机。",
+  "taskView": {
+    "title": "安卓真机"
+  },
+  "tools": {
+    "open_viewer": {
+      "description": "在任务侧边栏打开安卓真机的 60fps 实时画面，用户和 Agent 都可以操作同一台手机。手机上复制的文字会自动同步到电脑（macOS）；在侧边栏可以用 Cmd+C / Cmd+X 复制手机选中的内容，用 Cmd+V 把电脑剪贴板贴到手机。"
+    },
+    "close_viewer": {
+      "description": "停止安卓真机的实时串流，释放后台资源。"
+    },
+    "list_devices": {
+      "description": "列出已连接的安卓手机和模拟器，每台手机只列一次：serial 是当前要用的连接（插着 USB 走 USB，否则走 Wi-Fi），connections 列出所有连接，另附名称、状态和分辨率。sims 列出每张 SIM 卡的卡槽、运营商、电话号码和 ICCID；numberSource 为 sim（从卡上读到）、manual（用户自己填的）或空（读不到）。可以用号码找到要操作的手机。"
+    },
+    "tap": {
+      "description": "在手机画面或后台画面的像素坐标处点击，可以直接传 get_ui_elements 返回的 center。侧边栏会用绿色标出点击位置。"
+    },
+    "swipe": {
+      "description": "在手机画面或后台画面上从 (x1, y1) 滑动到 (x2, y2)，使用像素坐标。侧边栏会显示滑动轨迹。"
+    },
+    "press_key": {
+      "description": "按下安卓系统按键，例如主页、返回、多任务、电源、回车、删除、音量。"
+    },
+    "input_text": {
+      "description": "在手机当前获得焦点的输入框输入任意文字，支持中文、符号和 Emoji。文字通过手机剪贴板粘贴；如果手机原来的剪贴板内容已经同步过，输入后会自动还原。"
+    },
+    "launch_app": {
+      "description": "按 package name 启动已安装的 App。使用后台画面时，App 会开在后台画面，不会出现在手机屏幕上。"
+    },
+    "screenshot": {
+      "description": "截取手机屏幕或后台画面，附上前台 App 信息，供 Agent 查看。要找按钮或文字的位置时，优先用 get_ui_elements。"
+    },
+    "get_ui_elements": {
+      "description": "读取画面上当前可见的按钮、文字、输入框等元素（无障碍树），返回文字、说明、id、可做的动作、状态和坐标 bounds / center。center 可以直接传给 tap，比看截图猜坐标更准更快。需要 Android 11 以上。"
+    },
+    "open_background": {
+      "description": "在手机上另开一个看不见的后台画面给 Agent 操作，可以同时打开指定 App，用户照常使用手机，互不干扰。侧边栏会切到后台画面，之后的点击、滑动、输入、截图、读取元素默认都作用在后台画面。部分 App（例如银行类）可能拒绝在后台画面显示。需要 Android 10 以上。"
+    },
+    "close_background": {
+      "description": "关闭后台画面和里面的 App，之后的操作回到手机屏幕。"
+    },
+    "set_screen_power": {
+      "description": "关闭或打开手机的实体屏幕。关闭后侧边栏照样能看、能操作，手机不会锁屏；串流结束或按手机电源键时屏幕会自动亮回来。"
+    },
+    "wifi": {
+      "description": "管理无线连接，手机和电脑须在同一个 Wi-Fi。connect：不给 address 时，为 USB 连着的手机准备 Wi-Fi（adb tcpip 5555，串流会中断几秒，拔线后自动改走 Wi-Fi）；给 address 时，直接连接 IP:端口；同时给 address 和 pairing_code 时，用手机“使用配对码配对设备”画面上的信息配对后连接（Android 11 以上）。disconnect：断开 address 对应手机的 Wi-Fi 连接。show_pairing：在侧边栏显示配对二维码，让用户用手机“使用二维码配对设备”扫描（Android 11 以上）。"
+    },
+    "record_screen": {
+      "description": "把手机屏幕或后台画面录成 MP4，不重新压缩。start 开始录屏，如果侧边栏开着手机声音，会一起录进去；stop 结束并把文件存到桌面，返回路径和时长（秒）。画面旋转或串流中断时会自动结束并保存。"
+    },
+    "push_file": {
+      "description": "把电脑上的文件传到手机：APK 会直接安装（手机可能要用户点允许），其他文件放进手机的 Download 文件夹，同名时自动改名不覆盖。单次调用最多等 2 分钟，超大文件建议请用户直接拖进侧边栏。"
+    }
+  }
+}

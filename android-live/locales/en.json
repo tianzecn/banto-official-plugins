@@ -1,0 +1,58 @@
+{
+  "name": "Android Live",
+  "description": "See and control real Android phones in the task sidebar at 60 fps: touch, typing, clipboard, sound, recording, file transfer, several phones at once, USB or Wi-Fi. The agent can also work on a separate background screen. Requires adb (Android Platform-Tools).",
+  "whenToUse": "Show or control a real Android phone in the sidebar; tap, swipe, type, launch apps, read on-screen elements, take screenshots, record the screen, send files or install APKs; work in a phone app on a background screen without disturbing the user; pair or connect a phone over Wi-Fi.",
+  "taskView": {
+    "title": "Android phone"
+  },
+  "tools": {
+    "open_viewer": {
+      "description": "Open the live 60 fps screen of an Android phone in the task sidebar. The user and the agent can both control the same phone there. Text copied on the phone is synced to the computer (macOS); in the sidebar, Cmd+C / Cmd+X copy from the phone and Cmd+V pastes the computer clipboard."
+    },
+    "close_viewer": {
+      "description": "Stop the live stream of the phone screen and free its resources."
+    },
+    "list_devices": {
+      "description": "List connected Android phones and emulators, one entry per phone: serial is the connection to use (USB while plugged in, otherwise Wi-Fi), connections lists all of them, with name, state and resolution. sims lists each SIM card's slot, carrier, phone number and ICCID; numberSource is sim (read from the card), manual (typed by the user) or empty (not available). Use the number to find the phone to work on."
+    },
+    "tap": {
+      "description": "Tap at pixel coordinates on the phone screen or the background screen; the center values from get_ui_elements can be passed directly. The tap is marked in green in the sidebar."
+    },
+    "swipe": {
+      "description": "Swipe from (x1, y1) to (x2, y2) in pixel coordinates on the phone screen or the background screen. The path is shown in the sidebar."
+    },
+    "press_key": {
+      "description": "Press an Android system key such as Home, Back, recent apps, power, Enter, delete or volume."
+    },
+    "input_text": {
+      "description": "Type any text, including Chinese, symbols and emoji, into the focused input field on the phone. The text is pasted through the phone's clipboard, and a clipboard text already synced is put back afterwards."
+    },
+    "launch_app": {
+      "description": "Start an installed app by its package name. While the background screen is used, the app opens there and not on the phone screen."
+    },
+    "screenshot": {
+      "description": "Take a snapshot of the phone screen or the background screen, with the app in the foreground, for the agent to look at. To find buttons or text, prefer get_ui_elements."
+    },
+    "get_ui_elements": {
+      "description": "Read the buttons, text and input fields visible on the screen (accessibility tree), with their text, description, id, actions, state and coordinates (bounds and center). Pass center directly to tap. More accurate and faster than guessing coordinates from a screenshot. Requires Android 11 or later."
+    },
+    "open_background": {
+      "description": "Open a separate, invisible background screen on the phone for the agent, optionally with an app, so the user can keep using the phone undisturbed. The sidebar switches to it, and taps, swipes, typing, screenshots and element reads use it by default. Some apps, such as banking apps, may refuse to run there. Requires Android 10 or later."
+    },
+    "close_background": {
+      "description": "Close the background screen and the apps on it; later actions go back to the phone screen."
+    },
+    "set_screen_power": {
+      "description": "Turn the phone's physical screen off or on. While it is off, the sidebar still shows and controls the phone, and the phone is not locked. The screen comes back on when the stream ends or the power key is pressed."
+    },
+    "wifi": {
+      "description": "Manage wireless connections; the phone and the computer must be on the same Wi-Fi. connect: with no address, prepares a USB phone for Wi-Fi (adb tcpip 5555; the stream stops for a few seconds; Wi-Fi takes over once the cable is unplugged); with address, connects to IP:port; with address and pairing_code, pairs through the phone's “Pair device with pairing code” screen (Android 11 or later). disconnect: drops the Wi-Fi connections of the phone at address. show_pairing: shows a pairing QR code in the sidebar for the user to scan under “Pair device with QR code” (Android 11 or later)."
+    },
+    "record_screen": {
+      "description": "Record the phone screen or the background screen to an MP4 without re-encoding. start begins recording, with the phone's sound if it is on in the sidebar. stop saves the file to the desktop and returns its path and length in seconds. Recording also ends and is saved when the screen rotates or the stream stops."
+    },
+    "push_file": {
+      "description": "Send a file from the computer to the phone. An APK is installed (the user may need to allow it on the phone); any other file goes to the phone's Download folder without overwriting. One call waits at most 2 minutes; for very large files, ask the user to drag them into the sidebar."
+    }
+  }
+}

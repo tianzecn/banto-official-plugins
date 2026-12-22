@@ -69,6 +69,7 @@ permission gate.
 | <img src="./yahoo-mail/assets/icon.png" width="22" alt=""> | Yahoo Mail | [`yahoo-mail`](./yahoo-mail) | Cindy stores the app password securely; manage and send Yahoo Mail via IMAP/SMTP on demand |
 | <img src="./taptap-maker/assets/icon.png" width="22" alt=""> | TapTap Maker | [`taptap-maker`](./taptap-maker) | Account connection, project sync, builds, and official news tools |
 | <img src="./cindy-simulator/assets/icon.png" width="22" alt=""> | Device Simulator | [`cindy-simulator`](./cindy-simulator) | Cindy's official Device Simulator (built on open-source Baguette) with a private device set and live sidebar control; replaces the retired embedded simulator; marketplace install |
+| <img src="./android-live/assets/icon.png" width="22" alt=""> | Android Live | [`android-live`](./android-live) | Real Android phones live in the task sidebar at 60 fps over USB or Wi-Fi: touch, typing, recording, files, several phones at once, and a separate background screen for the agent; needs adb; opt-in |
 | <img src="./ios-simulator/assets/icon.png" width="22" alt=""> | iOS Simulator | [`ios-simulator`](./ios-simulator) | Host-owned embedded workflow; Host-authorized fallback hands off the exact task and device to a named external workflow; staged rollout |
 | <img src="./x-manager/assets/icon.png" width="22" alt=""> | X Manager | [`x-manager`](./x-manager) | Search X (Twitter) and post to it — xAI x_search with Grok-subscription / API-key fallback, posting via the official X API v2; currently in a targeted rollout |
 | <img src="./ntfy/assets/icon.png" width="22" alt=""> | ntfy | [`ntfy`](./ntfy) | Push notifications to your phone or desktop through your own ntfy server; the access token is stored by Cindy and sent only to that server; opt-in |
@@ -508,6 +509,7 @@ attributed in the corresponding plugin directories:
 - `163-mail/THIRD-PARTY-LICENSES.txt` — same, for the 163 Mail plugin
 - `icloud-mail/THIRD-PARTY-LICENSES.txt` — same, for the iCloud Mail plugin
 - `yahoo-mail/THIRD-PARTY-LICENSES.txt` — same, for the Yahoo Mail plugin
+- `android-live/THIRD-PARTY-LICENSES.txt` — bundled scrcpy-server (Apache-2.0) and mediabunny (MPL-2.0)
 - `taptap-maker/vendor/taptap-maker/LICENSE` — vendored `@taptap/maker` (MIT)
 
 Apache-2.0 grants no trademark rights. These plugins are unofficial integrations

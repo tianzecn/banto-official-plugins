@@ -124,6 +124,9 @@
       },
       "tier": "builtin"
     },
+    "android-live": {
+      "audience": { "emails": [] }
+    },
     "ntfy": {
       "audience": { "emails": [] }
     },

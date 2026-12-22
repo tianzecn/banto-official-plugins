@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Android 真機</title>
+  <link rel="stylesheet" href="/task.css" />
+</head>
+<body>
+  <main id="loading" class="loading">
+    <div id="loadingTitle" class="loading-title">正在啟動 60fps 硬體串流…</div>
+    <div id="loadingSub" class="loading-sub">正在連接本機 scrcpy 引擎</div>
+    <button id="retryBtn" class="retry-btn hidden" type="button">重新連接</button>
+  </main>
+  <iframe id="screen" class="task-screen hidden" title="Android 真機" allow="clipboard-read; clipboard-write"></iframe>
+  <script src="/i18n.js"></script>
+  <script src="/task.js"></script>
+</body>
+</html>

@@ -11,6 +11,7 @@
 qq-mail/node/worker.cjs -text
 icloud-mail/node/worker.cjs -text
 taptap-maker/vendor/taptap-maker/dist/maker.js -text
+android-live/node/vendor/mediabunny.cjs -text
 
 # Binary assets
 *.png binary
@@ -21,9 +22,12 @@ taptap-maker/vendor/taptap-maker/dist/maker.js -text
 *.ico binary
 *.woff binary
 *.woff2 binary
+*.dex binary
+android-live/bin/scrcpy-server binary
 
 # Vendored npm output is kept byte-for-byte. Its generated bundle contains
 # whitespace inside template literals, and its workflow guide documents a
 # seven-character Git conflict example.
 taptap-maker/vendor/taptap-maker/dist/maker.js -whitespace
+android-live/node/vendor/mediabunny.cjs -whitespace
 taptap-maker/vendor/taptap-maker/skills/taptap-maker-local/SKILL.md conflict-marker-size=100

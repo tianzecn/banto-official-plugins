@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Android Live 60fps</title>
+  <link rel="stylesheet" href="/viewer.css" />
+</head>
+<body>
+  <div class="root">
+    <div class="topbar">
+      <span id="liveDot" class="dot"></span>
+      <select id="deviceSelect" class="device-select" title="選擇 Android 裝置">
+        <option value="">正在連線…</option>
+      </select>
+      <input id="renameInput" class="device-select rename-input hidden" type="text" maxlength="40" aria-label="手機名稱" />
+      <button id="renameBtn" class="icon-btn icon-only" type="button" title="重新命名這支手機" aria-label="重新命名這支手機"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+      <button id="simBtn" class="icon-btn icon-only" type="button" title="SIM 卡與電話號碼" aria-label="SIM 卡與電話號碼"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M8 3h6.5L19 7.5V20a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><rect x="10" y="12" width="6" height="5.5" rx="1"/></svg></button>
+      <span id="gridTitle" class="grid-title hidden">多機畫面</span>
+      <button id="recBadge" class="rec-badge hidden" type="button" title="停止錄影並存到桌面">● 錄影 00:00</button>
+      <span id="fpsBadge" class="pill">H.264 連線中</span>
+      <button id="gridBtn" class="icon-btn icon-only hidden" type="button" title="同時看多支手機" aria-label="同時看多支手機" aria-pressed="false"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></button>
+      <button id="rotateBtn" class="icon-btn icon-only" type="button" title="旋轉畫面" aria-label="旋轉畫面"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="8" y="8" width="8" height="12.5" rx="1.5"/><path d="M4 11a8 8 0 0 1 8-7h5"/><path d="m14.5 1.5 2.5 2.5-2.5 2.5"/></svg></button>
+      <button id="resetBtn" class="icon-btn icon-only" type="button" title="刷新畫面" aria-label="刷新畫面"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 5v6h-6"/></svg></button>
+    </div>
+
+    <div id="viewBar" class="view-bar hidden">
+      <div class="segmented" role="tablist" aria-label="顯示哪個畫面">
+        <button type="button" role="tab" data-view="main" title="手機實際顯示的畫面">手機螢幕</button>
+        <button type="button" role="tab" data-view="background" title="Agent 在背景另開的畫面，不影響手機螢幕">背景畫面</button>
+      </div>
+      <button id="closeBgBtn" class="icon-btn icon-only" type="button" title="關閉背景畫面" aria-label="關閉背景畫面"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
+    </div>
+
+    <div id="stage" class="stage">
+      <div id="toast" class="toast"></div>
+      <div id="dropHint" class="drop-hint hidden">
+        <div class="drop-title">放開就傳到手機</div>
+        <div class="drop-sub">APK 會直接安裝，其他檔案放進手機的 Download 資料夾</div>
+      </div>
+      <div id="phoneFrame" class="phone-frame hidden">
+        <div id="screenWrap" class="screen-wrap" tabindex="0">
+          <canvas id="videoCanvas"></canvas>
+          <canvas id="overlayCanvas"></canvas>
+          <textarea id="imeInput" class="ime-input" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="輸入文字到手機"></textarea>
+        </div>
+      </div>
+      <div id="placeholder" class="placeholder">
+        <div id="placeholderTitle">正在連接 scrcpy 60fps 視訊流…</div>
+        <div id="placeholderSub" class="placeholder-sub">硬體 H.264 解碼初始化中</div>
+        <button id="placeholderWifiBtn" class="text-btn hidden" type="button">用 Wi-Fi 連線手機…</button>
+      </div>
+
+      <div id="simSheet" class="sheet hidden" role="dialog" aria-label="SIM 卡">
+        <div class="sheet-head">
+          <span id="simSheetTitle">SIM 卡</span>
+          <button id="simCloseBtn" class="icon-btn icon-only" type="button" title="關閉" aria-label="關閉"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
+        </div>
+        <div class="sheet-body">
+          <div id="simList"></div>
+          <p id="simStatus" class="status hidden"></p>
+          <p class="hint">讀不到號碼時可以自己填，按 Enter 或「儲存」。填的號碼跟著這張 SIM 卡，換到別支手機也會顯示；清空後儲存，就改回 SIM 卡上的號碼。</p>
+        </div>
+      </div>
+
+      <div id="wifiSheet" class="sheet hidden" role="dialog" aria-label="無線連線">
+        <div class="sheet-head">
+          <span>無線連線</span>
+          <button id="wifiCloseBtn" class="icon-btn icon-only" type="button" title="關閉" aria-label="關閉"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
+        </div>
+        <div class="sheet-body">
+          <section id="wifiUsbSection" class="hidden">
+            <h3>USB 連著的手機準備 Wi-Fi</h3>
+            <div id="wifiUsbList" class="row-list"></div>
+            <p class="hint">手機和這台電腦要連同一個 Wi-Fi。準備時畫面會中斷幾秒；之後插著線走 USB，拔掉線自動改用 Wi-Fi。</p>
+          </section>
+
+          <section>
+            <h3>掃碼配對（Android 11 以上）</h3>
+            <div class="qr-box"><img id="wifiQr" class="hidden" alt="無線調試配對 QR 碼" /></div>
+            <p id="wifiQrStatus" class="status">正在產生 QR 碼…</p>
+            <button id="wifiQrRetry" class="text-btn hidden" type="button">重新產生 QR 碼</button>
+            <ol class="hint">
+              <li>手機打開「設定 → 開發者選項 → 無線調試」，並把它開啟</li>
+              <li>點「使用二維碼配對裝置」，掃描上面的 QR 碼</li>
+            </ol>
+          </section>
+
+          <details>
+            <summary>用配對碼或 IP 位址連線</summary>
+            <div class="form-row">
+              <input id="pairAddr" class="text-input" type="text" placeholder="配對 IP:埠" aria-label="配對 IP 和埠號" autocomplete="off" spellcheck="false" />
+              <input id="pairCode" class="text-input code" type="text" placeholder="配對碼" aria-label="配對碼" inputmode="numeric" maxlength="10" autocomplete="off" />
+              <button id="pairBtn" class="small-btn" type="button">配對</button>
+            </div>
+            <p class="hint">手機「無線調試 → 使用配對碼配對裝置」的畫面上有 IP、埠號和配對碼。</p>
+            <div class="form-row">
+              <input id="connectAddr" class="text-input" type="text" placeholder="IP:埠，例如 192.168.1.20:5555" aria-label="IP 和埠號" autocomplete="off" spellcheck="false" />
+              <button id="connectBtn" class="small-btn" type="button">連線</button>
+            </div>
+          </details>
+
+          <section id="wifiConnectedSection" class="hidden">
+            <h3>已用 Wi-Fi 連線</h3>
+            <div id="wifiConnectedList" class="row-list"></div>
+          </section>
+
+          <section id="wifiRecentSection" class="hidden">
+            <h3>最近連過</h3>
+            <div id="wifiRecentList" class="row-list"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div id="gridView" class="grid-view hidden">
+      <div class="grid-head">
+        <label class="toggle-row inline" title="開啟後，在任何一支手機上點擊、滑動、按鍵或打字，其他手機都會做同樣的操作">
+          <input id="syncToggle" type="checkbox" />
+          <span>同步操作</span>
+        </label>
+        <span id="gridHint" class="grid-hint"></span>
+      </div>
+      <div id="gridTiles" class="grid-tiles"></div>
+    </div>
+
+    <div class="controls">
+      <div class="toolbar">
+        <div class="tool-group">
+          <button class="pill-btn" type="button" data-key="BACK" title="返回" aria-label="返回"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button>
+          <button class="pill-btn" type="button" data-key="HOME" title="主頁" aria-label="主頁"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9"/></svg></button>
+          <button class="pill-btn" type="button" data-key="APP_SWITCH" title="多工" aria-label="多工"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/></svg></button>
+          <button class="pill-btn" type="button" data-key="POWER" title="電源" aria-label="電源"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v9"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg></button>
+        </div>
+        <div class="tool-group">
+          <button id="screenPowerBtn" class="pill-btn" type="button" title="關閉手機螢幕（這裡照樣能看、能操作）" aria-label="關閉手機螢幕" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M14.5 9.2a3.2 3.2 0 1 1-3.7 4.6 2.6 2.6 0 0 0 3.7-4.6z"/></svg></button>
+          <button id="audioBtn" class="pill-btn" type="button" title="把手機聲音傳到電腦（期間手機本身不出聲）" aria-label="把手機聲音傳到電腦" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="wave" d="M18.5 5.5a9 9 0 0 1 0 13"/><path class="mute" d="m16 9 6 6"/><path class="mute" d="m22 9-6 6"/></svg></button>
+          <button id="recordBtn" class="pill-btn" type="button" title="開始錄影（存成 MP4 到桌面）" aria-label="開始錄影" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle class="rec-dot" cx="12" cy="12" r="4.2"/></svg></button>
+          <button id="shotBtn" class="pill-btn" type="button" title="截圖並複製到剪貼簿" aria-label="截圖並複製到剪貼簿"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+          <button id="shotMenuBtn" class="pill-btn chevron" type="button" title="截圖選項" aria-label="截圖選項" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div id="shotMenu" class="shot-menu hidden" role="menu">
+            <button type="button" role="menuitem" data-shot="clipboard">截圖並複製到剪貼簿</button>
+            <button type="button" role="menuitem" data-shot="desktop">截圖並儲存到桌面</button>
+          </div>
+        </div>
+      </div>
+      <label id="clipPushRow" class="toggle-row hidden" title="開啟後，電腦上複製的文字會自動放進手機剪貼簿（包括從其他裝置透過通用剪貼簿傳來的內容）">
+        <input id="clipPushToggle" type="checkbox" />
+        <span>自動把電腦剪貼簿同步到手機</span>
+      </label>
+    </div>
+  </div>
+  <script src="/i18n.js"></script>
+  <script src="/viewer.js"></script>
+</body>
+</html>
